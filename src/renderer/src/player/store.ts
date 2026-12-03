@@ -66,6 +66,10 @@ export interface PlayerState {
   setShuffle(v: boolean): void
   setAutoplayNext(v: boolean): void
   removeFromQueue(index: number): void
+  /** reorder an entry (drag & drop in the queue panel) */
+  moveInQueue(from: number, to: number): void
+  /** insert right after the current entry ("play next") */
+  playNext(item: QueueItem): void
   clearQueue(): void
   /** select a queue index and return its video id */
   jumpTo(index: number): string | null
@@ -273,6 +277,37 @@ export const usePlayerStore = create<PlayerState>((set, get) => ({
     const newIndex = index <= queue.index ? queue.index - 1 : queue.index
     shuffleChoice = null
     set({ queue: { ...queue, items, index: newIndex } })
+  },
+  moveInQueue(from, to) {
+    const { queue } = get()
+    if (!queue || from === to || from < 0 || from >= queue.items.length) return
+    const items = [...queue.items]
+    const [moved] = items.splice(from, 1)
+    const dest = Math.max(0, Math.min(to, items.length))
+    items.splice(dest, 0, moved)
+    // keep the cursor on the same (currently playing) entry
+    let index = queue.index
+    if (from === queue.index) index = dest
+    else if (from < queue.index && dest >= queue.index) index -= 1
+    else if (from > queue.index && dest <= queue.index) index += 1
+    shuffleChoice = null
+    set({ queue: { ...queue, items, index } })
+  },
+  playNext(item) {
+    const { queue, current } = get()
+    if (!queue) {
+      const items: QueueItem[] = []
+      if (current) items.push(detailsToQueueItem(current.details))
+      if (!items.some((it) => it.id === item.id)) items.push(item)
+      set({ queue: { id: ADHOC_QUEUE_ID, title: 'queue', items, index: current ? 0 : -1, local: true } })
+      return
+    }
+    const items = queue.items.filter((it) => it.id !== item.id || queue.items[queue.index]?.id === item.id)
+    let index = items.findIndex((it) => it.id === queue.items[queue.index]?.id)
+    if (index < 0) index = queue.index
+    items.splice(index + 1, 0, item)
+    shuffleChoice = null
+    set({ queue: { ...queue, items, index } })
   },
   clearQueue() {
     shuffleChoice = null

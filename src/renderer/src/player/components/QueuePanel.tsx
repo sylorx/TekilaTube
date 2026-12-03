@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react'
-import { ListX, Shuffle, Trash2, Volume2, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { GripVertical, ListPlus, ListX, Shuffle, Trash2, Volume2, X } from 'lucide-react'
+import { useLibrary } from '../../store/library'
+import { toast } from '../../store/ui'
 import { usePlayerStore, ADHOC_QUEUE_ID } from '../store'
 import { usePlayer } from '../context'
 import { cx, formatTime } from '../utils'
@@ -11,6 +13,26 @@ export default function QueuePanel() {
   const shuffle = usePlayerStore((s) => s.shuffle)
   const listRef = useRef<HTMLOListElement>(null)
   const index = queue?.index ?? -1
+  const [dragFrom, setDragFrom] = useState<number | null>(null)
+  const [dropAt, setDropAt] = useState<number | null>(null)
+
+  const saveAsPlaylist = (): void => {
+    if (!queue) return
+    const lib = useLibrary.getState()
+    const title = queue.id === ADHOC_QUEUE_ID ? `${t('player.queue.adhoc')} · ${new Date().toLocaleDateString()}` : queue.title
+    const id = lib.createPlaylist(title)
+    for (const it of queue.items) {
+      lib.addToPlaylist(id, {
+        id: it.id,
+        title: it.title,
+        channelName: it.channelName,
+        channelId: it.channelId,
+        duration: it.duration,
+        thumbnails: it.thumbnail ? [{ url: it.thumbnail }] : []
+      })
+    }
+    toast(t('x.queue.saved', { title, n: queue.items.length }), { type: 'success' })
+  }
 
   // Keep the current entry in view.
   useEffect(() => {
@@ -63,6 +85,9 @@ export default function QueuePanel() {
         >
           <Shuffle size={16} />
         </button>
+        <button type="button" className={styles.iconBtn} onClick={saveAsPlaylist} aria-label={t('x.queue.save')} title={t('x.queue.save')}>
+          <ListPlus size={16} />
+        </button>
         {queue.id === ADHOC_QUEUE_ID && (
           <button
             type="button"
@@ -85,7 +110,41 @@ export default function QueuePanel() {
         {queue.items.map((item, i) => {
           const current = i === index
           return (
-            <li key={`${item.id}-${i}`} className={cx(styles.queueItem, current && styles.queueItemCurrent)} data-current={current}>
+            <li
+              key={`${item.id}-${i}`}
+              className={cx(
+                styles.queueItem,
+                current && styles.queueItemCurrent,
+                dragFrom === i && styles.queueItemDragging,
+                dropAt === i && dragFrom !== null && dragFrom !== i && (dragFrom < i ? styles.queueDropAfter : styles.queueDropBefore)
+              )}
+              data-current={current}
+              draggable
+              onDragStart={(e) => {
+                setDragFrom(i)
+                e.dataTransfer.effectAllowed = 'move'
+                e.dataTransfer.setData('text/plain', String(i))
+              }}
+              onDragOver={(e) => {
+                if (dragFrom === null) return
+                e.preventDefault()
+                e.dataTransfer.dropEffect = 'move'
+                if (dropAt !== i) setDropAt(i)
+              }}
+              onDrop={(e) => {
+                e.preventDefault()
+                if (dragFrom !== null && dragFrom !== i) store.moveInQueue(dragFrom, i)
+                setDragFrom(null)
+                setDropAt(null)
+              }}
+              onDragEnd={() => {
+                setDragFrom(null)
+                setDropAt(null)
+              }}
+            >
+              <span className={styles.queueGrip} aria-hidden>
+                <GripVertical size={14} />
+              </span>
               <button
                 type="button"
                 className={styles.queueMain}
@@ -103,7 +162,7 @@ export default function QueuePanel() {
                   {item.channelName && <span className={styles.queueChannel}>{item.channelName}</span>}
                 </span>
               </button>
-              {queue.id === ADHOC_QUEUE_ID && !current && (
+              {!current && (
                 <button
                   type="button"
                   className={cx(styles.iconBtn, styles.queueRemove)}

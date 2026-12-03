@@ -42,6 +42,8 @@ export interface Settings {
   updateRepo: string
   openLinksExternally: boolean
   closeToTray: boolean
+  /** keep a tray icon with now-playing controls */
+  trayControls: boolean
   confirmOnExit: boolean
 
   // ---- Appearance / customization ----------------------------------------
@@ -232,6 +234,7 @@ export const DEFAULT_SETTINGS: Settings = {
   updateRepo: '',
   openLinksExternally: true,
   closeToTray: false,
+  trayControls: true,
   confirmOnExit: false,
 
   theme: 'dark',

@@ -839,3 +839,37 @@
     grid-template-columns: 110px 1fr;
   }
 }
+
+/* drag & drop reordering */
+.queueGrip {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 14px;
+  margin-left: 2px;
+  color: rgba(255, 255, 255, 0.35);
+  cursor: grab;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.queueItem:hover .queueGrip {
+  opacity: 1;
+}
+.queueItemDragging {
+  opacity: 0.4;
+}
+.queueDropBefore::before,
+.queueDropAfter::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--player-accent, var(--accent));
+}
+.queueDropBefore::before {
+  top: -1px;
+}
+.queueDropAfter::after {
+  bottom: -1px;
+}

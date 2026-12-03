@@ -14,6 +14,7 @@ import { useMediaState } from './hooks/useMediaState'
 import { useSponsorBlock } from './hooks/useSponsorBlock'
 import { useCaptions } from './hooks/useCaptions'
 import { useWatchHistory } from './hooks/useWatchHistory'
+import { useSleepTimer } from './hooks/useSleepTimer'
 import { useMediaSession } from './hooks/useMediaSession'
 import { usePlayerShortcuts, type ShortcutHandlers } from './hooks/useShortcuts'
 import { useLatest } from './hooks/useLatest'
@@ -106,6 +107,11 @@ export default function PlayerSurface() {
   const sponsor = useSponsorBlock(video, details, media.started)
   const captions = useCaptions(video, details)
   useWatchHistory(video, details)
+  const onSleepFired = useCallback(
+    (kind: 'time' | 'video') => toast(t(kind === 'time' ? 'x.sleep.firedTime' : 'x.sleep.firedVideo'), { type: 'info', duration: 6000 }),
+    [t]
+  )
+  const sleepRemaining = useSleepTimer(video, onSleepFired)
 
   // ------------------------------------------------------------------ UI state
   const [fullscreen, setFullscreen] = useState(false)
@@ -738,6 +744,27 @@ export default function PlayerSurface() {
     { hasNext: !!nextItem, hasPrev: !!details, seekStep: settings.seekStepSeconds || 5 }
   )
 
+  // ------------------------------------------------------------------ tray now-playing + controls
+  const trayInfo = details
+    ? { videoId: details.id, title: details.title, channel: details.channelName, playing: !media.paused && !media.ended, hasNext: !!nextItem }
+    : null
+  const trayKey = trayInfo ? JSON.stringify(trayInfo) : ''
+  useEffect(() => {
+    void api.app.setNowPlaying(trayKey ? JSON.parse(trayKey) : null).catch(() => undefined)
+  }, [trayKey])
+  useEffect(() => () => void api.app.setNowPlaying(null).catch(() => undefined), [])
+  const actionsRef = useLatest(actions)
+  useEffect(
+    () =>
+      api.on('player:command', (cmd) => {
+        const a = actionsRef.current
+        if (cmd === 'toggle') a.togglePlay()
+        else if (cmd === 'next') a.nextVideo()
+        else if (cmd === 'prev') a.prevVideo()
+      }),
+    [actionsRef]
+  )
+
   // ------------------------------------------------------------------ stage gestures
   const pointerTypeRef = useRef('mouse')
   const tapRef = useRef<{ at: number; timer: number } | null>(null)
@@ -887,7 +914,8 @@ export default function PlayerSurface() {
         nextItem,
         hasPrev,
         chapters,
-        currentChapter
+        currentChapter,
+        sleepRemaining
       }
     : null
 

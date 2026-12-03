@@ -126,6 +126,12 @@ export default function GeneralSection(): ReactNode {
           keywords="tray tepsi sistem background arka plan kapat close"
         />
         <ToggleSetting
+          k="trayControls"
+          label={t('x.tray.controls')}
+          description={t('x.tray.controlsDesc')}
+          keywords="tray tepsi media medya kontrol control now playing oynatılan"
+        />
+        <ToggleSetting
           k="confirmOnExit"
           label={t('settings.confirmOnExit')}
           description={t('settings.confirmOnExitDesc')}

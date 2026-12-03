@@ -40,6 +40,8 @@ import type {
   LibraryData,
   AppInfo,
   UpdateInfo,
+  NowPlaying,
+  PlayerCommand,
   UrlResolution
 } from './types'
 import type { Settings } from './settings'
@@ -135,6 +137,8 @@ export interface TubesAPI {
     setProxy(enabled: boolean, url: string): Promise<void>
     relaunch(): Promise<void>
     checkUpdates(): Promise<UpdateInfo>
+    /** player -> tray now-playing info (null = stopped) */
+    setNowPlaying(info: NowPlaying | null): Promise<void>
   }
   /** subscribe to a main->renderer event; returns unsubscribe fn */
   on<E extends keyof TubesEvents>(event: E, cb: (payload: TubesEvents[E]) => void): () => void
@@ -151,6 +155,8 @@ export interface TubesEvents {
   /** another window saved the library */
   'library:changed': LibraryData
   'app:updateAvailable': UpdateInfo
+  /** tray / global control of the player */
+  'player:command': PlayerCommand
 }
 
 export const API_CHANNELS = [
@@ -216,7 +222,8 @@ export const API_CHANNELS = [
   'app:clearCache',
   'app:setProxy',
   'app:relaunch',
-  'app:checkUpdates'
+  'app:checkUpdates',
+  'app:setNowPlaying'
 ] as const
 
 export type ApiChannel = (typeof API_CHANNELS)[number]
@@ -229,7 +236,8 @@ export const EVENT_CHANNELS: Array<keyof TubesEvents> = [
   'app:navigate',
   'settings:changed',
   'library:changed',
-  'app:updateAvailable'
+  'app:updateAvailable',
+  'player:command'
 ]
 
 export function cleanIpcError(err: unknown): string {

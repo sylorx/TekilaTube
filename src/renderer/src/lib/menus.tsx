@@ -15,6 +15,7 @@ import {
   Link as LinkIcon,
   ListOrdered,
   ListPlus,
+  ListStart,
   Play,
   Save,
   Trash,
@@ -48,8 +49,8 @@ export const ENQUEUE_EVENT = 'tubes:enqueue'
 /** Window event dispatched by DescriptionText timestamps when no onTimestamp handler is given. detail: seconds */
 export const SEEK_EVENT = 'tubes:seek'
 
-export function enqueueVideo(video: VideoSummary): void {
-  window.dispatchEvent(new CustomEvent<VideoSummary>(ENQUEUE_EVENT, { detail: video }))
+export function enqueueVideo(video: VideoSummary, next = false): void {
+  window.dispatchEvent(new CustomEvent<VideoSummary & { __playNext?: boolean }>(ENQUEUE_EVENT, { detail: { ...video, __playNext: next } }))
 }
 
 const ICON = 16
@@ -146,6 +147,11 @@ export function useVideoMenu(): (video: VideoSummary, opts?: VideoMenuOptions) =
             enqueueVideo(video)
             toast(t('menu.addedToQueue'), { type: 'success', duration: 2500 })
           }
+        },
+        {
+          label: t('x.queue.playNext'),
+          icon: <ListStart size={ICON} />,
+          onClick: () => enqueueVideo(video, true)
         },
         {
           label: t('menu.openInNewWindow'),

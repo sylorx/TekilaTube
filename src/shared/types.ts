@@ -503,6 +503,17 @@ export interface LibraryData {
 // Misc
 // ---------------------------------------------------------------------------
 
+/** what the player reports to the tray / OS */
+export interface NowPlaying {
+  videoId: string
+  title: string
+  channel: string
+  playing: boolean
+  hasNext: boolean
+}
+
+export type PlayerCommand = 'toggle' | 'next' | 'prev'
+
 export interface AppInfo {
   version: string
   electron: string

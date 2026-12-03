@@ -35,7 +35,7 @@ import {
   isAppWindow,
   openExternalSafe
 } from './window'
-import { createTray, destroyTray, hasTray, refreshTrayMenu, showWindow } from './tray'
+import { createTray, destroyTray, hasTray, refreshTrayMenu, setNowPlaying, showWindow } from './tray'
 import { attachSmoke, initSmoke, isSmoke } from './smoke'
 import { registerUpdater } from './updater'
 
@@ -301,7 +301,8 @@ function quitApp(): void {
 
 function syncTray(): void {
   if (smoke) return
-  if (getSettings().closeToTray) createTray(getMainWindow, quitApp)
+  const s = getSettings()
+  if (s.closeToTray || s.trayControls) createTray(getMainWindow, quitApp)
   else destroyTray()
 }
 
@@ -391,6 +392,7 @@ function registerAppIpc(): void {
     }
     await resetInnertube().catch((err: unknown) => console.warn('[app] resetInnertube failed', err))
   })
+  ipcMain.handle('app:setNowPlaying', (e, info) => setNowPlaying(info ?? null, e.sender.id))
   ipcMain.handle('app:relaunch', () => {
     app.relaunch()
     quitApp()
@@ -420,7 +422,7 @@ function watchSettings(): void {
     if (s.theme !== prev.theme || JSON.stringify(s.customTheme) !== JSON.stringify(prev.customTheme)) {
       applyThemeToWindows(s)
     }
-    if (s.closeToTray !== prev.closeToTray) syncTray()
+    if (s.closeToTray !== prev.closeToTray || s.trayControls !== prev.trayControls) syncTray()
     if (s.language !== prev.language) refreshTrayMenu(getMainWindow, quitApp)
   })
   nativeTheme.on('updated', () => {

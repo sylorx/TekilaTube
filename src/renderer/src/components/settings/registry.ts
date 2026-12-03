@@ -79,6 +79,7 @@ export const SETTING_SECTION: { [K in keyof Settings]: SectionId } = {
   startPage: 'general',
   openLinksExternally: 'general',
   closeToTray: 'general',
+  trayControls: 'general',
   confirmOnExit: 'general',
   // advanced
   backend: 'advanced',

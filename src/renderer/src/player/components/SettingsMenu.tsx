@@ -9,6 +9,8 @@ import {
   ChevronRight,
   ExternalLink,
   Gauge,
+  Headphones,
+  MoonStar,
   ListOrdered,
   Repeat,
   SlidersHorizontal,
@@ -17,6 +19,7 @@ import {
 } from 'lucide-react'
 import { updateSettings } from '../../store/settings'
 import { usePlayer, type MenuPage } from '../context'
+import { SLEEP_PRESETS, formatRemaining, toggleAudioOnly, useTools } from '../tools'
 import { cx, formatTime } from '../utils'
 import styles from './SettingsMenu.module.css'
 
@@ -66,6 +69,7 @@ function Option({ selected, onClick, children, extra }: { selected: boolean; onC
 export default function SettingsMenu() {
   const p = usePlayer()
   const { ui, t, engine, media, actions, captions, settings, chapters, currentChapter } = p
+  const sleep = useTools((s) => s.sleep)
   const ref = useRef<HTMLDivElement>(null)
   const page = ui.menu
 
@@ -166,7 +170,29 @@ export default function SettingsMenu() {
               onClick={() => ui.setMenu('chapters')}
             />
           )}
+          <Row
+            icon={<MoonStar size={18} />}
+            label={t('x.sleep.title')}
+            value={
+              sleep.kind === 'time' && p.sleepRemaining !== null
+                ? formatRemaining(p.sleepRemaining)
+                : sleep.kind === 'video'
+                  ? t('x.sleep.endOfVideoShort')
+                  : t('x.sleep.off')
+            }
+            chevron
+            onClick={() => ui.setMenu('sleep')}
+          />
           <div className={styles.divider} />
+          <Row
+            icon={<Headphones size={18} />}
+            label={t('x.audioOnly')}
+            toggle={settings.playerFormat === 'audio'}
+            onClick={() => {
+              ui.setMenu(null)
+              toggleAudioOnly()
+            }}
+          />
           <Row icon={<Repeat size={18} />} label={t('player.loop')} toggle={p.loop} onClick={actions.toggleLoop} />
           {!engine.audioOnly && (
             <Row
@@ -262,6 +288,38 @@ export default function SettingsMenu() {
         </>
       )
       break
+
+    case 'sleep': {
+      const tools = useTools.getState()
+      const pick = (fn: () => void): void => {
+        fn()
+        ui.setMenu(null)
+      }
+      body = (
+        <>
+          {header(t('x.sleep.title'))}
+          <div className={styles.list} role="menu">
+            <Option selected={sleep.kind === 'off'} onClick={() => pick(() => tools.setSleep({ kind: 'off' }))}>
+              {t('x.sleep.off')}
+            </Option>
+            {SLEEP_PRESETS.map((m) => (
+              <Option
+                key={m}
+                selected={sleep.kind === 'time' && sleep.minutes === m}
+                onClick={() => pick(() => tools.startSleepMinutes(m))}
+                extra={sleep.kind === 'time' && sleep.minutes === m && p.sleepRemaining !== null ? <span className={styles.dim}>{formatRemaining(p.sleepRemaining)}</span> : undefined}
+              >
+                {t('x.sleep.minutes', { n: m })}
+              </Option>
+            ))}
+            <Option selected={sleep.kind === 'video'} onClick={() => pick(() => tools.setSleep({ kind: 'video' }))}>
+              {t('x.sleep.endOfVideo')}
+            </Option>
+          </div>
+        </>
+      )
+      break
+    }
 
     case 'audio':
       body = (

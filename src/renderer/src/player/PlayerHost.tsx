@@ -229,9 +229,15 @@ export default function PlayerHost() {
   tRef.current = t
   useEffect(() => {
     const onEnqueue = (e: Event): void => {
-      const v = (e as CustomEvent<VideoSummary>).detail
+      const v = (e as CustomEvent<VideoSummary & { __playNext?: boolean }>).detail
       if (!v || !v.id) return
       const s = usePlayerStore.getState()
+      if (v.__playNext && s.current) {
+        if (s.current.details.id === v.id) return
+        s.playNext(toQueueItem(v))
+        toast(tRef.current('x.queue.playNextAdded', { title: v.title }), { type: 'success', duration: 3000 })
+        return
+      }
       const exists = s.queue?.items.some((it) => it.id === v.id) || (!s.queue && s.current?.details.id === v.id)
       if (exists) {
         toast(tRef.current('player.queue.exists'), { type: 'info', duration: 2500 })

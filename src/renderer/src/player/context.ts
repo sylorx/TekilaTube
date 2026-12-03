@@ -40,7 +40,7 @@ export interface PlayerActions {
   setControlsLocked(locked: boolean): void
 }
 
-export type MenuPage = 'main' | 'quality' | 'speed' | 'audio' | 'captions' | 'captionStyle' | 'chapters'
+export type MenuPage = 'main' | 'quality' | 'speed' | 'audio' | 'captions' | 'captionStyle' | 'chapters' | 'sleep' | 'tools'
 
 export interface PlayerUi {
   fullscreen: boolean
@@ -74,6 +74,8 @@ export interface PlayerContextValue {
   hasPrev: boolean
   chapters: ChapterRange[]
   currentChapter?: ChapterRange
+  /** ms left on a timed sleep timer, null otherwise */
+  sleepRemaining: number | null
 }
 
 export const PlayerContext = createContext<PlayerContextValue | null>(null)

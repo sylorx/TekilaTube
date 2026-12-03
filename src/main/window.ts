@@ -56,7 +56,12 @@ const STRINGS = {
     exitConfirm: 'Çık',
     cancel: 'İptal',
     images: 'Görüntüler',
-    saveFailed: 'Görüntü kaydedilemedi'
+    saveFailed: 'Görüntü kaydedilemedi',
+    play: 'Oynat',
+    pause: 'Duraklat',
+    next: 'Sonraki video',
+    previous: 'Önceki video',
+    nothing: 'Şu anda oynatılan yok'
   },
   en: {
     cut: 'Cut',
@@ -83,7 +88,12 @@ const STRINGS = {
     exitConfirm: 'Quit',
     cancel: 'Cancel',
     images: 'Images',
-    saveFailed: 'Could not save image'
+    saveFailed: 'Could not save image',
+    play: 'Play',
+    pause: 'Pause',
+    next: 'Next video',
+    previous: 'Previous video',
+    nothing: 'Nothing playing'
   }
 } as const
 
