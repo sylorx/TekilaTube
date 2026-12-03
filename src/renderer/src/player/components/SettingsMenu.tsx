@@ -7,6 +7,7 @@ import {
   FlagOff,
   Repeat1,
   Scissors,
+  ShieldOff,
   Film,
   Volume2,
   Wrench,
@@ -413,6 +414,23 @@ export default function SettingsMenu() {
             )}
             {(ab.a !== null || ab.b !== null) && <Row icon={<FlagOff size={18} />} label={t('x.ab.clear')} onClick={() => tools.clearAb()} />}
             <div className={styles.hint}>{t('x.ab.hint')}</div>
+            {p.details.channelId && settings.sponsorBlockEnabled && (
+              <>
+                <div className={styles.divider} />
+                <Row
+                  icon={<ShieldOff size={18} />}
+                  label={t('x.sbx.player')}
+                  toggle={!!settings.sponsorBlockExceptions?.[p.details.channelId]}
+                  onClick={() => {
+                    const id = p.details.channelId
+                    const next = { ...(settings.sponsorBlockExceptions ?? {}) }
+                    if (next[id]) delete next[id]
+                    else next[id] = p.details.channelName
+                    void updateSettings({ sponsorBlockExceptions: next })
+                  }}
+                />
+              </>
+            )}
             {ab.a !== null && ab.b !== null && !p.details.isLive && (
               <>
                 <div className={styles.divider} />

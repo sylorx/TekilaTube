@@ -1483,3 +1483,45 @@
     width: 100%;
   }
 }
+
+/* SponsorBlock channel exceptions */
+.sbxEmpty {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-sm, 13px);
+}
+
+.sbxList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sbxChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 6px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 13px;
+}
+
+.sbxChip button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.sbxChip button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}

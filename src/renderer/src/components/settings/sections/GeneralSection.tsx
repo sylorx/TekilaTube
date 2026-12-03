@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react'
-import { AppWindow, Flame, Globe2, History, Home, Languages, ListVideo, Search, Settings2, TriangleAlert, Users } from 'lucide-react'
+import { AppWindow, Flame, Globe2, History, Home, Languages, ListVideo, Search, Settings2, TriangleAlert, Users, WandSparkles } from 'lucide-react'
 import type { StartPage } from '@shared/settings'
 import { useT } from '../../../i18n'
 import { useSettings } from '../../../store/settings'
@@ -40,6 +40,7 @@ export default function GeneralSection(): ReactNode {
 
   const startOptions: Array<{ value: StartPage; label: string; icon: ReactNode; disabled?: boolean }> = [
     { value: 'subscriptions', label: t('settings.start.subscriptions'), icon: <Users size={16} /> },
+    { value: 'foryou', label: t('x.foryou.title'), icon: <WandSparkles size={16} /> },
     { value: 'trending', label: t('settings.start.trending'), icon: <Flame size={16} /> },
     { value: 'popular', label: t('settings.start.popular'), icon: <Globe2 size={16} /> },
     { value: 'history', label: t('settings.start.history'), icon: <History size={16} /> },

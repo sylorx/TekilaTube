@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from 'react'
-import { Globe, History, Link2Off, Lock, Network, Router, Search, Shield, Trash2 } from 'lucide-react'
+import { Baby, Globe, History, KeyRound, Link2Off, Lock, Network, Router, VenetianMask, Search, Shield, Trash2 } from 'lucide-react'
+import { askPin, hashPin, usedSecondsToday } from '../../../lib/parental'
+import { promptDialog } from '../../../store/ui'
 import { useT } from '../../../i18n'
 import { api, cleanIpcError } from '../../../lib/api'
 import { useSettings } from '../../../store/settings'
@@ -10,7 +12,7 @@ import Spinner from '../../ui/Spinner'
 import Toggle from '../../ui/Toggle'
 import SettingRow from '../SettingRow'
 import SettingSection, { SectionShell } from '../SettingSection'
-import { TextSetting, ToggleSetting } from '../controls'
+import { NumberSelectSetting, TextSetting, ToggleSetting } from '../controls'
 import { patchLocal, setSetting } from '../live'
 import { sectionKeys } from '../registry'
 import styles from './sections.module.css'
@@ -22,6 +24,8 @@ const PROXY_PRESETS = [
   { id: 'torBrowser', url: 'socks5://127.0.0.1:9150' },
   { id: 'http', url: 'http://127.0.0.1:8080' }
 ]
+
+const TOR_PREV_KEY = 'tubes.tor.prevProxy'
 
 function validateProxy(v: string): string | null {
   const m = PROXY_RE.exec(v)
@@ -52,6 +56,36 @@ export default function PrivacySection(): ReactNode {
       return false
     } finally {
       setApplyingProxy(false)
+    }
+  }
+
+  // ---- one-click Tor ------------------------------------------------------------
+  const [torBusy, setTorBusy] = useState(false)
+  const [torInfo, setTorInfo] = useState<string | null>(null)
+  const torOn = s.proxyEnabled && /^socks5h?:\/\/127\.0\.0\.1:(9050|9150)\/?$/.test(s.proxyUrl)
+  const toggleTor = async (): Promise<void> => {
+    setTorBusy(true)
+    setTorInfo(null)
+    try {
+      if (torOn) {
+        const prev = localStorage.getItem(TOR_PREV_KEY)
+        const back = prev ? (JSON.parse(prev) as { enabled: boolean; url: string }) : { enabled: false, url: s.proxyUrl }
+        await applyProxy(back.enabled && !/:(9050|9150)\/?$/.test(back.url) ? true : false, back.url)
+        return
+      }
+      const ports = await api.app.torPorts()
+      if (ports.length === 0) {
+        toast(t('x.tor.notRunning'), { type: 'error', duration: 8000 })
+        return
+      }
+      localStorage.setItem(TOR_PREV_KEY, JSON.stringify({ enabled: s.proxyEnabled, url: s.proxyUrl }))
+      if (!(await applyProxy(true, `socks5://127.0.0.1:${ports[0]}`))) return
+      const st = await api.app.torCheck()
+      const msg = st.isTor ? t('x.tor.verified', { ip: st.ip ?? '?' }) : t('x.tor.notVerified', { error: st.error ?? st.ip ?? '' })
+      setTorInfo(msg)
+      toast(msg, { type: st.isTor ? 'success' : 'error' })
+    } finally {
+      setTorBusy(false)
     }
   }
 
@@ -143,7 +177,19 @@ export default function PrivacySection(): ReactNode {
         />
       </SettingSection>
 
+      <ParentalSettings />
+
       <SettingSection title={t('settings.group.proxy')} icon={<Network size={16} />} description={t('settings.group.proxyDesc')}>
+        <SettingRow
+          label={t('x.tor.title')}
+          description={torInfo ?? t('x.tor.desc')}
+          keywords="tor onion anonim anonymous gizli socks"
+          icon={<VenetianMask size={15} />}
+        >
+          <Button variant={torOn ? 'soft' : 'primary'} size="sm" loading={torBusy} disabled={applyingProxy} onClick={() => void toggleTor()}>
+            {torOn ? t('x.tor.disconnect') : t('x.tor.connect')}
+          </Button>
+        </SettingRow>
         <SettingRow
           label={t('settings.proxyEnabled')}
           description={t('settings.proxyEnabledDesc')}
@@ -211,5 +257,93 @@ export default function PrivacySection(): ReactNode {
         />
       </SettingSection>
     </SectionShell>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Parental controls
+// ---------------------------------------------------------------------------
+
+function ParentalSettings(): ReactNode {
+  const t = useT()
+  const s = useSettings()
+  const hasPin = !!s.parentalPinHash
+  const usedMin = Math.floor(usedSecondsToday() / 60)
+
+  const choosePin = async (): Promise<boolean> => {
+    const first = await promptDialog({
+      title: t('x.parental.newPin'),
+      message: t('x.parental.newPinDesc'),
+      confirmLabel: t('common.next'),
+      input: { placeholder: '••••', type: 'password' }
+    })
+    if (first === null) return false
+    if (!/^\d{4,8}$/.test(first)) {
+      toast(t('x.parental.pinFormat'), { type: 'error' })
+      return false
+    }
+    const again = await promptDialog({ title: t('x.parental.repeatPin'), confirmLabel: t('common.save'), input: { placeholder: '••••', type: 'password' } })
+    if (again === null) return false
+    if (again !== first) {
+      toast(t('x.parental.pinMismatch'), { type: 'error' })
+      return false
+    }
+    await setSetting({ parentalPinHash: await hashPin(first), parentalEnabled: true })
+    toast(t('x.parental.pinSaved'), { type: 'success' })
+    return true
+  }
+
+  return (
+    <SettingSection title={t('x.parental.title')} icon={<Baby size={16} />} description={t('x.parental.desc')}>
+      {!hasPin ? (
+        <SettingRow label={t('x.parental.setup')} description={t('x.parental.setupDesc')} keywords="parental ebeveyn çocuk child pin kilit lock süre limit" icon={<KeyRound size={15} />}>
+          <Button variant="primary" size="sm" onClick={() => void choosePin()}>
+            {t('x.parental.setPin')}
+          </Button>
+        </SettingRow>
+      ) : (
+        <>
+          <SettingRow label={t('x.parental.enabled')} description={t('x.parental.enabledDesc')} keywords="parental ebeveyn çocuk child">
+            <Toggle
+              checked={s.parentalEnabled}
+              onChange={async (v) => {
+                if (!v && !(await askPin(t))) return
+                await setSetting({ parentalEnabled: v })
+              }}
+              ariaLabel={t('x.parental.enabled')}
+            />
+          </SettingRow>
+          <NumberSelectSetting
+            k="parentalDailyMinutes"
+            label={t('x.parental.daily')}
+            description={t('x.parental.dailyDesc', { n: usedMin })}
+            keywords="süre limit günlük daily time"
+            options={[0, 30, 45, 60, 90, 120, 180, 240].map((m) => ({
+              value: m,
+              label: m === 0 ? t('x.parental.unlimited') : m >= 60 ? t('settings.unit.hours', { n: m / 60 }) : t('settings.unit.minutes', { n: m })
+            }))}
+          />
+          <ToggleSetting k="parentalLockSettings" label={t('x.parental.lockSettings')} description={t('x.parental.lockSettingsDesc')} keywords="kilit lock ayarlar settings" />
+          <SettingRow label={t('x.parental.changePin')} keywords="pin değiştir change remove kaldır" icon={<KeyRound size={15} />}>
+            <div className={styles.presetChips}>
+              <Button size="sm" variant="soft" onClick={async () => (await askPin(t)) && void choosePin()}>
+                {t('x.parental.changePin')}
+              </Button>
+              <Button
+                size="sm"
+                variant="danger"
+                onClick={async () => {
+                  if (!(await askPin(t))) return
+                  await setSetting({ parentalPinHash: '', parentalEnabled: false })
+                  toast(t('x.parental.removed'))
+                }}
+              >
+                {t('x.parental.removePin')}
+              </Button>
+            </div>
+          </SettingRow>
+        </>
+      )}
+    </SettingSection>
   )
 }

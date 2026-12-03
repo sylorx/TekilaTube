@@ -38,6 +38,7 @@ import {
 import { createTray, destroyTray, hasTray, refreshTrayMenu, setNowPlaying, showWindow } from './tray'
 import { attachSmoke, initSmoke, isSmoke } from './smoke'
 import { registerUpdater } from './updater'
+import { registerTorIpc } from './tor'
 
 // ---------------------------------------------------------------------------
 // Pre-ready setup
@@ -459,6 +460,7 @@ function setupPermissions(): void {
 function registerAllIpc(): void {
   registerStoreIpc()
   registerUpdater()
+  registerTorIpc()
   registerAppIpc()
   registerAdblockIpc()
   registerSponsorBlockIpc()

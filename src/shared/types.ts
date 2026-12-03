@@ -523,6 +523,12 @@ export interface NowPlaying {
 
 export type PlayerCommand = 'toggle' | 'next' | 'prev'
 
+export interface TorStatus {
+  isTor: boolean
+  ip?: string
+  error?: string
+}
+
 export interface AppInfo {
   version: string
   electron: string

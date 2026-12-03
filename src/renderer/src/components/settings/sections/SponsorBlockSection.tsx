@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { ExternalLink, Fingerprint, Layers, Link2, RotateCcw, Server, SkipForward } from 'lucide-react'
+import { ExternalLink, Fingerprint, Layers, Link2, RotateCcw, Server, ShieldOff, SkipForward, X } from 'lucide-react'
+import { updateSettings } from '../../../store/settings'
 import { DEFAULT_SETTINGS, SPONSOR_CATEGORIES, type SponsorSkipMode } from '@shared/settings'
 import type { SponsorCategory } from '@shared/types'
 import { useT } from '../../../i18n'
@@ -221,6 +222,33 @@ export default function SponsorBlockSection(): ReactNode {
         {SPONSOR_CATEGORIES.map((cat) => (
           <CategoryRow key={cat} cat={cat} />
         ))}
+      </SettingSection>
+
+      <SettingSection title={t('x.sbx.title')} icon={<ShieldOff size={16} />} description={t('x.sbx.desc')}>
+        <SettingRow label={t('x.sbx.title')} keywords="exception istisna kanal channel whitelist beyaz liste" layout="bare">
+          {Object.keys(s.sponsorBlockExceptions ?? {}).length === 0 ? (
+            <p className={styles.sbxEmpty}>{t('x.sbx.empty')}</p>
+          ) : (
+            <div className={styles.sbxList}>
+              {Object.entries(s.sponsorBlockExceptions).map(([id, name]) => (
+                <span key={id} className={styles.sbxChip}>
+                  {name || id}
+                  <button
+                    type="button"
+                    aria-label={t('x.sbx.enable')}
+                    onClick={() => {
+                      const next = { ...s.sponsorBlockExceptions }
+                      delete next[id]
+                      void updateSettings({ sponsorBlockExceptions: next })
+                    }}
+                  >
+                    <X size={13} />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
+        </SettingRow>
       </SettingSection>
     </SectionShell>
   )

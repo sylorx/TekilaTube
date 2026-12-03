@@ -56,7 +56,7 @@ export interface ConfirmOptions {
   cancelLabel?: string
   danger?: boolean
   /** turns the dialog into a text prompt */
-  input?: { defaultValue?: string; placeholder?: string; suggestions?: string[] }
+  input?: { defaultValue?: string; placeholder?: string; suggestions?: string[]; type?: 'text' | 'password' }
 }
 
 interface ConfirmState {

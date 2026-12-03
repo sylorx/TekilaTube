@@ -1,4 +1,5 @@
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { SettingsGate } from '../components/parental/ParentalLock'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Download, RotateCcw, Search, SearchX, Settings as SettingsIcon, Upload } from 'lucide-react'
 import type { Settings } from '@shared/settings'
@@ -27,6 +28,14 @@ function today(): string {
 }
 
 export default function SettingsPage(): ReactNode {
+  return (
+    <SettingsGate>
+      <SettingsPageInner />
+    </SettingsGate>
+  )
+}
+
+function SettingsPageInner(): ReactNode {
   const t = useT()
   const navigate = useNavigate()
   const { section: sectionParam } = useParams()

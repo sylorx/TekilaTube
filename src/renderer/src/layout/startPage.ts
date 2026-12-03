@@ -2,6 +2,7 @@ import type { Settings, StartPage } from '@shared/settings'
 
 const START_ROUTES: Record<StartPage, string> = {
   subscriptions: '/subscriptions',
+  foryou: '/foryou',
   trending: '/trending',
   popular: '/popular',
   history: '/history',

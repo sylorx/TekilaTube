@@ -1,27 +1,6 @@
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import {
-  AppWindow,
-  Ban,
-  Clock,
-  Copy,
-  Download,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  Headphones,
-  Heart,
-  HeartOff,
-  Link as LinkIcon,
-  ListOrdered,
-  ListPlus,
-  ListStart,
-  Play,
-  Save,
-  Trash,
-  CircleUserRound,
-  ShieldCheck
-} from 'lucide-react'
+import { AppWindow, Ban, Clock, Copy, Download, ExternalLink, Eye, EyeOff, Headphones, Heart, HeartOff, Link as LinkIcon, ListOrdered, ListPlus, ListStart, Play, Save, Trash, CircleUserRound, ShieldCheck, ShieldOff } from 'lucide-react'
 import type { ChannelSummary, PlaylistSummary, VideoSummary } from '@shared/types'
 import { api, cleanIpcError } from './api'
 import { copyText } from './clipboard'
@@ -36,7 +15,7 @@ import {
   youtubeVideoUrl
 } from './links'
 import { useT, type TFunction } from '../i18n'
-import { getSettings } from '../store/settings'
+import { getSettings, updateSettings } from '../store/settings'
 import { FAVORITES_ID, WATCH_LATER_ID, toPlaylistVideo, useLibrary } from '../store/library'
 import { confirmDialog, openAddToPlaylist, toast, type MenuItem } from '../store/ui'
 
@@ -275,6 +254,26 @@ export function useChannelMenu(): (channel: Pick<ChannelSummary, 'id' | 'name'>)
           icon: <Copy size={ICON} />,
           onClick: () => void copyWithToast(invidiousChannelUrl(settings.invidiousInstance, channel.id), t)
         },
+        settings.sponsorBlockExceptions?.[channel.id]
+          ? {
+              label: t('x.sbx.enable'),
+              icon: <ShieldCheck size={ICON} />,
+              divider: true,
+              onClick: () => {
+                const next = { ...getSettings().sponsorBlockExceptions }
+                delete next[channel.id]
+                void updateSettings({ sponsorBlockExceptions: next })
+              }
+            }
+          : {
+              label: t('x.sbx.disable'),
+              icon: <ShieldOff size={ICON} />,
+              divider: true,
+              onClick: () => {
+                void updateSettings({ sponsorBlockExceptions: { ...getSettings().sponsorBlockExceptions, [channel.id]: channel.name } })
+                toast(t('x.sbx.disabled', { name: channel.name }))
+              }
+            },
         blocked
           ? { label: t('menu.unblockChannel'), icon: <ShieldCheck size={ICON} />, divider: true, onClick: () => useLibrary.getState().unblockChannel(channel.id) }
           : {

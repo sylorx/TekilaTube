@@ -12,6 +12,7 @@ import AddToPlaylistModal from '../components/AddToPlaylistModal'
 import TitleBar from './TitleBar'
 import UpdateNotifier from './UpdateNotifier'
 import NewVideoNotifier from './NewVideoNotifier'
+import ParentalGuard from '../components/parental/ParentalGuard'
 import Sidebar from './Sidebar'
 import TopBar from './TopBar'
 import { useFullscreen, useNarrowViewport } from './hooks'
@@ -203,6 +204,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <Toaster />
       <UpdateNotifier />
       <NewVideoNotifier />
+      <ParentalGuard />
 
       {dragging && (
         <div className={styles.drop} aria-live="polite">

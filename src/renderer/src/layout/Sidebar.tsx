@@ -1,21 +1,6 @@
 import { useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import {
-  ChevronDown,
-  Clock,
-  Download,
-  Flame,
-  Heart,
-  Info,
-  Library,
-  ListVideo,
-  RotateCcwClock,
-  Rss,
-  Settings as SettingsIcon,
-  Sparkles,
-  Users,
-  type LucideProps
-} from 'lucide-react'
+import { ChevronDown, Clock, Download, Flame, Heart, Info, Library, ListVideo, RotateCcwClock, Rss, Settings as SettingsIcon, Sparkles, Users, type LucideProps, WandSparkles } from 'lucide-react'
 import { FAVORITES_ID, WATCH_LATER_ID, useLibrary, useSubscriptions } from '../store/library'
 import { useSettings } from '../store/settings'
 import { useT, type TFunction } from '../i18n'
@@ -129,6 +114,7 @@ export default function Sidebar({ mode, overlay, onNavigate }: SidebarProps) {
         <div className={styles.section}>
           <NavItem to="/subscriptions" icon={Rss} label={t('nav.subscriptions')} {...common} />
           {!settings.hideTrending && <NavItem to="/trending" icon={Flame} label={t('nav.trending')} {...common} />}
+          <NavItem to="/foryou" icon={WandSparkles} label={t('x.foryou.title')} {...common} />
           {!settings.hidePopular && <NavItem to="/popular" icon={Sparkles} label={t('nav.popular')} {...common} />}
           <NavItem to="/channels" icon={Users} label={t('nav.channels')} {...common} />
         </div>

@@ -176,6 +176,7 @@ export const SETTING_SECTION: { [K in keyof Settings]: SectionId } = {
   sponsorBlockColors: 'sponsorblock',
   sponsorBlockShowNotice: 'sponsorblock',
   sponsorBlockMinDuration: 'sponsorblock',
+  sponsorBlockExceptions: 'sponsorblock',
   sponsorBlockPrivacyHash: 'sponsorblock',
   // dearrow / dislikes
   deArrowEnabled: 'dearrow',
@@ -190,6 +191,10 @@ export const SETTING_SECTION: { [K in keyof Settings]: SectionId } = {
   saveWatchHistory: 'privacy',
   saveSearchHistory: 'privacy',
   removeTrackingParams: 'privacy',
+  parentalEnabled: 'privacy',
+  parentalPinHash: 'privacy',
+  parentalDailyMinutes: 'privacy',
+  parentalLockSettings: 'privacy',
   proxyEnabled: 'privacy',
   proxyUrl: 'privacy',
   streamHostFallback: 'privacy',

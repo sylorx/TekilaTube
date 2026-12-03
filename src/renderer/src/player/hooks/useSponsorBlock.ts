@@ -39,7 +39,8 @@ export function useSponsorBlock(video: HTMLVideoElement | null, details: VideoDe
 
   const videoId = details?.id
   const isLive = details?.isLive ?? false
-  const enabled = settings.sponsorBlockEnabled
+  const excepted = !!details?.channelId && !!settings.sponsorBlockExceptions?.[details.channelId]
+  const enabled = settings.sponsorBlockEnabled && !excepted
   const modes = settings.sponsorBlockCategories
   const activeCats = useMemo(() => SPONSOR_CATEGORIES.filter((c) => modes[c] && modes[c] !== 'off'), [modes])
   const catKey = activeCats.join(',')

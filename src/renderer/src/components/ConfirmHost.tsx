@@ -38,6 +38,7 @@ export default function ConfirmHost(): ReactNode {
         <>
           <TextInput
             data-prompt=""
+            type={opts.input.type ?? 'text'}
             value={confirm?.value ?? ''}
             placeholder={opts.input.placeholder}
             onChange={(e) => setPromptValue(e.target.value)}

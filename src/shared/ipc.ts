@@ -42,6 +42,7 @@ import type {
   UpdateInfo,
   NowPlaying,
   PlayerCommand,
+  TorStatus,
   UrlResolution
 } from './types'
 import type { Settings } from './settings'
@@ -141,6 +142,10 @@ export interface TubesAPI {
     setNowPlaying(info: NowPlaying | null): Promise<void>
     /** show + focus the calling window (e.g. after a notification click) */
     focusWindow(): Promise<void>
+    /** local ports where a Tor SOCKS proxy answers */
+    torPorts(): Promise<number[]>
+    /** asks check.torproject.org whether traffic exits through Tor */
+    torCheck(): Promise<TorStatus>
   }
   /** subscribe to a main->renderer event; returns unsubscribe fn */
   on<E extends keyof TubesEvents>(event: E, cb: (payload: TubesEvents[E]) => void): () => void
@@ -226,7 +231,9 @@ export const API_CHANNELS = [
   'app:relaunch',
   'app:checkUpdates',
   'app:setNowPlaying',
-  'app:focusWindow'
+  'app:focusWindow',
+  'app:torPorts',
+  'app:torCheck'
 ] as const
 
 export type ApiChannel = (typeof API_CHANNELS)[number]

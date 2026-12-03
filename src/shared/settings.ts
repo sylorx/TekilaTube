@@ -11,7 +11,7 @@ export type Density = 'compact' | 'comfortable' | 'spacious'
 export type ThumbnailPreference = 'default' | 'start' | 'middle' | 'end' | 'hidden' | 'blur'
 export type PlayerFormat = 'dash' | 'legacy' | 'audio'
 export type Backend = 'local' | 'invidious'
-export type StartPage = 'subscriptions' | 'trending' | 'popular' | 'history' | 'playlists' | 'search'
+export type StartPage = 'subscriptions' | 'foryou' | 'trending' | 'popular' | 'history' | 'playlists' | 'search'
 export type SponsorSkipMode = 'auto' | 'manual' | 'show' | 'off'
 export type LayoutMode = 'grid' | 'list'
 export type SidebarMode = 'expanded' | 'collapsed' | 'hidden'
@@ -143,6 +143,8 @@ export interface Settings {
   sponsorBlockShowNotice: boolean
   sponsorBlockMinDuration: number // ignore segments shorter than N seconds
   sponsorBlockPrivacyHash: boolean // use sha256 prefix lookup
+  /** channels where SponsorBlock is turned off (id → name) */
+  sponsorBlockExceptions: Record<string, string>
 
   // ---- DeArrow / Return YouTube Dislike ------------------------------------
   deArrowEnabled: boolean
@@ -159,6 +161,14 @@ export interface Settings {
   saveWatchHistory: boolean
   saveSearchHistory: boolean
   removeTrackingParams: boolean
+  /** parental controls */
+  parentalEnabled: boolean
+  /** salted SHA-256 of the PIN ('' = not set) */
+  parentalPinHash: string
+  /** daily watch-time limit in minutes (0 = unlimited) */
+  parentalDailyMinutes: number
+  /** require the PIN to open the settings */
+  parentalLockSettings: boolean
   proxyEnabled: boolean
   proxyUrl: string // e.g. socks5://127.0.0.1:9050
   streamHostFallback: boolean // auto-switch googlevideo host when unreachable
@@ -378,6 +388,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sponsorBlockShowNotice: true,
   sponsorBlockMinDuration: 0,
   sponsorBlockPrivacyHash: true,
+  sponsorBlockExceptions: {},
 
   deArrowEnabled: false,
   deArrowThumbnails: false,
@@ -391,6 +402,10 @@ export const DEFAULT_SETTINGS: Settings = {
   saveWatchHistory: true,
   saveSearchHistory: true,
   removeTrackingParams: true,
+  parentalEnabled: false,
+  parentalPinHash: '',
+  parentalDailyMinutes: 0,
+  parentalLockSettings: true,
   proxyEnabled: false,
   proxyUrl: 'socks5://127.0.0.1:9050',
   streamHostFallback: true,
