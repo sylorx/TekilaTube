@@ -293,9 +293,13 @@ export const useLibrary = create<LibraryState>((set, get) => {
   }
 })
 
+// Stable fallback: a selector returning a fresh [] on every call makes zustand 5
+// (useSyncExternalStore) re-render forever, so reuse one shared empty array.
+const NO_SUBSCRIPTIONS: Subscription[] = []
+
 /** Subscriptions of the active profile (reactive). */
 export function useSubscriptions(): Subscription[] {
-  return useLibrary((s) => s.data.profiles.find((p) => p.id === s.data.activeProfileId)?.subscriptions ?? [])
+  return useLibrary((s) => s.data.profiles.find((p) => p.id === s.data.activeProfileId)?.subscriptions ?? NO_SUBSCRIPTIONS)
 }
 
 /** Reactive: whether the active profile is subscribed to a channel. */

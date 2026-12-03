@@ -1,0 +1,173 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 8200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(var(--blur));
+  outline: none;
+  animation: tubes-fade-in 180ms ease both;
+}
+
+.topBar {
+  position: absolute;
+  top: calc(var(--titlebar-height) + var(--space-3));
+  left: var(--space-4);
+  right: var(--space-4);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.counter {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.topActions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.action,
+.nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+
+.action {
+  width: 40px;
+  height: 40px;
+}
+
+.action:hover,
+.nav:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.action:active,
+.nav:active {
+  transform: scale(0.94);
+}
+
+.action:focus-visible,
+.nav:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+}
+
+.navPrev {
+  left: var(--space-4);
+}
+
+.navNext {
+  right: var(--space-4);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: calc(var(--titlebar-height) + 72px) 96px 64px;
+}
+
+.image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity 220ms ease,
+    transform 260ms ease;
+  user-select: none;
+}
+
+.imageLoaded {
+  opacity: 1;
+  transform: none;
+}
+
+.spinner {
+  position: absolute;
+  color: #fff;
+}
+
+.failed {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--fs-md);
+}
+
+.dots {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  transform: translateX(-50%);
+}
+
+.dot,
+.dotOn {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+
+.dotOn {
+  background: #fff;
+  transform: scale(1.25);
+}
+
+@media (max-width: 1000px) {
+  .stage {
+    padding-left: 72px;
+    padding-right: 72px;
+  }
+
+  .nav {
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+  }
+}

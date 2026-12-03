@@ -1,0 +1,45 @@
+.slot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  /* the ambient glow draws outside the box */
+  overflow: visible;
+  flex: 0 0 auto;
+}
+
+.normal {
+  /* keep 16:9 but never taller than the viewport allows */
+  width: min(100%, calc((100vh - var(--topbar-height, 56px) - var(--titlebar-height, 0px) - 96px) * 16 / 9));
+  margin-inline: auto;
+}
+
+.theater {
+  width: 100%;
+  max-height: calc(100vh - 160px);
+  border-radius: var(--radius);
+}
+
+.slot:empty {
+  background: #000;
+}
+
+/* Skeleton shimmer while the page waits for the video to load */
+.waiting:empty {
+  background: linear-gradient(100deg, var(--surface) 30%, var(--surface-2) 50%, var(--surface) 70%);
+  background-size: 300% 100%;
+  animation: slotShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes slotShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+:global(.no-animations) .waiting:empty {
+  animation: none;
+}

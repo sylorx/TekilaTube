@@ -1,0 +1,163 @@
+.page {
+  min-width: 0;
+}
+
+/* ---------- folder / new download panels ---------- */
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--space-5);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: border-color var(--transition);
+}
+
+.panel:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.panelIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--accent-soft), var(--secondary-soft));
+  color: var(--accent);
+}
+
+.panelText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.panelTitle {
+  font-weight: 650;
+  font-size: var(--fs-md);
+}
+
+.panelHint {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.folderPath {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folderError {
+  font-size: var(--fs-xs);
+  color: var(--danger);
+}
+
+.folderSkeleton {
+  display: block;
+  width: 60%;
+  height: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.panelActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- toolbar ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.search {
+  flex: 0 1 300px;
+  min-width: 200px;
+  margin-left: auto;
+}
+
+/* ---------- list ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 1280px;
+}
+
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.skThumb {
+  width: clamp(120px, 14vw, 176px);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-thumb);
+}
+
+.skLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.ctaLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  transition: background var(--transition);
+}
+
+.ctaLink:hover {
+  background: var(--accent-hover);
+  color: var(--accent-contrast);
+}
+
+.ctaLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

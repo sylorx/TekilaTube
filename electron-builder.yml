@@ -1,0 +1,57 @@
+appId: com.tubes.app
+productName: Tubes
+copyright: Copyright © 2026 Tubes
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**
+  - package.json
+  - resources/**
+  - '!**/*.map'
+asar: true
+asarUnpack:
+  - node_modules/ffmpeg-static/**
+npmRebuild: false
+protocols:
+  - name: Tubes
+    schemes:
+      - tubes
+win:
+  icon: resources/icon.png
+  executableName: Tubes
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Tubes
+  uninstallDisplayName: Tubes
+  artifactName: ${productName}-Setup-${version}.${ext}
+  deleteAppDataOnUninstall: false
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+mac:
+  icon: resources/icon.png
+  category: public.app-category.video
+  target:
+    - dmg
+dmg:
+  artifactName: ${productName}-${version}.${ext}
+linux:
+  icon: resources/icon.png
+  category: AudioVideo
+  target:
+    - AppImage
+    - deb
+  maintainer: Tubes
+appImage:
+  artifactName: ${productName}-${version}.${ext}

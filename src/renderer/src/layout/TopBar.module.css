@@ -1,0 +1,244 @@
+.bar {
+  position: relative;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(240px, 680px) minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  flex: none;
+  height: var(--topbar-height);
+  padding: 0 var(--space-4) 0 var(--space-3);
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.scrolled {
+  border-bottom-color: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.left,
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.right {
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.navButtons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: var(--space-1);
+}
+
+/* ---------- buttons ---------- */
+
+.tool {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  color: var(--text-muted);
+}
+
+.tool:not(:disabled):hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.tool:not(:disabled):active {
+  background: var(--surface-hover);
+  transform: scale(0.94);
+}
+
+.tool:disabled {
+  opacity: 0.3;
+}
+
+.toolActive {
+  color: var(--text);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 4px;
+  margin-left: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.brand:hover .brandName {
+  color: var(--accent);
+}
+
+.brandName {
+  font-size: var(--fs-lg);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+/* ---------- adblock pill ---------- */
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--border);
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+.shieldOn {
+  color: var(--success);
+  background: color-mix(in srgb, var(--success) 10%, transparent);
+  border-color: color-mix(in srgb, var(--success) 25%, transparent);
+}
+
+.shieldOn:hover {
+  background: color-mix(in srgb, var(--success) 18%, transparent);
+}
+
+.shieldOff {
+  padding: 0 9px;
+  color: var(--text-faint);
+}
+
+.shieldOff:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.pillCount {
+  display: inline-block;
+  color: var(--text);
+  transition: transform var(--transition);
+}
+
+.bump {
+  animation: bump 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes bump {
+  30% {
+    transform: translateY(-2px) scale(1.12);
+    color: var(--success);
+  }
+}
+
+/* ---------- download indicator ---------- */
+
+.download {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  color: var(--accent);
+  animation: tubes-pop-in var(--transition) both;
+}
+
+.download:hover {
+  background: var(--surface-2);
+}
+
+.ring {
+  position: absolute;
+  inset: 3px;
+  width: 32px;
+  height: 32px;
+  transform: rotate(-90deg);
+}
+
+.ringTrack {
+  fill: none;
+  stroke: var(--surface-hover);
+  stroke-width: 2.5;
+}
+
+.ringValue {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 400ms ease;
+}
+
+.downloadIcon {
+  position: relative;
+}
+
+.downloadCount {
+  position: absolute;
+  top: 0;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.done {
+  color: var(--success);
+}
+
+.error {
+  color: var(--danger);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 1180px) {
+  .brandName {
+    display: none;
+  }
+}
+
+@media (max-width: 1020px) {
+  .bar {
+    gap: var(--space-2);
+    grid-template-columns: max-content minmax(200px, 1fr) max-content;
+  }
+
+  .pillCount {
+    display: none;
+  }
+
+  .pill {
+    padding: 0 9px;
+  }
+}

@@ -1,0 +1,29 @@
+.spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.spinner svg {
+  animation: spin 0.8s linear infinite;
+}
+
+.track {
+  stroke: currentColor;
+  opacity: 0.18;
+}
+
+.arc {
+  stroke: currentColor;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* the spinner keeps turning even with animations disabled, but slower */
+:global(.no-animations) .spinner svg {
+  animation-duration: 1.6s;
+}

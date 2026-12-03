@@ -1,0 +1,123 @@
+.wrap {
+  --h: 38px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--h);
+  min-width: 0;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background var(--transition);
+}
+
+.sm {
+  --h: 32px;
+  padding: 0 var(--space-2);
+}
+
+.lg {
+  --h: 44px;
+  padding: 0 var(--space-4);
+}
+
+.wrap:hover:not(.disabled) {
+  border-color: var(--text-faint);
+}
+
+.wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  background: var(--surface);
+}
+
+.invalid,
+.invalid:hover:not(.disabled),
+.invalid:focus-within {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent);
+}
+
+.disabled {
+  opacity: 0.55;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.wrap:focus-within .icon {
+  color: var(--accent);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+}
+
+.lg .input {
+  font-size: var(--fs-md);
+}
+
+.input::placeholder {
+  color: var(--text-faint);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.input[type='number']::-webkit-inner-spin-button {
+  opacity: 0.5;
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface-hover);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.clear:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.suffix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}

@@ -1,0 +1,149 @@
+.wrap {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 var(--space-4);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    background var(--transition);
+}
+
+.sm .tab {
+  height: 32px;
+  padding: 0 var(--space-3);
+  font-size: var(--fs-xs);
+}
+
+.tab:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+
+.tab:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.selected {
+  color: var(--text);
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.selected .badge {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.indicator {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  transition:
+    transform var(--transition),
+    width var(--transition),
+    opacity var(--transition);
+}
+
+:global(.no-animations) .indicator {
+  transition: none;
+}
+
+/* underline variant */
+.underline .list {
+  border-bottom: 1px solid var(--border);
+}
+
+.underline .indicator {
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+
+/* pill variant */
+.pill .list {
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  gap: 2px;
+}
+
+.pill .tab {
+  height: 32px;
+  border-radius: var(--radius-pill);
+}
+
+.pill.sm .tab {
+  height: 28px;
+}
+
+.pill .indicator {
+  top: 4px;
+  bottom: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  z-index: 0;
+}

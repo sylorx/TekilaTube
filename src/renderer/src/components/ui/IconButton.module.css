@@ -1,0 +1,99 @@
+.btn {
+  --ib: 36px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--ib);
+  height: var(--ib);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition),
+    opacity var(--transition);
+}
+
+.btn svg {
+  width: calc(var(--ib) * 0.52);
+  height: calc(var(--ib) * 0.52);
+  flex-shrink: 0;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.xs {
+  --ib: 24px;
+}
+.sm {
+  --ib: 30px;
+}
+.md {
+  --ib: 36px;
+}
+.lg {
+  --ib: 44px;
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.solid {
+  background: var(--surface-2);
+}
+.solid:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.overlay {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(var(--blur));
+}
+.overlay:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.active {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.active:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+}

@@ -1,0 +1,554 @@
+/* ---------- center feedback ---------- */
+.centerFx {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.centerBubble {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  color: #fff;
+  animation: bubble 620ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes bubble {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+.pillFx {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  color: #fff;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: pill 900ms ease forwards;
+}
+
+.pillBar {
+  position: relative;
+  width: 80px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.pillBar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #fff;
+}
+
+@keyframes pill {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  15%,
+  70% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- seek ripple ---------- */
+.ripple {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 14;
+  width: 38%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  color: #fff;
+  animation: rippleFade 750ms ease forwards;
+}
+
+.rippleLeft {
+  left: 0;
+  border-radius: 0 50% 50% 0 / 0 50% 50% 0;
+}
+
+.rippleRight {
+  right: 0;
+  border-radius: 50% 0 0 50% / 50% 0 0 50%;
+}
+
+.rippleCircle {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.rippleContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.rippleArrows {
+  display: flex;
+  animation: arrows 750ms ease;
+}
+
+@keyframes rippleFade {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes arrows {
+  0% {
+    transform: scale(0.7);
+  }
+  40% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ---------- spinner ---------- */
+.spinnerWrap {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.spinner {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--player-accent);
+  animation: spin 0.85s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- captions ---------- */
+.captions {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  z-index: 13;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 86%;
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  transition: bottom var(--transition);
+}
+
+.captionsLifted {
+  bottom: calc(6% + 58px);
+}
+
+.captionLine {
+  padding: 0.08em 0.4em;
+  border-radius: 4px;
+  font-family: var(--font);
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.85);
+}
+
+/* ---------- SponsorBlock buttons ---------- */
+.segButtons {
+  position: absolute;
+  right: clamp(12px, 1.6vw, 20px);
+  bottom: 24px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  transition: bottom var(--transition);
+}
+
+.segButtonsLifted {
+  bottom: 84px;
+}
+
+.segBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 3px solid var(--sb-color);
+  border-radius: var(--radius);
+  background: rgba(16, 16, 20, 0.78);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  color: #fff;
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  animation: segIn 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.segBtn:hover {
+  background: rgba(36, 36, 42, 0.9);
+  transform: translateX(-2px);
+}
+
+.segBtn:focus-visible {
+  outline: 2px solid var(--player-accent);
+  outline-offset: 2px;
+}
+
+.segDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--sb-color);
+}
+
+.kbd {
+  padding: 0 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes segIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- blockers (error / upcoming) ---------- */
+.blocker {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.blockerBg {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(28px) brightness(0.4) saturate(1.2);
+  transform: scale(1.1);
+}
+
+.blockerCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 460px;
+  text-align: center;
+  animation: segIn 260ms ease;
+}
+
+.blockerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.blockerTitle {
+  margin: 4px 0 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.blockerText {
+  margin: 0;
+  max-height: 6.5em;
+  overflow: auto;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.blockerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.primaryBtn,
+.ghostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), filter var(--transition);
+}
+
+.primaryBtn {
+  border: 0;
+  background: var(--player-accent);
+  color: #fff;
+}
+
+.primaryBtn:hover {
+  filter: brightness(1.1);
+}
+
+.ghostBtn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.ghostBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.primaryBtn:active,
+.ghostBtn:active {
+  transform: scale(0.97);
+}
+
+.primaryBtn:focus-visible,
+.ghostBtn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.countdown {
+  margin-top: 6px;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- audio artwork ---------- */
+.artwork {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+}
+
+.artworkBg {
+  position: absolute;
+  inset: -60px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(40px) brightness(0.45) saturate(1.4);
+}
+
+.artworkInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4cqw, 48px);
+  height: 100%;
+  padding: 6% 8% 70px;
+  color: #fff;
+}
+
+.artworkCover {
+  flex: 0 0 auto;
+  width: clamp(110px, 30cqw, 360px);
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  transform: scale(0.94);
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.artworkPlaying {
+  transform: scale(1);
+}
+
+.artworkMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 50%;
+}
+
+.artworkTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  font-size: clamp(16px, 2.6cqw, 30px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.artworkChannel {
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: clamp(13px, 1.6cqw, 18px);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+  margin-top: 8px;
+}
+
+.eq span {
+  width: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--player-accent);
+}
+
+.eqOn span {
+  animation: eq 900ms ease-in-out infinite;
+}
+
+.eqOn span:nth-child(2) {
+  animation-delay: -300ms;
+}
+.eqOn span:nth-child(3) {
+  animation-delay: -600ms;
+}
+.eqOn span:nth-child(4) {
+  animation-delay: -150ms;
+}
+.eqOn span:nth-child(5) {
+  animation-delay: -450ms;
+}
+
+@keyframes eq {
+  0%,
+  100% {
+    height: 4px;
+  }
+  50% {
+    height: 18px;
+  }
+}
+
+:global(.no-animations) .centerBubble,
+:global(.no-animations) .pillFx,
+:global(.no-animations) .ripple,
+:global(.no-animations) .rippleArrows,
+:global(.no-animations) .segBtn,
+:global(.no-animations) .blockerCard,
+:global(.no-animations) .eqOn span {
+  animation-duration: 1ms;
+}
+
+:global(.no-animations) .eqOn span {
+  animation: none;
+  height: 10px;
+}

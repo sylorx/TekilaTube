@@ -1,0 +1,38 @@
+.avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--accent) var(--mix, 50%), var(--secondary));
+  color: var(--accent-contrast);
+  user-select: none;
+  isolation: isolate;
+}
+
+.square {
+  border-radius: var(--radius);
+}
+
+.initials {
+  font-family: var(--font);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.loaded {
+  opacity: 1;
+}

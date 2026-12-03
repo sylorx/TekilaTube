@@ -1,0 +1,147 @@
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  outline: none;
+}
+
+.content {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  min-height: 100%;
+}
+
+@media (max-width: 1280px) {
+  .content {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+}
+
+@media (max-width: 1000px) {
+  .content {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}
+
+@media (min-width: 2400px) {
+  .content {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+/* ---------- drawer ---------- */
+
+.backdrop {
+  position: fixed;
+  inset: var(--titlebar-height) 0 0 0;
+  z-index: 85;
+  background: var(--overlay);
+  backdrop-filter: blur(calc(var(--blur) / 4));
+  animation: tubes-fade-in var(--transition) both;
+}
+
+/* ---------- skip link ---------- */
+
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--transition);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* ---------- drag & drop overlay ---------- */
+
+.drop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background: var(--overlay);
+  backdrop-filter: blur(var(--blur));
+  pointer-events: none;
+  animation: tubes-fade-in var(--transition) both;
+}
+
+.dropCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 420px;
+  padding: var(--space-6) calc(var(--space-6) + var(--space-2));
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--accent);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  animation: tubes-pop-in var(--transition) both;
+}
+
+.dropCard strong {
+  font-size: var(--fs-lg);
+}
+
+.dropCard span:last-child {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.dropIcon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+}

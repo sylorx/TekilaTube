@@ -1,0 +1,172 @@
+.root {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.hitbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 18px;
+  cursor: pointer;
+  outline: none;
+  touch-action: none;
+}
+
+.hitbox:focus-visible .track {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+}
+
+.track {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 3px;
+  transition: height var(--transition);
+}
+
+.active .track,
+.hitbox:focus-visible .track {
+  height: 5px;
+}
+
+.segment {
+  position: relative;
+  flex-basis: 0;
+  min-width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 1px;
+  overflow: hidden;
+  transition: transform var(--transition);
+}
+
+.segmentHover {
+  transform: scaleY(1.6);
+}
+
+.buffered,
+.hoverFill,
+.sponsor {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.buffered {
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.hoverFill {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--player-accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.sponsor {
+  z-index: 2;
+  opacity: 0.92;
+}
+
+.poi {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 7px;
+  height: 7px;
+  border-radius: 1px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 4;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--player-accent);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0, 0, 0, 0.4);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform var(--transition);
+  pointer-events: none;
+}
+
+.active .thumb,
+.hitbox:focus-visible .thumb {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.dragging .thumb {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: tipIn 120ms ease-out;
+}
+
+.preview {
+  background-color: #000;
+  background-repeat: no-repeat;
+  border-radius: var(--radius-sm);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+
+.chapter {
+  max-width: 240px;
+  overflow: hidden;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+.time {
+  padding: 2px 8px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.72);
+  border-radius: var(--radius-pill);
+}
+
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+:global(.no-animations) .tooltip {
+  animation: none;
+}

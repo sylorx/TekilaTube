@@ -1,0 +1,92 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  max-width: var(--content-max);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---------- sticky glass toolbar ---------- */
+.toolbar {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter: blur(var(--blur)) saturate(1.4);
+  box-shadow: var(--shadow-sm);
+}
+
+:global(.no-blur) .toolbar {
+  background: var(--bg);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.count svg {
+  flex-shrink: 0;
+  color: var(--text-faint);
+}
+
+.filter {
+  flex: 0 1 300px;
+  min-width: 180px;
+  transition: flex-basis var(--transition);
+}
+
+.filter:focus-within {
+  flex-basis: 360px;
+}
+
+/* ---------- filter summary ---------- */
+.filterInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: 0 var(--space-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  animation: tubes-fade-in 200ms ease both;
+}
+
+.filterPartial {
+  color: var(--text-faint);
+}
+
+/* ---------- numbered video list ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+}
+
+.skeleton {
+  margin-top: var(--space-3);
+}

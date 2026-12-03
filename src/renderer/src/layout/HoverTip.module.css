@@ -1,0 +1,38 @@
+.anchor {
+  display: contents;
+}
+
+.tip {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  max-width: 280px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--fs-xs);
+  font-weight: 550;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: var(--shadow);
+  animation: tubes-fade-in var(--transition) both;
+}
+
+.bottom {
+  transform: translateX(-50%);
+}
+
+.top {
+  transform: translate(-50%, -100%);
+}
+
+.right {
+  transform: translateY(-50%);
+}
+
+.left {
+  transform: translate(-100%, -50%);
+}

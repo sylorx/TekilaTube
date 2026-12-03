@@ -1,0 +1,81 @@
+.bar {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 var(--titlebar-height);
+  height: var(--titlebar-height);
+  background: var(--bg);
+  color: var(--text-muted);
+  user-select: none;
+  -webkit-app-region: drag;
+  transition: color var(--transition);
+}
+
+.blurred {
+  color: var(--text-faint);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  min-width: 0;
+}
+
+.mac .brand {
+  /* leave room for the traffic lights */
+  padding-left: 80px;
+}
+
+.name {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.drag {
+  flex: 1;
+}
+
+.controls {
+  display: flex;
+  align-items: stretch;
+  -webkit-app-region: no-drag;
+}
+
+.ctrl {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  border-radius: 0;
+  color: var(--text-muted);
+  -webkit-app-region: no-drag;
+}
+
+.ctrl:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.ctrl:active {
+  background: var(--surface-2);
+}
+
+.ctrl:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+.close:hover {
+  background: #e81123;
+  color: #ffffff;
+}
+
+.close:active {
+  background: #f1707a;
+  color: #ffffff;
+}

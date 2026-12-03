@@ -1,0 +1,254 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.sectionTitle svg {
+  color: var(--accent);
+}
+
+.total {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* ---- single comment ---- */
+.comment {
+  display: flex;
+  gap: var(--space-3);
+  min-width: 0;
+  animation: tubes-fade-in 240ms ease both;
+}
+
+.reply {
+  gap: var(--space-2);
+}
+
+.avatarLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  border-radius: 50%;
+  transition: transform var(--transition);
+}
+
+.avatarLink:hover {
+  transform: scale(1.06);
+}
+
+.commentBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pinned {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.commentHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.authorLink {
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.author {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.authorLink:hover .author {
+  color: var(--accent);
+}
+
+.owner {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--text-muted);
+  color: var(--bg);
+}
+
+.authorLink:hover .owner {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.time {
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.content {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.commentFoot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4px;
+}
+
+.likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+.heart {
+  position: relative;
+  display: inline-flex;
+}
+
+.heartIcon {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  color: var(--danger);
+  filter: drop-shadow(0 0 1px var(--bg));
+}
+
+.repliesToggle,
+.moreReplies {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  margin-left: -8px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.repliesToggle:hover,
+.moreReplies:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.moreReplies:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.replies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-1);
+}
+
+.replyError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--danger);
+  font-size: var(--fs-sm);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}
+
+/* ---- skeleton ---- */
+.skeletonRow {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.skeletonAvatar {
+  display: block;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.skeletonLines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.skeletonLine {
+  display: block;
+  height: 11px;
+  border-radius: var(--radius-sm);
+}

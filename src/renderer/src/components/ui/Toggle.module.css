@@ -1,0 +1,109 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.row.disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--fs-md);
+  font-weight: 500;
+  color: var(--text);
+}
+
+.description {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.switch {
+  --w: 42px;
+  --h: 24px;
+  --p: 3px;
+  position: relative;
+  flex-shrink: 0;
+  width: var(--w);
+  height: var(--h);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.sm {
+  --w: 34px;
+  --h: 20px;
+  --p: 2px;
+}
+
+.switch:hover:not(:disabled) {
+  border-color: var(--text-faint);
+}
+
+.switch:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.switch:disabled {
+  cursor: not-allowed;
+}
+
+.thumb {
+  position: absolute;
+  top: calc(var(--p) - 1px);
+  left: calc(var(--p) - 1px);
+  width: calc(var(--h) - var(--p) * 2);
+  height: calc(var(--h) - var(--p) * 2);
+  border-radius: 50%;
+  background: var(--text-muted);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    background var(--transition),
+    width var(--transition);
+}
+
+.switch:active:not(:disabled) .thumb {
+  width: calc(var(--h) - var(--p) * 2 + 4px);
+}
+
+.on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.on:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+.on .thumb {
+  background: var(--accent-contrast);
+  transform: translateX(calc(var(--w) - var(--h)));
+}
+
+.on:active:not(:disabled) .thumb {
+  transform: translateX(calc(var(--w) - var(--h) - 4px));
+}

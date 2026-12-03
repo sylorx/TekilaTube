@@ -1,0 +1,118 @@
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 1.5);
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap);
+  row-gap: calc(var(--gap) * 1.4);
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 1280px;
+}
+
+.inlineError {
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.moreSkeleton {
+  opacity: 0.7;
+}
+
+/* ---------- shelves ---------- */
+.shelf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.shelfHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.shelfTitle {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.shelfActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.shelfViewport {
+  position: relative;
+  min-width: 0;
+}
+
+.shelfRow {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(var(--card-min, 280px), 82%);
+  gap: var(--gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px var(--space-2);
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 2px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.shelfRow::-webkit-scrollbar {
+  display: none;
+}
+
+.shelfRow > * {
+  scroll-snap-align: start;
+}
+
+.fade {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.fadeStart {
+  left: 0;
+  background: linear-gradient(to right, var(--bg), transparent);
+}
+
+.fadeEnd {
+  right: 0;
+  background: linear-gradient(to left, var(--bg), transparent);
+}
+
+.fadeHidden {
+  opacity: 0;
+}

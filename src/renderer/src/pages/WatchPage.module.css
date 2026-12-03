@@ -1,0 +1,100 @@
+.page {
+  container: watch / inline-size;
+  min-width: 0;
+  padding-bottom: var(--space-6);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 30%, 430px);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'player side'
+    'info side'
+    'comments side';
+  gap: var(--space-4) var(--space-5);
+  align-items: start;
+}
+
+.theater {
+  grid-template-areas:
+    'player player'
+    'info side'
+    'comments side';
+}
+
+.noSide {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'player'
+    'info'
+    'comments';
+}
+
+.player {
+  grid-area: player;
+  min-width: 0;
+}
+
+.info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.comments {
+  grid-area: comments;
+  min-width: 0;
+  padding-top: var(--space-2);
+}
+
+.playerSkeleton {
+  display: block;
+  width: min(100%, calc((100vh - var(--topbar-height, 56px) - var(--titlebar-height, 0px) - 96px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  border-radius: var(--radius-lg);
+}
+
+.playerSkeletonTheater {
+  width: 100%;
+  max-height: calc(100vh - 160px);
+  border-radius: var(--radius);
+}
+
+/* Large screens: a little more breathing room for the sidebar */
+@container watch (min-width: 1800px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) clamp(380px, 26%, 480px);
+    column-gap: var(--space-6);
+  }
+}
+
+/* Single column below ~1000px of content width */
+@container watch (max-width: 1000px) {
+  .grid,
+  .theater,
+  .noSide {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'player'
+      'info'
+      'side'
+      'comments';
+  }
+
+  .comments {
+    padding-top: 0;
+  }
+}

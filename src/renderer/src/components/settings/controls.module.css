@@ -1,0 +1,111 @@
+.selectWrap {
+  display: flex;
+  max-width: 100%;
+}
+
+.sliderWrap {
+  max-width: 100%;
+  min-width: 160px;
+}
+
+.textWrap {
+  flex: 1 1 260px;
+  min-width: 200px;
+}
+
+.textInput {
+  width: 100%;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--danger);
+}
+
+.saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--success);
+  animation: tubes-fade-in 200ms ease both;
+}
+
+/* ---------- segmented ---------- */
+
+.segmented {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: calc(var(--radius) - 3px);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.seg-sm .segment {
+  padding: 4px 10px;
+  font-size: var(--fs-xs);
+}
+
+.segment:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.segment:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.segment:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.segmentOn,
+.segmentOn:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm), inset 0 0 0 1px var(--border);
+}
+
+.segmentIcon {
+  display: inline-flex;
+}
+
+.segmentOn .segmentIcon {
+  color: var(--accent);
+}

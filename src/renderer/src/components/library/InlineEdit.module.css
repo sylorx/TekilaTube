@@ -1,0 +1,94 @@
+.display {
+  margin: 0;
+  min-width: 0;
+}
+
+.static {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 100%;
+  margin: -4px -8px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: text;
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.trigger:hover {
+  background: color-mix(in srgb, var(--surface-hover) 70%, transparent);
+  border-color: var(--border);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.multi .text {
+  white-space: pre-wrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.placeholder {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+.pencil {
+  flex-shrink: 0;
+  margin-top: 0.3em;
+  color: var(--text-faint);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.trigger:hover .pencil,
+.trigger:focus-visible .pencil {
+  opacity: 1;
+}
+
+.field {
+  display: block;
+  margin: -5px -9px;
+  padding: 4px 8px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+  width: calc(100% + 18px);
+}
+
+.area {
+  resize: none;
+  overflow: hidden;
+  min-height: 3.2em;
+}

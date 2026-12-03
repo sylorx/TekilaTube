@@ -1,0 +1,377 @@
+.sidebar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  height: 100%;
+  background: var(--bg);
+  transition: width var(--transition);
+  user-select: none;
+}
+
+.expanded {
+  width: var(--sidebar-width);
+}
+
+.collapsed {
+  width: var(--sidebar-collapsed-width);
+}
+
+.overlay {
+  position: fixed;
+  top: var(--titlebar-height);
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  width: max(var(--sidebar-width), 260px);
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  animation: drawer-in var(--transition) both;
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  scrollbar-gutter: stable;
+  /* thin scrollbar that only shows on hover */
+  scrollbar-color: transparent transparent;
+}
+
+.scroll:hover {
+  scrollbar-color: var(--surface-hover) transparent;
+}
+
+.scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.scroll::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-width: 2px;
+}
+
+.scroll:hover::-webkit-scrollbar-thumb {
+  background-color: var(--surface-hover);
+}
+
+.collapsed .scroll {
+  padding-left: 6px;
+  padding-right: 6px;
+  scrollbar-gutter: auto;
+  scrollbar-width: none;
+}
+
+.collapsed .scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionTitle {
+  padding: var(--space-2) 12px var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-faint);
+}
+
+.divider {
+  height: 1px;
+  margin: var(--space-2) 10px;
+  background: var(--border);
+}
+
+/* ---------- items ---------- */
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: calc(var(--space-6) + var(--space-2));
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.item:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.item:active {
+  background: var(--surface-hover);
+}
+
+.item:focus-visible {
+  outline-offset: -2px;
+}
+
+.item::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 4px;
+  height: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+  transform: translateY(-50%);
+  transition: height var(--transition);
+}
+
+.active {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.active:hover {
+  background: var(--accent-soft);
+}
+
+.active::before {
+  height: 60%;
+}
+
+.active .icon {
+  color: var(--accent);
+}
+
+.small {
+  height: calc(var(--space-5) + var(--space-3));
+  min-height: 32px;
+  font-weight: 450;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  transition: color var(--transition);
+}
+
+.label {
+  flex: 1;
+}
+
+.badge {
+  flex: none;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.active .badge {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.badgeDot {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+
+.itemCollapsed {
+  justify-content: center;
+  padding: 0;
+  height: 44px;
+}
+
+.itemCollapsed::before {
+  left: -6px;
+}
+
+.itemCollapsed.small {
+  height: 40px;
+}
+
+/* ---------- playlist sublist ---------- */
+
+.sublist {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-left: 22px;
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+.sublist .item {
+  gap: 10px;
+  padding: 0 10px;
+}
+
+.sublist .item::before {
+  left: -9px;
+}
+
+.moreLink {
+  padding: 4px 10px 6px;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
+}
+
+.moreLink:hover {
+  color: var(--accent);
+}
+
+/* ---------- channel list ---------- */
+
+.sectionToggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: var(--space-2) 12px var(--space-1);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-faint);
+  text-align: left;
+}
+
+.sectionToggle:hover {
+  color: var(--text);
+}
+
+.count {
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  font-size: 0.95em;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.toggleIcon {
+  margin-left: auto;
+  transition: transform var(--transition);
+}
+
+.toggleClosed {
+  transform: rotate(-90deg);
+}
+
+.channelList {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  animation: tubes-fade-in var(--transition) both;
+}
+
+.collapsed .channelList {
+  gap: 2px;
+}
+
+.moreButton {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.moreButton svg {
+  flex: none;
+  width: 24px;
+  transition: transform var(--transition);
+}
+
+.moreButton:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+.emptySubs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 6px;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+}
+
+.emptyTitle {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.emptyHint {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+  line-height: 1.4;
+}
+
+/* ---------- footer ---------- */
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.collapsed .footer {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.profile {
+  display: flex;
+}

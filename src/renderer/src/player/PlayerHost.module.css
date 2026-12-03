@@ -1,0 +1,103 @@
+/* The persistent player node (moved between slot / mini frame / parking). */
+.host {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
+/* Off-screen parking spot: keeps the media element in the document (no pause, no reload). */
+.parking {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 640px;
+  height: 360px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* ---- floating mini player ------------------------------------------------ */
+.mini {
+  position: fixed;
+  z-index: 900;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  background: #000;
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  cursor: grab;
+  touch-action: none;
+  animation: miniIn 280ms cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  transition: box-shadow var(--transition);
+}
+
+.mini:hover {
+  box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.miniMoving {
+  cursor: grabbing;
+  user-select: none;
+  transition: none;
+}
+
+.miniInner {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.resize {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  z-index: 60;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  cursor: nwse-resize;
+  outline: none;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.resize::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid rgba(255, 255, 255, 0.9);
+  border-left: 2px solid rgba(255, 255, 255, 0.9);
+  border-top-left-radius: 4px;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+.mini:hover .resize,
+.resize:focus-visible,
+.miniMoving .resize {
+  opacity: 1;
+}
+
+.resize:focus-visible::before {
+  border-color: var(--player-accent);
+}
+
+@keyframes miniIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:global(.no-animations) .mini {
+  animation: none;
+}

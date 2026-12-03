@@ -1,0 +1,139 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--card-border, transparent);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  transition:
+    background var(--transition),
+    border-color var(--transition);
+  animation: tubes-rise-in 320ms ease both;
+}
+
+.collapsedCard:hover {
+  background: var(--surface-hover);
+}
+
+.clickArea {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.collapsedCard .clickArea {
+  cursor: pointer;
+}
+
+.clickArea:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.body {
+  min-width: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.clamped {
+  max-height: calc(1.6em * 3);
+  overflow: hidden;
+}
+
+.faded {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-4) var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  animation: tubes-fade-in 220ms ease both;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.group:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.groupTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+}
+
+.groupTitle svg {
+  color: var(--accent);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.listRow {
+  display: grid;
+  grid-template-columns: minmax(90px, 38%) 1fr;
+  gap: var(--space-3);
+  font-size: var(--fs-sm);
+}
+
+.listRow dt {
+  color: var(--text-muted);
+}
+
+.listRow dd {
+  margin: 0;
+  min-width: 0;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 4px 4px;
+  margin-left: -4px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.toggle:hover {
+  background: var(--surface-2);
+  color: var(--accent);
+}

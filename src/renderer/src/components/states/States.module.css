@@ -1,0 +1,250 @@
+/* ---------- empty / error ---------- */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  max-width: 520px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  animation: stateIn 260ms ease both;
+}
+
+:global(.no-animations) .state {
+  animation: none;
+}
+
+.stateCompact {
+  padding: var(--space-4);
+}
+
+.stateIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.stateCompact .stateIcon {
+  width: 48px;
+  height: 48px;
+}
+
+.stateIconError {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+  box-shadow: none;
+}
+
+.stateTitle {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.stateText {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.stateAction {
+  margin-top: var(--space-3);
+}
+
+.details {
+  max-width: 100%;
+  margin-top: var(--space-1);
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+.details summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+.details summary:hover {
+  color: var(--text-muted);
+}
+
+.code {
+  display: block;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 160px;
+  overflow: auto;
+}
+
+.errorInline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+
+.errorInlineIcon {
+  flex-shrink: 0;
+  color: var(--danger);
+}
+
+.errorInlineText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes stateIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- skeletons ---------- */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text) 6%, transparent), transparent);
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+:global(.no-animations) .shimmer::after {
+  animation: none;
+  display: none;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.skGrid {
+  display: grid;
+  gap: var(--gap);
+  row-gap: calc(var(--gap) * 1.5);
+}
+
+.skCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.skThumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-thumb);
+}
+
+.skMeta {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.skAvatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.skLines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.skLine {
+  height: 12px;
+  border-radius: var(--radius-pill);
+}
+
+.skLineSm {
+  height: 10px;
+}
+
+.skChannel {
+  align-items: center;
+  padding: var(--space-4) var(--space-2);
+}
+
+.skAvatarLg {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+}
+
+.skPill {
+  width: 96px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+}
+
+.skList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.skRow {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.skRowThumb {
+  flex-shrink: 0;
+  width: clamp(200px, 30%, 360px);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-thumb);
+}
+
+.skRowCompact {
+  gap: var(--space-2);
+}
+
+.skRowCompact .skRowThumb {
+  width: 168px;
+}
