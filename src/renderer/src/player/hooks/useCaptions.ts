@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { CaptionTrack, VideoDetails } from '@shared/types'
 import { api, cleanIpcError } from '../../lib/api'
-import { useSettings } from '../../store/settings'
+import { updateSettings, useSettings } from '../../store/settings'
 import { useT } from '../../i18n'
 import { toast } from '../notify'
 
@@ -13,6 +13,10 @@ export interface CaptionsApi {
   lines: string[]
   select(track: CaptionTrack | null): void
   toggle(): void
+  /** second subtitle (dual subtitles) */
+  second: CaptionTrack | null
+  lines2: string[]
+  selectSecond(track: CaptionTrack | null): void
 }
 
 /** Language the user explicitly picked this session (carries over to the next videos). */
@@ -158,5 +162,61 @@ export function useCaptions(video: HTMLVideoElement | null, details: VideoDetail
     select(track)
   }, [active, tracks, select, settings.preferredCaptionLanguage, settings.language, settings.contentLanguage])
 
-  return useMemo(() => ({ tracks, active, loading, lines, select, toggle }), [tracks, active, loading, lines, select, toggle])
+  // ---- second subtitle ------------------------------------------------------------
+  const [lines2, setLines2] = useState<string[]>([])
+  const track2Ref = useRef<{ el: HTMLTrackElement; url: string } | null>(null)
+  const req2 = useRef(0)
+  const secondLang = settings.secondaryCaptionLanguage
+  const second = useMemo(() => {
+    if (!secondLang || !active) return null
+    const tr = pickTrack(tracks, secondLang)
+    return tr && tr.url !== active.url ? tr : null
+  }, [secondLang, active, tracks])
+
+  useEffect(() => {
+    const req = ++req2.current
+    const drop = (): void => {
+      if (track2Ref.current) {
+        track2Ref.current.el.remove()
+        URL.revokeObjectURL(track2Ref.current.url)
+        track2Ref.current = null
+      }
+      setLines2([])
+    }
+    drop()
+    if (!second || !video) return drop
+    api.yt
+      .captionVtt(second.url)
+      .then((vtt) => {
+        if (req !== req2.current) return
+        const url = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt' }))
+        const el = document.createElement('track')
+        el.kind = 'subtitles'
+        el.label = second.label
+        el.srclang = second.languageCode
+        el.src = url
+        video.appendChild(el)
+        track2Ref.current = { el, url }
+        const tt = el.track
+        tt.mode = 'hidden'
+        const onCue = (): void => {
+          const cues = tt.activeCues
+          const out: string[] = []
+          if (cues) for (let i = 0; i < cues.length; i++) out.push(...cueLines(cues[i]))
+          setLines2(out.filter((l, i) => out.indexOf(l) === i))
+        }
+        tt.addEventListener('cuechange', onCue)
+      })
+      .catch(() => undefined)
+    return drop
+  }, [second, video])
+
+  const selectSecond = useCallback((track: CaptionTrack | null) => {
+    void updateSettings({ secondaryCaptionLanguage: track ? track.languageCode : '' })
+  }, [])
+
+  return useMemo(
+    () => ({ tracks, active, loading, lines, select, toggle, second, lines2, selectSecond }),
+    [tracks, active, loading, lines, select, toggle, second, lines2, selectSecond]
+  )
 }

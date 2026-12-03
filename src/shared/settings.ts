@@ -118,6 +118,8 @@ export interface Settings {
   captionFontSize: number // percent 50..300
   captionBackgroundOpacity: number // 0..1
   captionColor: string
+  /** language code of a second subtitle shown under the first ('' = off) */
+  secondaryCaptionLanguage: string
   preferredAudioLanguage: string
   preferVp9: boolean
   preferAv1: boolean
@@ -331,6 +333,7 @@ export const DEFAULT_SETTINGS: Settings = {
   captionFontSize: 100,
   captionBackgroundOpacity: 0.6,
   captionColor: '#ffffff',
+  secondaryCaptionLanguage: '',
   preferredAudioLanguage: '',
   preferVp9: true,
   preferAv1: false,

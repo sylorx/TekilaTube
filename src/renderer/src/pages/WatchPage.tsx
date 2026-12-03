@@ -10,6 +10,7 @@ import { ADHOC_QUEUE_ID, playerBridge, seekTo, usePlayerStore } from '../player/
 import VideoInfo from '../components/watch/VideoInfo'
 import DescriptionCard from '../components/watch/DescriptionCard'
 import ChaptersPanel from '../components/watch/ChaptersPanel'
+import TranscriptPanel from '../components/watch/TranscriptPanel'
 import CommentsSection from '../components/watch/CommentsSection'
 import PlaylistPanel from '../components/watch/PlaylistPanel'
 import RelatedList from '../components/watch/RelatedList'
@@ -135,7 +136,7 @@ function WatchView({ id }: { id: string }): ReactNode {
   const details = state.details
   const showSlot = !!details || playerHasThis
   const hasChapters = !!details && !settings.hideChapters && details.chapters.length > 0
-  const hasSide = !!listId || hasChapters || !settings.hideRecommended
+  const hasSide = !!listId || hasChapters || !settings.hideRecommended || (!!details && details.captions.length > 0)
 
   return (
     <div className={styles.page}>
@@ -156,6 +157,7 @@ function WatchView({ id }: { id: string }): ReactNode {
           <aside className={styles.side} aria-label={t('watch.side.label')}>
             {listId && <PlaylistPanel listId={listId} local={local} videoId={id} indexParam={indexParam} />}
             {details && hasChapters && <ChaptersPanel videoId={details.id} chapters={details.chapters} duration={details.duration} />}
+            {details && details.captions.length > 0 && <TranscriptPanel videoId={details.id} tracks={details.captions} />}
             {!settings.hideRecommended &&
               (details ? (
                 <RelatedList videoId={details.id} items={details.related} continuation={details.relatedContinuation} inPlaylist={!!listId} />

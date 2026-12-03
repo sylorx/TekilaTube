@@ -38,7 +38,9 @@ const TEXT = {
     expired: 'Akış bağlantısının süresi doldu',
     incomplete: 'İndirme eksik tamamlandı',
     notFound: 'Dosya bulunamadı',
-    chooseFolder: 'İndirme klasörünü seçin'
+    chooseFolder: 'İndirme klasörünü seçin',
+    noFfmpeg: 'Klip için ffmpeg gerekli',
+    badRange: 'Geçersiz klip aralığı'
   },
   en: {
     interrupted: 'Download interrupted (app was closed)',
@@ -50,6 +52,8 @@ const TEXT = {
     expired: 'The stream link expired',
     incomplete: 'Download finished incomplete',
     notFound: 'File not found',
+    noFfmpeg: 'ffmpeg is required for clips',
+    badRange: 'Invalid clip range',
     chooseFolder: 'Choose download folder'
   }
 } as const
@@ -671,6 +675,70 @@ async function doSubtitle(job: Job, folder: string, base: string): Promise<strin
   return final
 }
 
+const MAX_CLIP_SECONDS = 600
+const MAX_GIF_SECONDS = 30
+
+function stamp(sec: number): string {
+  const s = Math.max(0, Math.floor(sec))
+  const h = Math.floor(s / 3600)
+  const m = Math.floor((s % 3600) / 60)
+  const r = s % 60
+  return `${h ? `${h}-` : ''}${String(m).padStart(h ? 2 : 1, '0')}-${String(r).padStart(2, '0')}`
+}
+
+/** Cut [clipStart, clipEnd] into an mp4 (re-encoded, frame accurate) or an animated gif. */
+async function doClip(job: Job, folder: string, base: string, attempt: number, gif: boolean): Promise<string> {
+  const { req } = job
+  if (!ffmpegBinary()) throw new Error(txt('noFfmpeg'))
+  const start = Math.max(0, Number(req.clipStart) || 0)
+  let end = Number(req.clipEnd) || 0
+  if (!(end > start + 0.2)) throw new Error(txt('badRange'))
+  end = Math.min(end, start + (gif ? MAX_GIF_SECONDS : MAX_CLIP_SECONDS))
+  const duration = (end - start).toFixed(3)
+  const formats = await loadStreams(req.videoId, attempt)
+  const video = pickVideo(formats, gif ? 480 : 720) ?? undefined
+  const audio = gif ? undefined : pickAudio(formats, true)
+  const muxed = !video ? pickMuxed(formats, 720) : undefined
+  const vSrc = video ?? muxed
+  if (!vSrc) throw new Error(txt('noFormats'))
+  job.progress.reset((vSrc.contentLength ?? 0) + (audio?.contentLength ?? 0))
+  emitProgress(job, true)
+  const vPath = join(job.tempDir, `v.${isMp4(vSrc) ? 'mp4' : 'webm'}`)
+  await downloadUrl(job, vSrc.url, vPath, vSrc.contentLength)
+  let aPath: string | undefined
+  if (audio && video) {
+    aPath = join(job.tempDir, `a.${isMp4(audio) ? 'm4a' : 'webm'}`)
+    await downloadUrl(job, audio.url, aPath, audio.contentLength)
+  }
+  const name = `${base} [${stamp(start)} – ${stamp(end)}]`
+  if (gif) {
+    const out = join(job.tempDir, 'clip.gif')
+    await runFfmpeg(job, [
+      '-ss', start.toFixed(3), '-t', duration, '-i', vPath,
+      '-vf', 'fps=12,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=4',
+      '-loop', '0', out
+    ])
+    const final = await uniquePath(folder, name, '.gif')
+    await moveFile(out, final)
+    return final
+  }
+  const out = join(job.tempDir, 'clip.mp4')
+  const inputs = ['-ss', start.toFixed(3), '-t', duration, '-i', vPath]
+  if (aPath) inputs.push('-ss', start.toFixed(3), '-t', duration, '-i', aPath)
+  await runFfmpeg(job, [
+    ...inputs,
+    '-map', '0:v:0',
+    ...(aPath ? ['-map', '1:a:0'] : ['-map', '0:a:0?']),
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', '160k',
+    '-movflags', '+faststart',
+    out
+  ])
+  const final = await uniquePath(folder, name, '.mp4')
+  await moveFile(out, final)
+  return final
+}
+
 async function runJob(job: Job): Promise<void> {
   const { item, req } = job
   item.status = 'downloading'
@@ -696,6 +764,10 @@ async function runJob(job: Job): Promise<void> {
             break
           case 'subtitle':
             final = await doSubtitle(job, folder, base)
+            break
+          case 'clip':
+          case 'gif':
+            final = await doClip(job, folder, base, attempt, req.kind === 'gif')
             break
         }
       } catch (err) {
@@ -759,7 +831,7 @@ export function listDownloads(): DownloadItem[] {
 
 export function startDownload(req: DownloadRequest): DownloadItem {
   if (!req || !VIDEO_ID_RE.test(String(req.videoId))) throw new Error('Invalid video id')
-  if (!['video', 'audio', 'thumbnail', 'subtitle'].includes(req.kind)) throw new Error('Invalid download kind')
+  if (!['video', 'audio', 'thumbnail', 'subtitle', 'clip', 'gif'].includes(req.kind)) throw new Error('Invalid download kind')
   const id = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`
   const item: DownloadItem = {
     id,

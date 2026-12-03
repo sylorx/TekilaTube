@@ -552,3 +552,9 @@
   animation: none;
   height: 10px;
 }
+
+.captionSecond {
+  color: #ffe58a !important;
+  font-weight: 450;
+  opacity: 0.95;
+}

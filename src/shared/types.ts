@@ -416,7 +416,7 @@ export interface AdblockStats {
 // Downloads
 // ---------------------------------------------------------------------------
 
-export type DownloadKind = 'video' | 'audio' | 'thumbnail' | 'subtitle'
+export type DownloadKind = 'video' | 'audio' | 'thumbnail' | 'subtitle' | 'clip' | 'gif'
 
 export interface DownloadRequest {
   videoId: string
@@ -428,6 +428,9 @@ export interface DownloadRequest {
   maxHeight?: number
   /** captions language for subtitle downloads */
   languageCode?: string
+  /** clip / gif range in seconds */
+  clipStart?: number
+  clipEnd?: number
 }
 
 export interface DownloadItem {

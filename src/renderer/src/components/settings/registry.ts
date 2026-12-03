@@ -168,6 +168,7 @@ export const SETTING_SECTION: { [K in keyof Settings]: SectionId } = {
   captionFontSize: 'captions',
   captionBackgroundOpacity: 'captions',
   captionColor: 'captions',
+  secondaryCaptionLanguage: 'captions',
   // sponsorblock
   sponsorBlockEnabled: 'sponsorblock',
   sponsorBlockServer: 'sponsorblock',

@@ -95,7 +95,7 @@ export function BufferSpinner({ show }: { show: boolean }) {
 
 export function CaptionOverlay({ lifted }: { lifted: boolean }) {
   const { captions, settings } = usePlayer()
-  if (!captions.active || captions.lines.length === 0) return null
+  if (!captions.active || (captions.lines.length === 0 && captions.lines2.length === 0)) return null
   const style = {
     color: settings.captionColor || '#fff',
     background: `rgba(8, 8, 8, ${settings.captionBackgroundOpacity})`,
@@ -105,6 +105,11 @@ export function CaptionOverlay({ lifted }: { lifted: boolean }) {
     <div className={cx(styles.captions, lifted && styles.captionsLifted)} aria-live="polite">
       {captions.lines.map((line, i) => (
         <span key={`${i}-${line}`} className={styles.captionLine} style={style}>
+          {line}
+        </span>
+      ))}
+      {captions.lines2.map((line, i) => (
+        <span key={`b${i}-${line}`} className={cx(styles.captionLine, styles.captionSecond)} style={{ ...style, fontSize: `calc(${style.fontSize} * 0.82)` }}>
           {line}
         </span>
       ))}

@@ -82,7 +82,21 @@ const tr: Record<string, string> = {
   'x.eq.preset.podcast': 'Podcast',
   'x.eq.preset.night': 'Gece',
   'x.eq.preset.custom': 'Özel',
-  'x.speed.remember': '{channel} için hatırla'
+  'x.speed.remember': '{channel} için hatırla',
+  // ---- transcript / dual subtitles / clips
+  'x.transcript.title': 'Transkript',
+  'x.transcript.search': 'Transkriptte ara',
+  'x.transcript.copy': 'Tümünü kopyala',
+  'x.transcript.copied': 'Transkript panoya kopyalandı',
+  'x.transcript.loading': 'Transkript yükleniyor…',
+  'x.transcript.noMatch': 'Eşleşen satır yok',
+  'x.captions.second': 'İkinci altyazı',
+  'x.captions.secondHint': 'Dil öğrenmek için iki altyazıyı birlikte gösterir.',
+  'x.clip.title': 'A-B aralığını kaydet',
+  'x.clip.mp4': 'Klip olarak kaydet (MP4)',
+  'x.clip.gif': 'GIF olarak kaydet',
+  'x.clip.gifLimit': 'ilk 30 sn',
+  'x.clip.started': 'Klip hazırlanıyor, İndirmeler sayfasından takip edebilirsiniz'
 }
 
 const en: Record<string, string> = {
@@ -165,7 +179,21 @@ const en: Record<string, string> = {
   'x.eq.preset.podcast': 'Podcast',
   'x.eq.preset.night': 'Night',
   'x.eq.preset.custom': 'Custom',
-  'x.speed.remember': 'Remember for {channel}'
+  'x.speed.remember': 'Remember for {channel}',
+  // ---- transcript / dual subtitles / clips
+  'x.transcript.title': 'Transcript',
+  'x.transcript.search': 'Search transcript',
+  'x.transcript.copy': 'Copy all',
+  'x.transcript.copied': 'Transcript copied to clipboard',
+  'x.transcript.loading': 'Loading transcript…',
+  'x.transcript.noMatch': 'No matching lines',
+  'x.captions.second': 'Second subtitle',
+  'x.captions.secondHint': 'Shows two subtitles together, handy for language learning.',
+  'x.clip.title': 'Save the A-B range',
+  'x.clip.mp4': 'Save as clip (MP4)',
+  'x.clip.gif': 'Save as GIF',
+  'x.clip.gifLimit': 'first 30 s',
+  'x.clip.started': 'Preparing the clip — follow it on the Downloads page'
 }
 
 export default { tr, en }

@@ -62,7 +62,7 @@ export function sortDownloads(list: DownloadItem[]): DownloadItem[] {
   })
 }
 
-export const KIND_ORDER: readonly DownloadKind[] = ['video', 'audio', 'thumbnail', 'subtitle']
+export const KIND_ORDER: readonly DownloadKind[] = ['video', 'audio', 'thumbnail', 'subtitle', 'clip', 'gif']
 
 const VIDEO_ID_RE = /^[A-Za-z0-9_-]{11}$/
 

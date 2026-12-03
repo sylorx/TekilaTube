@@ -1,23 +1,6 @@
 import { memo, useState, type MouseEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import {
-  Ban,
-  Captions,
-  CircleAlert,
-  CircleCheck,
-  Clock,
-  Copy,
-  EllipsisVertical,
-  ExternalLink,
-  FileVideo,
-  FolderOpen,
-  Image as ImageIcon,
-  Music,
-  Play,
-  RotateCcw,
-  Trash2,
-  X
-} from 'lucide-react'
+import { Ban, Captions, CircleAlert, CircleCheck, Clock, Copy, EllipsisVertical, ExternalLink, FileVideo, FolderOpen, Image as ImageIcon, Music, Play, RotateCcw, Trash2, X, Scissors, Film } from 'lucide-react'
 import type { DownloadItem, DownloadKind } from '@shared/types'
 import { useLibraryT } from './useLibraryT'
 import { useSetting } from '../../store/settings'
@@ -54,6 +37,10 @@ export function kindIcon(kind: DownloadKind, size = 14): ReactNode {
       return <ImageIcon size={size} />
     case 'subtitle':
       return <Captions size={size} />
+    case 'clip':
+      return <Scissors size={size} />
+    case 'gif':
+      return <Film size={size} />
     default:
       return <FileVideo size={size} />
   }
