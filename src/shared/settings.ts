@@ -93,6 +93,14 @@ export interface Settings {
   playerFormat: PlayerFormat
   defaultQuality: 'auto' | '144' | '240' | '360' | '480' | '720' | '1080' | '1440' | '2160' | '4320'
   defaultSpeed: number
+  /** remembered playback speed per channel id */
+  channelSpeeds: Record<string, number>
+  /** Web Audio equalizer */
+  audioEqEnabled: boolean
+  /** gains (dB) for 60, 230, 910, 3600, 14000 Hz */
+  audioEqGains: number[]
+  /** dynamic range compression to even out loudness */
+  audioNormalize: boolean
   speedStep: number
   maxSpeed: number
   defaultVolume: number // 0..1
@@ -225,6 +233,9 @@ export const DEFAULT_SHORTCUTS: Record<string, string> = {
   screenshot: 'u',
   loop: 'r',
   stats: 'Shift+S',
+  abMarkA: 'Shift+A',
+  abMarkB: 'Shift+B',
+  abClear: 'Shift+X',
   focusSearch: '/',
   skipSegment: 'Enter',
   goHome: 'Alt+Home',
@@ -299,6 +310,10 @@ export const DEFAULT_SETTINGS: Settings = {
   playerFormat: 'dash',
   defaultQuality: '1080',
   defaultSpeed: 1,
+  channelSpeeds: {},
+  audioEqEnabled: false,
+  audioEqGains: [0, 0, 0, 0, 0],
+  audioNormalize: false,
   speedStep: 0.25,
   maxSpeed: 4,
   defaultVolume: 1,

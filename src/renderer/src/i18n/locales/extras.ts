@@ -61,7 +61,28 @@ const tr: Record<string, string> = {
   'x.filter.medium': '4–20 dk',
   'x.filter.long': '> 20 dk',
   'x.filter.unwatched': 'İzlenmemiş',
-  'x.filter.clear': 'Filtreleri temizle'
+  'x.filter.clear': 'Filtreleri temizle',
+  // ---- player tools
+  'x.tools.title': 'Döngü ve araçlar',
+  'x.ab.title': 'A-B tekrarı',
+  'x.ab.setA': 'A noktasını şimdi işaretle',
+  'x.ab.setB': 'B noktasını şimdi işaretle',
+  'x.ab.chapter': 'Bu bölümü döngüye al',
+  'x.ab.clear': 'Döngüyü temizle',
+  'x.ab.hint': 'İşaretlenen aralık sürekli tekrarlanır. Kısayollar: Shift+A ve Shift+B noktaları işaretler, Shift+X temizler.',
+  'x.eq.title': 'Ses efektleri',
+  'x.eq.enable': 'Ekolayzer',
+  'x.eq.normalize': 'Ses seviyesini dengele',
+  'x.eq.normalizeShort': 'Dengeli',
+  'x.eq.preset.flat': 'Düz',
+  'x.eq.preset.bass': 'Bas',
+  'x.eq.preset.vocal': 'Vokal',
+  'x.eq.preset.treble': 'Tiz',
+  'x.eq.preset.loudness': 'Canlı',
+  'x.eq.preset.podcast': 'Podcast',
+  'x.eq.preset.night': 'Gece',
+  'x.eq.preset.custom': 'Özel',
+  'x.speed.remember': '{channel} için hatırla'
 }
 
 const en: Record<string, string> = {
@@ -123,7 +144,28 @@ const en: Record<string, string> = {
   'x.filter.medium': '4–20 min',
   'x.filter.long': '> 20 min',
   'x.filter.unwatched': 'Unwatched',
-  'x.filter.clear': 'Clear filters'
+  'x.filter.clear': 'Clear filters',
+  // ---- player tools
+  'x.tools.title': 'Loop & tools',
+  'x.ab.title': 'A-B repeat',
+  'x.ab.setA': 'Mark point A now',
+  'x.ab.setB': 'Mark point B now',
+  'x.ab.chapter': 'Loop this chapter',
+  'x.ab.clear': 'Clear loop',
+  'x.ab.hint': 'The marked range repeats continuously. Shortcuts: Shift+A and Shift+B set the points, Shift+X clears.',
+  'x.eq.title': 'Audio effects',
+  'x.eq.enable': 'Equalizer',
+  'x.eq.normalize': 'Level loudness',
+  'x.eq.normalizeShort': 'Leveled',
+  'x.eq.preset.flat': 'Flat',
+  'x.eq.preset.bass': 'Bass',
+  'x.eq.preset.vocal': 'Vocal',
+  'x.eq.preset.treble': 'Treble',
+  'x.eq.preset.loudness': 'Lively',
+  'x.eq.preset.podcast': 'Podcast',
+  'x.eq.preset.night': 'Night',
+  'x.eq.preset.custom': 'Custom',
+  'x.speed.remember': 'Remember for {channel}'
 }
 
 export default { tr, en }

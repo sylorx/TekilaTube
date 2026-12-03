@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import {
   AudioLines,
+  AudioWaveform,
+  Bookmark,
+  Flag,
+  FlagOff,
+  Repeat1,
+  Volume2,
+  Wrench,
   Camera,
   Captions,
   ChartBar,
@@ -20,6 +27,7 @@ import {
 import { updateSettings } from '../../store/settings'
 import { usePlayer, type MenuPage } from '../context'
 import { SLEEP_PRESETS, formatRemaining, toggleAudioOnly, useTools } from '../tools'
+import { EQ_BANDS, EQ_LIMIT, EQ_PRESETS, matchPreset } from '../audio'
 import { cx, formatTime } from '../utils'
 import styles from './SettingsMenu.module.css'
 
@@ -70,6 +78,7 @@ export default function SettingsMenu() {
   const p = usePlayer()
   const { ui, t, engine, media, actions, captions, settings, chapters, currentChapter } = p
   const sleep = useTools((s) => s.sleep)
+  const ab = useTools((s) => s.ab)
   const ref = useRef<HTMLDivElement>(null)
   const page = ui.menu
 
@@ -183,6 +192,26 @@ export default function SettingsMenu() {
             chevron
             onClick={() => ui.setMenu('sleep')}
           />
+          <Row
+            icon={<Wrench size={18} />}
+            label={t('x.tools.title')}
+            value={ab.a !== null && ab.b !== null ? `${formatTime(ab.a)}–${formatTime(ab.b)}` : undefined}
+            chevron
+            onClick={() => ui.setMenu('tools')}
+          />
+          <Row
+            icon={<AudioWaveform size={18} />}
+            label={t('x.eq.title')}
+            value={
+              settings.audioEqEnabled || settings.audioNormalize
+                ? [settings.audioEqEnabled ? t(`x.eq.preset.${matchPreset(settings.audioEqGains) ?? 'custom'}`) : null, settings.audioNormalize ? t('x.eq.normalizeShort') : null]
+                    .filter(Boolean)
+                    .join(' · ')
+                : t('x.sleep.off')
+            }
+            chevron
+            onClick={() => ui.setMenu('eq')}
+          />
           <div className={styles.divider} />
           <Row
             icon={<Headphones size={18} />}
@@ -278,9 +307,34 @@ export default function SettingsMenu() {
               aria-label={t('player.speed.custom')}
             />
           </div>
+          {p.details.channelId && (
+            <div className={styles.list} role="menu">
+              <Row
+                icon={<Bookmark size={18} />}
+                label={t('x.speed.remember', { channel: p.details.channelName })}
+                toggle={settings.channelSpeeds?.[p.details.channelId] !== undefined}
+                onClick={() => {
+                  const id = p.details.channelId
+                  const next = { ...(settings.channelSpeeds ?? {}) }
+                  if (next[id] !== undefined) delete next[id]
+                  else next[id] = media.rate
+                  void updateSettings({ channelSpeeds: next })
+                }}
+              />
+              <div className={styles.divider} />
+            </div>
+          )}
           <div className={styles.list} role="menu">
             {speeds.map((r) => (
-              <Option key={r} selected={Math.abs(media.rate - r) < 1e-6} onClick={() => actions.setRate(r)}>
+              <Option
+                key={r}
+                selected={Math.abs(media.rate - r) < 1e-6}
+                onClick={() => {
+                  actions.setRate(r)
+                  const id = p.details.channelId
+                  if (id && settings.channelSpeeds?.[id] !== undefined) void updateSettings({ channelSpeeds: { ...settings.channelSpeeds, [id]: r } })
+                }}
+              >
                 {speedLabel(r)}
               </Option>
             ))}
@@ -315,6 +369,95 @@ export default function SettingsMenu() {
             <Option selected={sleep.kind === 'video'} onClick={() => pick(() => tools.setSleep({ kind: 'video' }))}>
               {t('x.sleep.endOfVideo')}
             </Option>
+          </div>
+        </>
+      )
+      break
+    }
+
+    case 'tools': {
+      const tools = useTools.getState()
+      const now = media.currentTime
+      body = (
+        <>
+          {header(t('x.tools.title'))}
+          <div className={styles.list} role="menu">
+            <div className={styles.sectionLabel}>{t('x.ab.title')}</div>
+            <Row icon={<Flag size={18} />} label={t('x.ab.setA')} value={ab.a !== null ? formatTime(ab.a) : '—'} onClick={() => tools.markA(now)} />
+            <Row
+              icon={<Flag size={18} />}
+              label={t('x.ab.setB')}
+              value={ab.b !== null ? formatTime(ab.b) : '—'}
+              onClick={() => {
+                if (ab.a === null) tools.markA(0)
+                tools.markB(now)
+              }}
+            />
+            {currentChapter && (
+              <Row
+                icon={<Repeat1 size={18} />}
+                label={t('x.ab.chapter')}
+                value={currentChapter.title}
+                toggle={ab.label === currentChapter.title && ab.a === currentChapter.start}
+                onClick={() =>
+                  ab.label === currentChapter.title && ab.a === currentChapter.start
+                    ? tools.clearAb()
+                    : tools.setAb({ a: currentChapter.start, b: currentChapter.end, label: currentChapter.title })
+                }
+              />
+            )}
+            {(ab.a !== null || ab.b !== null) && <Row icon={<FlagOff size={18} />} label={t('x.ab.clear')} onClick={() => tools.clearAb()} />}
+            <div className={styles.hint}>{t('x.ab.hint')}</div>
+          </div>
+        </>
+      )
+      break
+    }
+
+    case 'eq': {
+      const gains = EQ_BANDS.map((_, i) => settings.audioEqGains?.[i] ?? 0)
+      const preset = matchPreset(gains)
+      const setGain = (i: number, v: number): void => {
+        const next = [...gains]
+        next[i] = v
+        void updateSettings({ audioEqGains: next, audioEqEnabled: true })
+      }
+      body = (
+        <>
+          {header(t('x.eq.title'))}
+          <div className={styles.list} role="menu">
+            <Row icon={<AudioWaveform size={18} />} label={t('x.eq.enable')} toggle={settings.audioEqEnabled} onClick={() => void updateSettings({ audioEqEnabled: !settings.audioEqEnabled })} />
+            <Row icon={<Volume2 size={18} />} label={t('x.eq.normalize')} toggle={settings.audioNormalize} onClick={() => void updateSettings({ audioNormalize: !settings.audioNormalize })} />
+          </div>
+          <div className={styles.presetChips}>
+            {Object.keys(EQ_PRESETS).map((name) => (
+              <button
+                key={name}
+                type="button"
+                className={cx(styles.presetChip, settings.audioEqEnabled && preset === name && styles.presetChipOn)}
+                onClick={() => void updateSettings({ audioEqGains: [...EQ_PRESETS[name]], audioEqEnabled: true })}
+              >
+                {t(`x.eq.preset.${name}`)}
+              </button>
+            ))}
+          </div>
+          <div className={cx(styles.eqBands, !settings.audioEqEnabled && styles.eqDisabled)}>
+            {EQ_BANDS.map((f, i) => (
+              <label key={f} className={styles.eqBand}>
+                <span className={styles.eqValue}>{gains[i] > 0 ? `+${gains[i]}` : gains[i]}</span>
+                <input
+                  type="range"
+                  className={styles.eqSlider}
+                  min={-EQ_LIMIT}
+                  max={EQ_LIMIT}
+                  step={1}
+                  value={gains[i]}
+                  onChange={(e) => setGain(i, Number(e.target.value))}
+                  aria-label={`${f} Hz`}
+                />
+                <span className={styles.eqFreq}>{f >= 1000 ? `${f / 1000}k` : f}</span>
+              </label>
+            ))}
           </div>
         </>
       )
@@ -484,7 +627,7 @@ export default function SettingsMenu() {
   return (
     <div
       ref={ref}
-      className={cx(styles.menu, page === 'chapters' && styles.menuWide)}
+      className={cx(styles.menu, (page === 'chapters' || page === 'eq') && styles.menuWide)}
       onClick={(e) => e.stopPropagation()}
       onDoubleClick={(e) => e.stopPropagation()}
       onWheel={(e) => e.stopPropagation()}

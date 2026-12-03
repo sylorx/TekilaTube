@@ -9,13 +9,40 @@ import type { PlayerFormat } from '@shared/settings'
 
 export type SleepTimer = { kind: 'off' } | { kind: 'time'; endsAt: number; minutes: number } | { kind: 'video' }
 
+/** A-B repeat range (seconds); `label` set when it came from a chapter */
+export interface AbLoop {
+  a: number | null
+  b: number | null
+  label?: string
+}
+
 interface ToolsState {
   sleep: SleepTimer
   setSleep(s: SleepTimer): void
   startSleepMinutes(minutes: number): void
+  ab: AbLoop
+  setAb(ab: AbLoop): void
+  markA(time: number): void
+  markB(time: number): void
+  clearAb(): void
 }
 
-export const useTools = create<ToolsState>((set) => ({
+export const useTools = create<ToolsState>((set, get) => ({
+  ab: { a: null, b: null },
+  setAb(ab) {
+    set({ ab })
+  },
+  markA(time) {
+    const { b } = get().ab
+    set({ ab: { a: time, b: b !== null && b > time + 0.2 ? b : null } })
+  },
+  markB(time) {
+    const { a } = get().ab
+    if (a === null || time > a + 0.2) set({ ab: { a: a ?? 0, b: time } })
+  },
+  clearAb() {
+    set({ ab: { a: null, b: null } })
+  },
   sleep: { kind: 'off' },
   setSleep(sleep) {
     set({ sleep })

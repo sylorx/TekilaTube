@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { usePlayer } from '../context'
+import { useTools } from '../tools'
 import { chapterAt, clamp, clipToSegment, cx, formatTime, storyboardFrame } from '../utils'
 import styles from './SeekBar.module.css'
 
@@ -152,6 +153,8 @@ export default function SeekBar(): React.JSX.Element | null {
 
   const currentTime = media.currentTime
   const colors = settings.sponsorBlockColors
+  const ab = useTools((s) => s.ab)
+  const pct = (time: number): number => clamp(((time - rangeStart) / (total || 1)) * 100, 0, 100)
   const markerSegments = sponsor.segments.filter((s) => s.actionType !== 'poi' && s.actionType !== 'full')
   const poi = sponsor.poi
 
@@ -213,6 +216,13 @@ export default function SeekBar(): React.JSX.Element | null {
             )
           })}
         </div>
+        {ab.a !== null && total > 0 && (
+          <>
+            {ab.b !== null && <div className={styles.abRange} style={{ left: `${pct(ab.a)}%`, width: `${pct(ab.b) - pct(ab.a)}%` }} />}
+            <div className={styles.abMark} style={{ left: `${pct(ab.a)}%` }} />
+            {ab.b !== null && <div className={styles.abMark} style={{ left: `${pct(ab.b)}%` }} />}
+          </>
+        )}
         {poi && total > 0 && (
           <div
             className={styles.poi}

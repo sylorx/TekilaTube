@@ -30,6 +30,9 @@ export type PlayerShortcut =
   | 'loop'
   | 'stats'
   | 'skipSegment'
+  | 'abMarkA'
+  | 'abMarkB'
+  | 'abClear'
 
 const ORDER: PlayerShortcut[] = [
   'skipSegment',
@@ -57,7 +60,10 @@ const ORDER: PlayerShortcut[] = [
   'frameBack',
   'screenshot',
   'loop',
-  'stats'
+  'stats',
+  'abMarkA',
+  'abMarkB',
+  'abClear'
 ]
 
 /** Actions that make sense while the mini player floats over other pages (no page-scroll keys). */

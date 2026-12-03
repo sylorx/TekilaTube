@@ -15,6 +15,8 @@ import { useSponsorBlock } from './hooks/useSponsorBlock'
 import { useCaptions } from './hooks/useCaptions'
 import { useWatchHistory } from './hooks/useWatchHistory'
 import { useSleepTimer } from './hooks/useSleepTimer'
+import { useTools } from './tools'
+import { applyAudioFx } from './audio'
 import { useMediaSession } from './hooks/useMediaSession'
 import { usePlayerShortcuts, type ShortcutHandlers } from './hooks/useShortcuts'
 import { useLatest } from './hooks/useLatest'
@@ -688,6 +690,25 @@ export default function PlayerSurface() {
     prevVideo: () => actions.prevVideo(),
     nextChapter: () => actions.nextChapter(),
     prevChapter: () => actions.prevChapter(),
+    abMarkA: () => {
+      const v = videoRef.current
+      if (!v) return false
+      useTools.getState().markA(v.currentTime)
+      showFeedback('rate', `A ${formatTime(v.currentTime)}`)
+    },
+    abMarkB: () => {
+      const v = videoRef.current
+      if (!v) return false
+      const tools = useTools.getState()
+      if (tools.ab.a === null) tools.markA(0)
+      tools.markB(v.currentTime)
+      showFeedback('rate', `B ${formatTime(v.currentTime)}`)
+    },
+    abClear: () => {
+      if (useTools.getState().ab.a === null) return false
+      useTools.getState().clearAb()
+      showFeedback('rate', S.current.t('x.ab.clear'))
+    },
     frameForward: () => {
       if (!videoRef.current?.paused) return false
       actions.frameStep(1)
@@ -743,6 +764,41 @@ export default function PlayerSurface() {
     },
     { hasNext: !!nextItem, hasPrev: !!details, seekStep: settings.seekStepSeconds || 5 }
   )
+
+  // ------------------------------------------------------------------ audio fx (EQ / leveler)
+  const eqGainsKey = (settings.audioEqGains ?? []).join(',')
+  useEffect(() => {
+    applyAudioFx(video, {
+      eqEnabled: settings.audioEqEnabled,
+      gains: eqGainsKey ? eqGainsKey.split(',').map(Number) : [],
+      normalize: settings.audioNormalize
+    })
+  }, [video, settings.audioEqEnabled, eqGainsKey, settings.audioNormalize])
+
+  // ------------------------------------------------------------------ A-B repeat
+  useEffect(() => {
+    useTools.getState().clearAb()
+  }, [details?.id])
+  useEffect(() => {
+    if (!video) return
+    const onTime = (): void => {
+      const { a, b } = useTools.getState().ab
+      if (a === null || b === null) return
+      if (video.currentTime >= b || video.currentTime < a - 1) video.currentTime = a
+    }
+    video.addEventListener('timeupdate', onTime)
+    return () => video.removeEventListener('timeupdate', onTime)
+  }, [video])
+
+  // ------------------------------------------------------------------ per-channel speed
+  const channelSpeed = details?.channelId ? settings.channelSpeeds?.[details.channelId] : undefined
+  const speedAppliedFor = useRef<string | null>(null)
+  useEffect(() => {
+    if (!video || !details || engine.status !== 'ready' || !channelSpeed) return
+    if (speedAppliedFor.current === details.id) return
+    speedAppliedFor.current = details.id
+    video.playbackRate = channelSpeed
+  }, [video, details, engine.status, channelSpeed])
 
   // ------------------------------------------------------------------ tray now-playing + controls
   const trayInfo = details

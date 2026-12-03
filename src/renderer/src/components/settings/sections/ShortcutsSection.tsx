@@ -18,7 +18,7 @@ interface Group {
 }
 
 const GROUPS: Group[] = [
-  { id: 'playback', icon: <Film size={16} />, actions: ['playPause', 'playPauseAlt', 'seekBack', 'seekForward', 'seekBackLong', 'seekForwardLong', 'frameBack', 'frameForward', 'loop', 'skipSegment'] },
+  { id: 'playback', icon: <Film size={16} />, actions: ['playPause', 'playPauseAlt', 'seekBack', 'seekForward', 'seekBackLong', 'seekForwardLong', 'frameBack', 'frameForward', 'loop', 'abMarkA', 'abMarkB', 'abClear', 'skipSegment'] },
   { id: 'audioSpeed', icon: <Volume2 size={16} />, actions: ['volumeUp', 'volumeDown', 'mute', 'speedUp', 'speedDown'] },
   { id: 'view', icon: <Gauge size={16} />, actions: ['fullscreen', 'theater', 'miniPlayer', 'pip', 'captions', 'screenshot', 'stats'] },
   { id: 'queue', icon: <ListVideo size={16} />, actions: ['nextVideo', 'prevVideo', 'nextChapter', 'prevChapter'] },

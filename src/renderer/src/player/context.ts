@@ -40,7 +40,7 @@ export interface PlayerActions {
   setControlsLocked(locked: boolean): void
 }
 
-export type MenuPage = 'main' | 'quality' | 'speed' | 'audio' | 'captions' | 'captionStyle' | 'chapters' | 'sleep' | 'tools'
+export type MenuPage = 'main' | 'quality' | 'speed' | 'audio' | 'captions' | 'captionStyle' | 'chapters' | 'sleep' | 'tools' | 'eq'
 
 export interface PlayerUi {
   fullscreen: boolean

@@ -376,3 +376,84 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---- tools / equalizer ---- */
+.sectionLabel {
+  padding: 8px 14px 4px;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.hint {
+  padding: 6px 14px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.presetChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 14px 10px;
+}
+
+.presetChip {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.presetChip:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.presetChipOn,
+.presetChipOn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.eqBands {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 18px 14px;
+}
+
+.eqDisabled {
+  opacity: 0.45;
+}
+
+.eqBand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+}
+
+.eqSlider {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 22px;
+  height: 120px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.eqValue,
+.eqFreq {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.7);
+}
