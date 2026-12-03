@@ -38,6 +38,8 @@ export interface Settings {
   backendFallback: boolean // fall back to the other backend on error
   invidiousInstance: string
   checkForUpdates: boolean
+  /** GitHub "owner/repo" whose Releases host TekilaTube builds */
+  updateRepo: string
   openLinksExternally: boolean
   closeToTray: boolean
   confirmOnExit: boolean
@@ -226,7 +228,8 @@ export const DEFAULT_SETTINGS: Settings = {
   backend: 'local',
   backendFallback: true,
   invidiousInstance: 'https://inv.nadeko.net',
-  checkForUpdates: false,
+  checkForUpdates: true,
+  updateRepo: '',
   openLinksExternally: true,
   closeToTray: false,
   confirmOnExit: false,

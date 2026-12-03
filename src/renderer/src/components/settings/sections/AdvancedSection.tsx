@@ -300,7 +300,7 @@ export default function AdvancedSection(): ReactNode {
   const t = useT()
   const s = useSettings()
   const [pickerOpen, setPickerOpen] = useState(false)
-  const [busy, setBusy] = useState<'session' | 'cache' | 'relaunch' | null>(null)
+  const [busy, setBusy] = useState<'session' | 'cache' | 'relaunch' | 'update' | null>(null)
 
   const run = useCallback(
     async (kind: 'session' | 'cache' | 'relaunch', fn: () => Promise<void>, success?: string): Promise<void> => {
@@ -324,6 +324,25 @@ export default function AdvancedSection(): ReactNode {
       confirmLabel: t('settings.advanced.clearCache')
     })
     if (ok) await run('cache', () => api.app.clearCache(), t('settings.advanced.cacheCleared'))
+  }
+
+  const checkUpdates = async (): Promise<void> => {
+    setBusy('update')
+    try {
+      const info = await api.app.checkUpdates()
+      if (info.error) toast(t('x.update.failed', { error: info.error }), { type: 'error' })
+      else if (info.available)
+        toast(t('x.update.available', { version: info.latest ?? '' }), {
+          type: 'info',
+          duration: 15000,
+          action: info.url ? { label: t('x.update.download'), onClick: () => void api.app.openExternal(info.url!) } : undefined
+        })
+      else toast(t('x.update.upToDate', { version: info.current }), { type: 'success' })
+    } catch (err) {
+      toast(t('x.update.failed', { error: cleanIpcError(err) }), { type: 'error' })
+    } finally {
+      setBusy(null)
+    }
   }
 
   const relaunch = async (): Promise<void> => {
@@ -432,6 +451,20 @@ export default function AdvancedSection(): ReactNode {
           label={t('settings.checkForUpdates')}
           description={t('settings.checkForUpdatesDesc')}
           keywords="update güncelleme denetle check"
+        />
+        <TextSetting
+          k="updateRepo"
+          label={t('x.update.repo')}
+          description={t('x.update.repoDesc')}
+          keywords="update güncelleme github repo depo"
+          placeholder="kullanici/tekilatube"
+          mono
+          normalize={(v) => v.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/+$/, '')}
+          extra={
+            <Button size="sm" variant="soft" icon={<RefreshCw size={14} />} loading={busy === 'update'} disabled={busy !== null} onClick={() => void checkUpdates()}>
+              {t('x.update.checkNow')}
+            </Button>
+          }
         />
       </SettingSection>
 

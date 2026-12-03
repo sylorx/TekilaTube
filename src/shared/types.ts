@@ -521,3 +521,16 @@ export interface UrlResolution {
   playlistId?: string
   query?: string
 }
+
+export interface UpdateInfo {
+  current: string
+  latest?: string
+  available: boolean
+  name?: string
+  notes?: string
+  /** setup .exe download (or release page) */
+  url?: string
+  pageUrl?: string
+  publishedAt?: number
+  error?: string
+}

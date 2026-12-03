@@ -286,9 +286,10 @@ export function cacheClear(): void {
 // Broadcast + flush
 // ---------------------------------------------------------------------------
 
-export function broadcast(channel: string, payload: unknown): void {
+export function broadcast(channel: string, payload: unknown, exceptWebContentsId?: number): void {
   for (const win of BrowserWindow.getAllWindows()) {
     if (win.isDestroyed() || win.webContents.isDestroyed()) continue
+    if (exceptWebContentsId !== undefined && win.webContents.id === exceptWebContentsId) continue
     // only app windows have the preload bridge; the in-app browser ignores these
     try {
       win.webContents.send(channel, payload)
@@ -361,7 +362,11 @@ export function registerStoreIpc(): void {
   ipcMain.handle('store:setSettings', (_e, patch: Partial<Settings>) => setSettings(patch))
   ipcMain.handle('store:resetSettings', () => resetSettings())
   ipcMain.handle('store:getLibrary', () => getLibrary())
-  ipcMain.handle('store:setLibrary', (_e, data: LibraryData) => setLibrary(data))
+  ipcMain.handle('store:setLibrary', (e, data: LibraryData) => {
+    setLibrary(data)
+    // keep other app windows ("open in new window") in sync
+    broadcast('library:changed', data, e.sender.id)
+  })
   ipcMain.handle('store:cacheGet', (_e, key: string) => cacheGet(String(key)))
   ipcMain.handle('store:cacheSet', (_e, key: string, value: unknown) => cacheSet(String(key), value))
   ipcMain.handle('store:importFile', (e, filters: Array<{ name: string; extensions: string[] }>) =>

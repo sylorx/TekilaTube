@@ -37,6 +37,7 @@ import {
 } from './window'
 import { createTray, destroyTray, hasTray, refreshTrayMenu, showWindow } from './tray'
 import { attachSmoke, initSmoke, isSmoke } from './smoke'
+import { registerUpdater } from './updater'
 
 // ---------------------------------------------------------------------------
 // Pre-ready setup
@@ -454,6 +455,7 @@ function setupPermissions(): void {
 
 function registerAllIpc(): void {
   registerStoreIpc()
+  registerUpdater()
   registerAppIpc()
   registerAdblockIpc()
   registerSponsorBlockIpc()

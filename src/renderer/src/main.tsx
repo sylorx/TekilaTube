@@ -20,6 +20,10 @@ try {
   api.on('settings:changed', (settings) => {
     if (settings && typeof settings === 'object') useSettingsStore.setState({ settings, loaded: true })
   })
+  // Library edits made in another window (subscriptions, playlists, history…)
+  api.on('library:changed', (data) => {
+    if (data && typeof data === 'object' && Array.isArray(data.profiles)) useLibrary.setState({ data })
+  })
 } catch (err) {
   console.error('[TekilaTube] cannot subscribe to settings changes', err)
 }

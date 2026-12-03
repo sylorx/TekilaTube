@@ -39,6 +39,7 @@ import type {
   DownloadRequest,
   LibraryData,
   AppInfo,
+  UpdateInfo,
   UrlResolution
 } from './types'
 import type { Settings } from './settings'
@@ -133,6 +134,7 @@ export interface TubesAPI {
     clearCache(): Promise<void>
     setProxy(enabled: boolean, url: string): Promise<void>
     relaunch(): Promise<void>
+    checkUpdates(): Promise<UpdateInfo>
   }
   /** subscribe to a main->renderer event; returns unsubscribe fn */
   on<E extends keyof TubesEvents>(event: E, cb: (payload: TubesEvents[E]) => void): () => void
@@ -146,6 +148,9 @@ export interface TubesEvents {
   /** deep link / second instance / "open in new window" route */
   'app:navigate': string
   'settings:changed': Settings
+  /** another window saved the library */
+  'library:changed': LibraryData
+  'app:updateAvailable': UpdateInfo
 }
 
 export const API_CHANNELS = [
@@ -210,7 +215,8 @@ export const API_CHANNELS = [
   'app:saveScreenshot',
   'app:clearCache',
   'app:setProxy',
-  'app:relaunch'
+  'app:relaunch',
+  'app:checkUpdates'
 ] as const
 
 export type ApiChannel = (typeof API_CHANNELS)[number]
@@ -221,7 +227,9 @@ export const EVENT_CHANNELS: Array<keyof TubesEvents> = [
   'window:maximized',
   'window:fullscreen',
   'app:navigate',
-  'settings:changed'
+  'settings:changed',
+  'library:changed',
+  'app:updateAvailable'
 ]
 
 export function cleanIpcError(err: unknown): string {

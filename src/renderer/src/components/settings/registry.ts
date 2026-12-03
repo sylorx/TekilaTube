@@ -85,6 +85,7 @@ export const SETTING_SECTION: { [K in keyof Settings]: SectionId } = {
   backendFallback: 'advanced',
   invidiousInstance: 'advanced',
   checkForUpdates: 'advanced',
+  updateRepo: 'advanced',
   // appearance
   theme: 'appearance',
   customTheme: 'appearance',

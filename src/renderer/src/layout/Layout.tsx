@@ -1,22 +1,28 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Link as LinkIcon } from 'lucide-react'
 import { updateSettings, useSettings } from '../store/settings'
 import { toast } from '../store/ui'
 import { cleanIpcError } from '../lib/api'
 import { useT } from '../i18n'
-import PlayerHost from '../player/PlayerHost'
 import Toaster from '../components/Toaster'
 import ContextMenuHost from '../components/ContextMenuHost'
 import ConfirmHost from '../components/ConfirmHost'
 import AddToPlaylistModal from '../components/AddToPlaylistModal'
 import TitleBar from './TitleBar'
+import UpdateNotifier from './UpdateNotifier'
 import Sidebar from './Sidebar'
 import TopBar from './TopBar'
 import { useFullscreen, useNarrowViewport } from './hooks'
 import { useScrollRestoration } from './useScrollRestoration'
 import { extractDroppedText, isHandle, isStrongVideoId, isYoutubeUrl, resolveToRoute } from './youtubeLinks'
 import styles from './Layout.module.css'
+
+// The player pulls in shaka-player + mux.js (~2 MB). Load it in its own chunk so the shell
+// paints immediately, and warm it up shortly after start so the first video still opens fast.
+const loadPlayerHost = () => import('../player/PlayerHost')
+const PlayerHost = lazy(loadPlayerHost)
+setTimeout(() => void loadPlayerHost(), 1200)
 
 export const MAIN_SCROLL_ID = 'main-scroll'
 
@@ -187,11 +193,14 @@ export default function Layout({ children }: { children: ReactNode }) {
         </>
       )}
 
-      <PlayerHost />
+      <Suspense fallback={null}>
+        <PlayerHost />
+      </Suspense>
       <AddToPlaylistModal />
       <ConfirmHost />
       <ContextMenuHost />
       <Toaster />
+      <UpdateNotifier />
 
       {dragging && (
         <div className={styles.drop} aria-live="polite">
