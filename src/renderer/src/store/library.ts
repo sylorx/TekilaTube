@@ -68,6 +68,8 @@ interface LibraryState {
   unsubscribe(channelId: string, profileId?: string): void
   importSubscriptions(subs: Array<Omit<Subscription, 'subscribedAt'>>, profileId?: string): number
   updateSubscriptionMeta(channelId: string, patch: Partial<Pick<Subscription, 'name' | 'avatar'>>): void
+  /** groups / mute / notify flags (active profile) */
+  updateSubscriptionPrefs(channelIds: string[], fn: (s: Subscription) => Partial<Pick<Subscription, 'groups' | 'muted' | 'notify'>>, profileId?: string): void
 
   // history
   getHistory(videoId: string): HistoryEntry | undefined
@@ -193,6 +195,10 @@ export const useLibrary = create<LibraryState>((set, get) => {
         })
       )
       return added
+    },
+    updateSubscriptionPrefs(channelIds, fn, profileId) {
+      const ids = new Set(channelIds)
+      mutate((d) => mapProfile(d, profileId, (p) => ({ ...p, subscriptions: p.subscriptions.map((s) => (ids.has(s.id) ? { ...s, ...fn(s) } : s)) })))
     },
     updateSubscriptionMeta(channelId, patch) {
       mutate((d) => ({

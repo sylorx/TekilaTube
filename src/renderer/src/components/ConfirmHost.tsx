@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { CircleHelp, TriangleAlert } from 'lucide-react'
 import { useT } from '../i18n'
-import { resolveConfirm, useUI } from '../store/ui'
+import { resolveConfirm, setPromptValue, useUI } from '../store/ui'
+import TextInput from './ui/TextInput'
 import Modal from './ui/Modal'
 import Button from './ui/Button'
 import styles from './ConfirmHost.module.css'
@@ -20,7 +21,7 @@ export default function ConfirmHost(): ReactNode {
       icon={opts?.danger ? <TriangleAlert /> : <CircleHelp />}
       width={440}
       danger={opts?.danger}
-      initialFocus="[data-confirm]"
+      initialFocus={opts?.input ? '[data-prompt]' : '[data-confirm]'}
       footer={
         <>
           <Button variant="ghost" onClick={() => resolveConfirm(false)}>
@@ -33,6 +34,31 @@ export default function ConfirmHost(): ReactNode {
       }
     >
       {opts?.message && <p className={styles.message}>{opts.message}</p>}
+      {opts?.input && (
+        <>
+          <TextInput
+            data-prompt=""
+            value={confirm?.value ?? ''}
+            placeholder={opts.input.placeholder}
+            onChange={(e) => setPromptValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') {
+                e.preventDefault()
+                resolveConfirm(true)
+              }
+            }}
+          />
+          {!!opts.input.suggestions?.length && (
+            <div className={styles.suggestions}>
+              {opts.input.suggestions.map((s) => (
+                <button key={s} type="button" className={styles.suggestion} onClick={() => setPromptValue(s)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+          )}
+        </>
+      )}
     </Modal>
   )
 }

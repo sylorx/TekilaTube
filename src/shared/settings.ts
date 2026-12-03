@@ -161,6 +161,17 @@ export interface Settings {
   subscriptionsShowShorts: boolean
   subscriptionsShowLive: boolean
   subscriptionsGroupByDay: boolean
+  /** feed filter: video length */
+  subscriptionsDuration: 'any' | 'short' | 'medium' | 'long'
+  /** feed filter: hide videos already watched (>= 90%) */
+  subscriptionsUnwatchedOnly: boolean
+  /** desktop notifications for new uploads of subscribed channels */
+  notifyNewVideos: boolean
+  /** only channels with the bell turned on (otherwise all non-muted) */
+  notifyOnlyBell: boolean
+  notifyCheckMinutes: number
+  /** "Continue watching" shelf on the start pages */
+  showContinueWatching: boolean
   defaultTrendingTab: TrendingTab
   defaultSearchSort: SearchSort
   defaultChannelSort: ChannelVideoSort
@@ -373,6 +384,12 @@ export const DEFAULT_SETTINGS: Settings = {
   subscriptionsShowShorts: true,
   subscriptionsShowLive: true,
   subscriptionsGroupByDay: false,
+  subscriptionsDuration: 'any',
+  subscriptionsUnwatchedOnly: false,
+  notifyNewVideos: false,
+  notifyOnlyBell: false,
+  notifyCheckMinutes: 30,
+  showContinueWatching: true,
   defaultTrendingTab: 'now',
   defaultSearchSort: 'relevance',
   defaultChannelSort: 'latest',

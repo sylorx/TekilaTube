@@ -139,6 +139,8 @@ export interface TubesAPI {
     checkUpdates(): Promise<UpdateInfo>
     /** player -> tray now-playing info (null = stopped) */
     setNowPlaying(info: NowPlaying | null): Promise<void>
+    /** show + focus the calling window (e.g. after a notification click) */
+    focusWindow(): Promise<void>
   }
   /** subscribe to a main->renderer event; returns unsubscribe fn */
   on<E extends keyof TubesEvents>(event: E, cb: (payload: TubesEvents[E]) => void): () => void
@@ -223,7 +225,8 @@ export const API_CHANNELS = [
   'app:setProxy',
   'app:relaunch',
   'app:checkUpdates',
-  'app:setNowPlaying'
+  'app:setNowPlaying',
+  'app:focusWindow'
 ] as const
 
 export type ApiChannel = (typeof API_CHANNELS)[number]

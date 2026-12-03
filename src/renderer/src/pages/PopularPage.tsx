@@ -10,6 +10,7 @@ import LayoutToggle from '../components/search/LayoutToggle'
 import { useRegionName } from '../components/search/RegionPicker'
 import { HiddenPageNotice, RefreshButton, UpdatedLabel } from '../components/search/FeedTools'
 import { useBackendKey, useCachedFeed } from '../components/search/useCachedFeed'
+import ContinueWatching from '../components/library/ContinueWatching'
 import styles from './PopularPage.module.css'
 
 const POPULAR_TTL = 10 * 60 * 1000
@@ -64,6 +65,7 @@ function PopularContent(): ReactNode {
         }
       />
       <section aria-busy={feed.loading || undefined} className={styles.feed}>
+        <ContinueWatching />
         <FeedGrid
           items={feed.items}
           loading={feed.loading}

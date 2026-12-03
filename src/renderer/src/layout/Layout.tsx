@@ -11,6 +11,7 @@ import ConfirmHost from '../components/ConfirmHost'
 import AddToPlaylistModal from '../components/AddToPlaylistModal'
 import TitleBar from './TitleBar'
 import UpdateNotifier from './UpdateNotifier'
+import NewVideoNotifier from './NewVideoNotifier'
 import Sidebar from './Sidebar'
 import TopBar from './TopBar'
 import { useFullscreen, useNarrowViewport } from './hooks'
@@ -201,6 +202,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <ContextMenuHost />
       <Toaster />
       <UpdateNotifier />
+      <NewVideoNotifier />
 
       {dragging && (
         <div className={styles.drop} aria-live="polite">

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import { ArrowDownUp, Rss, Users, Zap } from 'lucide-react'
+import { ArrowDownUp, Bell, History, Rss, Users, Zap } from 'lucide-react'
 import { useT } from '../../../i18n'
 import { useSettings } from '../../../store/settings'
 import SettingSection, { SectionShell } from '../SettingSection'
-import { SelectSetting, SliderSetting, ToggleSetting } from '../controls'
+import { NumberSelectSetting, SelectSetting, SliderSetting, ToggleSetting } from '../controls'
 import { sectionKeys } from '../registry'
 
 export default function FeedSection(): ReactNode {
@@ -64,6 +64,39 @@ export default function FeedSection(): ReactNode {
           max={180}
           step={5}
           format={(v) => (v === 0 ? t('common.off') : t('settings.unit.minutes', { n: v }))}
+        />
+        <ToggleSetting
+          k="showContinueWatching"
+          label={t('x.continue.setting')}
+          description={t('x.continue.settingDesc')}
+          keywords="continue devam izlemeye resume kaldığın shelf raf"
+          icon={<History size={14} />}
+        />
+      </SettingSection>
+
+      <SettingSection title={t('x.notify.group')} icon={<Bell size={16} />}>
+        <ToggleSetting
+          k="notifyNewVideos"
+          label={t('x.notify.enable')}
+          description={t('x.notify.enableDesc')}
+          keywords="notification bildirim yeni new upload yükleme"
+        />
+        <ToggleSetting
+          k="notifyOnlyBell"
+          label={t('x.notify.onlyBell')}
+          description={t('x.notify.onlyBellDesc')}
+          keywords="bell zil kanal channel"
+          disabled={!s.notifyNewVideos}
+        />
+        <NumberSelectSetting
+          k="notifyCheckMinutes"
+          label={t('x.notify.interval')}
+          description={t('x.notify.intervalDesc')}
+          keywords="interval aralık dakika minutes kontrol check"
+          options={[10, 15, 30, 60, 120, 360].map((m) => ({
+            value: m,
+            label: m >= 60 ? t('settings.unit.hours', { n: m / 60 }) : t('settings.unit.minutes', { n: m })
+          }))}
         />
       </SettingSection>
 

@@ -397,3 +397,66 @@
     margin-left: 0;
   }
 }
+
+/* ---- groups / mute / bell ---- */
+.groupChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-basis: 100%;
+  order: 10;
+}
+
+.groupChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.groupChip:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.groupChipOn,
+.groupChipOn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast, #fff);
+}
+
+.tileBadges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: inherit;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.tileBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 16px;
+}
+
+.tileBadgeMuted {
+  color: var(--text-faint);
+  border-style: dashed;
+}

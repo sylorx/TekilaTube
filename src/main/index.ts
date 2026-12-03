@@ -49,7 +49,7 @@ initSmoke()
 // must run before the app is ready
 protocol.registerSchemesAsPrivileged([STREAM_SCHEME_PRIVILEGE])
 
-if (process.platform === 'win32') app.setAppUserModelId('com.tubes.app')
+if (process.platform === 'win32') app.setAppUserModelId('com.tekilatube.app')
 // privacy: don't advertise Electron / app tokens in the user agent
 app.userAgentFallback = app.userAgentFallback.replace(/\s(Electron|tubes|TekilaTube)\/\S+/g, '')
 
@@ -392,6 +392,7 @@ function registerAppIpc(): void {
     }
     await resetInnertube().catch((err: unknown) => console.warn('[app] resetInnertube failed', err))
   })
+  ipcMain.handle('app:focusWindow', (e) => showWindow(BrowserWindow.fromWebContents(e.sender)))
   ipcMain.handle('app:setNowPlaying', (e, info) => setNowPlaying(info ?? null, e.sender.id))
   ipcMain.handle('app:relaunch', () => {
     app.relaunch()

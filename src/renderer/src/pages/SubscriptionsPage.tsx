@@ -5,6 +5,10 @@ import {
   ChevronDown,
   CircleAlert,
   Clapperboard,
+  Eye,
+  FilterX,
+  Tag,
+  Timer,
   LayoutGrid,
   List,
   Radio,
@@ -38,6 +42,7 @@ import Button from '../components/ui/Button'
 import IconButton from '../components/ui/IconButton'
 import Tabs from '../components/ui/Tabs'
 import Tooltip from '../components/ui/Tooltip'
+import ContinueWatching from '../components/library/ContinueWatching'
 import styles from './SubscriptionsPage.module.css'
 
 // ============================================================================
@@ -103,6 +108,17 @@ function compactVideo(v: VideoSummary, sub: Subscription | undefined, now: numbe
 function sortKey(v: VideoSummary): number {
   if (v.isLive) return Number.MAX_SAFE_INTEGER
   return v.published ?? v.premiereTimestamp ?? 0
+}
+
+type DurationFilter = 'any' | 'short' | 'medium' | 'long'
+
+function matchesDuration(v: VideoSummary, f: DurationFilter): boolean {
+  if (f === 'any') return true
+  const d = v.duration
+  if (!d || d <= 0) return false
+  if (f === 'short') return d < 240
+  if (f === 'medium') return d >= 240 && d <= 1200
+  return d > 1200
 }
 
 function classify(v: VideoSummary): FeedTab {
@@ -207,6 +223,9 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
   const useRss = useSetting('subscriptionsUseRss')
   const hideShortsGlobal = useSetting('hideShorts')
   const hideLiveGlobal = useSetting('hideLive')
+  const durationFilter = useSetting('subscriptionsDuration')
+  const unwatchedOnly = useSetting('subscriptionsUnwatchedOnly')
+  const history = useLibrary((s) => s.data.history)
   const subs = useSubscriptions()
   const keep = useContentFilter()
   const now = useNow(30_000)
@@ -234,6 +253,25 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
 
   const subsKey = useMemo(() => subs.map((s) => s.id).sort().join(','), [subs])
   const subsSet = useMemo(() => new Set(subs.map((s) => s.id)), [subs])
+  const allGroups = useMemo(() => {
+    const set = new Set<string>()
+    for (const s of subs) for (const g of s.groups ?? []) set.add(g)
+    return [...set].sort((a, b) => a.localeCompare(b, localeOf(lang)))
+  }, [subs, lang])
+  const mutedCount = useMemo(() => subs.filter((s) => s.muted).length, [subs])
+  const requestedGroup = params.get('group')
+  const group = requestedGroup && allGroups.includes(requestedGroup) ? requestedGroup : null
+  /** channels whose videos appear in the feed right now */
+  const feedSet = useMemo(
+    () => new Set(subs.filter((s) => !s.muted && (!group || s.groups?.includes(group))).map((s) => s.id)),
+    [subs, group]
+  )
+  const watchedIds = useMemo(() => {
+    const set = new Set<string>()
+    if (!unwatchedOnly) return set
+    for (const h of history) if (h.duration && h.position >= h.duration * 0.9) set.add(h.videoId)
+    return set
+  }, [history, unwatchedOnly])
 
   // ---- cache -----------------------------------------------------------------
   const persist = useCallback(
@@ -394,7 +432,7 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
     const seen = new Set<string>()
     const out: VideoSummary[] = []
     for (const [id, feed] of Object.entries(channels)) {
-      if (!subsSet.has(id)) continue
+      if (!feedSet.has(id)) continue
       for (const v of feed.videos) {
         if (seen.has(v.id)) continue
         seen.add(v.id)
@@ -403,16 +441,19 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
     }
     out.sort((a, b) => sortKey(b) - sortKey(a))
     return out
-  }, [channels, subsSet])
+  }, [channels, feedSet])
 
   const buckets = useMemo(() => {
     const b: Record<FeedTab, VideoSummary[]> = { videos: [], shorts: [], live: [] }
     for (const v of merged) {
       if (!keep(v)) continue
-      b[classify(v)].push(v)
+      if (unwatchedOnly && watchedIds.has(v.id)) continue
+      const kind = classify(v)
+      if (kind === 'videos' && !matchesDuration(v, durationFilter)) continue
+      b[kind].push(v)
     }
     return b
-  }, [merged, keep])
+  }, [merged, keep, unwatchedOnly, watchedIds, durationFilter])
 
   const tabsAvailable = useMemo(() => {
     const list: FeedTab[] = ['videos']
@@ -434,6 +475,24 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
       },
       { replace: true }
     )
+  }
+
+  const setGroup = (next: string | null): void => {
+    setVisible(PAGE_SIZE)
+    setParams(
+      (p) => {
+        const np = new URLSearchParams(p)
+        if (next) np.set('group', next)
+        else np.delete('group')
+        return np
+      },
+      { replace: true }
+    )
+  }
+  const filtersActive = durationFilter !== 'any' || unwatchedOnly || !!group
+  const clearFilters = (): void => {
+    setGroup(null)
+    void updateSettings({ subscriptionsDuration: 'any', subscriptionsUnwatchedOnly: false })
   }
 
   const items = buckets[tab]
@@ -607,6 +666,55 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
       >
         <div className={styles.toolbar}>
           {tabs.length > 1 && <Tabs value={tab} tabs={tabs} onChange={setTab} variant="pill" ariaLabel={t('subscriptions.feed.tabsLabel')} />}
+          <div className={styles.filters} role="toolbar" aria-label={t('x.filter.duration')}>
+            {allGroups.length > 0 && (
+              <div className={styles.chips}>
+                <Tag size={14} className={styles.chipIcon} />
+                <button type="button" className={`${styles.chip} ${!group ? styles.chipOn : ''}`} aria-pressed={!group} onClick={() => setGroup(null)}>
+                  {t('x.groups.all')}
+                </button>
+                {allGroups.map((g) => (
+                  <button key={g} type="button" className={`${styles.chip} ${group === g ? styles.chipOn : ''}`} aria-pressed={group === g} onClick={() => setGroup(group === g ? null : g)}>
+                    {g}
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className={styles.chips}>
+              <Timer size={14} className={styles.chipIcon} />
+              {(['any', 'short', 'medium', 'long'] as const).map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  className={`${styles.chip} ${durationFilter === d ? styles.chipOn : ''}`}
+                  aria-pressed={durationFilter === d}
+                  onClick={() => void updateSettings({ subscriptionsDuration: d })}
+                >
+                  {t(`x.filter.${d}`)}
+                </button>
+              ))}
+              <button
+                type="button"
+                className={`${styles.chip} ${unwatchedOnly ? styles.chipOn : ''}`}
+                aria-pressed={unwatchedOnly}
+                onClick={() => void updateSettings({ subscriptionsUnwatchedOnly: !unwatchedOnly })}
+              >
+                <Eye size={13} />
+                {t('x.filter.unwatched')}
+              </button>
+              {filtersActive && (
+                <button type="button" className={`${styles.chip} ${styles.chipGhost}`} onClick={clearFilters}>
+                  <FilterX size={13} />
+                  {t('x.filter.clear')}
+                </button>
+              )}
+              {mutedCount > 0 && (
+                <Link to="/channels?muted=1" className={styles.mutedLink}>
+                  {t('x.groups.muted')}: {mutedCount}
+                </Link>
+              )}
+            </div>
+          </div>
           {progress && (
             <div className={styles.progress} role="progressbar" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done} aria-label={t('subscriptions.feed.updating')}>
               <div className={styles.progressTrack}>
@@ -652,7 +760,10 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
         </section>
       )}
 
-      <div className={styles.body}>{body}</div>
+      <div className={styles.body}>
+        <ContinueWatching />
+        {body}
+      </div>
     </div>
   )
 }

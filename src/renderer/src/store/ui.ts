@@ -55,11 +55,15 @@ export interface ConfirmOptions {
   confirmLabel?: string
   cancelLabel?: string
   danger?: boolean
+  /** turns the dialog into a text prompt */
+  input?: { defaultValue?: string; placeholder?: string; suggestions?: string[] }
 }
 
 interface ConfirmState {
   opts: ConfirmOptions
   resolve(v: boolean): void
+  /** current text of a prompt dialog */
+  value?: string
 }
 
 export type PlaylistTarget = VideoSummary | Omit<VideoSummary, 'kind'>
@@ -147,10 +151,35 @@ export function confirmDialog(opts: ConfirmOptions): Promise<boolean> {
   })
 }
 
+/** Text prompt; resolves with the trimmed text, or null when cancelled. */
+export function promptDialog(opts: ConfirmOptions & { input: NonNullable<ConfirmOptions['input']> }): Promise<string | null> {
+  return new Promise<string | null>((resolve) => {
+    const prev = useUI.getState().confirm
+    if (prev) prev.resolve(false)
+    useUI.setState({
+      confirm: {
+        opts,
+        value: opts.input.defaultValue ?? '',
+        resolve: (ok) => {
+          const v = (useUI.getState().confirm?.value ?? lastPromptValue).trim()
+          resolve(ok ? v : null)
+        }
+      }
+    })
+  })
+}
+
+let lastPromptValue = ''
+export function setPromptValue(value: string): void {
+  const c = useUI.getState().confirm
+  if (c) useUI.setState({ confirm: { ...c, value } })
+}
+
 /** Called by ConfirmHost. */
 export function resolveConfirm(value: boolean): void {
   const c = useUI.getState().confirm
   if (!c) return
+  lastPromptValue = c.value ?? ''
   useUI.setState({ confirm: null })
   c.resolve(value)
 }

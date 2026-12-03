@@ -286,3 +286,68 @@
   justify-content: center;
   gap: var(--space-2);
 }
+
+/* ---- filters / groups ---- */
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chipIcon {
+  color: var(--text-faint);
+  margin-right: 2px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.chip:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.chipOn,
+.chipOn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast, #fff);
+}
+
+.chipGhost {
+  background: transparent;
+  border-style: dashed;
+}
+
+.mutedLink {
+  margin-left: auto;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+.mutedLink:hover {
+  color: var(--text);
+  text-decoration: underline;
+}

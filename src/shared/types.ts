@@ -454,6 +454,12 @@ export interface Subscription {
   name: string
   avatar?: string
   subscribedAt: number
+  /** user-defined groups / tags */
+  groups?: string[]
+  /** hidden from the subscription feed (still subscribed) */
+  muted?: boolean
+  /** desktop notification for new uploads */
+  notify?: boolean
 }
 
 export interface Profile {

@@ -1,7 +1,13 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   ArrowRightLeft,
+  Bell,
+  BellOff,
+  BellRing,
+  Tag,
+  VolumeX,
+  Volume2,
   Check,
   Copy,
   Download,
@@ -27,7 +33,7 @@ import { useT, type TFunction } from '../i18n'
 import { api, cleanIpcError } from '../lib/api'
 import { updateSettings, useSetting } from '../store/settings'
 import { useLibrary } from '../store/library'
-import { confirmDialog, openContextMenu, openContextMenuAt, toast, type MenuItem } from '../store/ui'
+import { confirmDialog, openContextMenu, openContextMenuAt, promptDialog, toast, type MenuItem } from '../store/ui'
 import { normalizeForMatch } from '../lib/filters'
 import { formatDate, localeOf, timeAgo } from '../lib/format'
 import { useGridStyle } from '../lib/grid'
@@ -54,6 +60,8 @@ const ICON = 16
 
 /** channel ids whose metadata we already tried to fetch in this session */
 const metaAttempted = new Set<string>()
+
+const MUTED_FILTER = '\u0000muted'
 
 // ---- library helpers (preserve subscribedAt, unlike importSubscriptions) ----
 function addToProfile(profileId: string, list: Subscription[]): number {
@@ -113,6 +121,27 @@ export default function SubscribedChannelsPage(): ReactNode {
   const profile: Profile = profiles.find((p) => p.id === profileId) ?? profiles[0]
   const otherProfiles = profiles.filter((p) => p.id !== profile.id)
 
+  const [params, setParams] = useSearchParams()
+  const groupFilter = params.get('muted') === '1' ? MUTED_FILTER : params.get('group')
+  const setGroupFilter = (g: string | null): void =>
+    setParams(
+      (p) => {
+        const np = new URLSearchParams(p)
+        np.delete('muted')
+        np.delete('group')
+        if (g === MUTED_FILTER) np.set('muted', '1')
+        else if (g) np.set('group', g)
+        return np
+      },
+      { replace: true }
+    )
+  const allGroups = useMemo(() => {
+    const set = new Set<string>()
+    for (const s of profile.subscriptions) for (const g of s.groups ?? []) set.add(g)
+    return [...set].sort((a, b) => a.localeCompare(b, localeOf(lang)))
+  }, [profile.subscriptions, lang])
+  const mutedCount = profile.subscriptions.filter((s) => s.muted).length
+
   const [query, setQuery] = useState('')
   const [sort, setSortState] = useState<SortKey>(readSort)
   const [selected, setSelected] = useState<Set<string>>(() => new Set())
@@ -140,7 +169,9 @@ export default function SubscribedChannelsPage(): ReactNode {
   const list = useMemo(() => {
     const q = normalizeForMatch(query.trim())
     const locale = localeOf(lang)
-    const filtered = q ? profile.subscriptions.filter((s) => normalizeForMatch(s.name).includes(q) || s.id.toLowerCase() === q) : [...profile.subscriptions]
+    const inGroup = (s: Subscription): boolean =>
+      !groupFilter ? true : groupFilter === MUTED_FILTER ? !!s.muted : !!s.groups?.includes(groupFilter)
+    const filtered = profile.subscriptions.filter((s) => inGroup(s) && (!q || normalizeForMatch(s.name).includes(q) || s.id.toLowerCase() === q))
     const byName = (a: Subscription, b: Subscription): number => a.name.localeCompare(b.name, locale, { sensitivity: 'base' })
     switch (sort) {
       case 'name':
@@ -152,7 +183,7 @@ export default function SubscribedChannelsPage(): ReactNode {
       case 'oldest':
         return filtered.sort((a, b) => a.subscribedAt - b.subscribedAt || byName(a, b))
     }
-  }, [profile.subscriptions, query, sort, lang])
+  }, [profile.subscriptions, query, sort, lang, groupFilter])
 
   // drop selections that disappeared (profile switch, unsubscribe elsewhere)
   useEffect(() => {
@@ -318,9 +349,62 @@ export default function SubscribedChannelsPage(): ReactNode {
     [otherProfiles, copyTo, t]
   )
 
+  // ---- groups / mute / bell -------------------------------------------------------
+  const prefs = useCallback(
+    (subs: Subscription[], fn: (s: Subscription) => Partial<Pick<Subscription, 'groups' | 'muted' | 'notify'>>) =>
+      useLibrary.getState().updateSubscriptionPrefs(
+        subs.map((s) => s.id),
+        fn,
+        profile.id
+      ),
+    [profile.id]
+  )
+
+  const editGroups = useCallback(
+    async (subs: Subscription[], append: boolean): Promise<void> => {
+      const common = subs.length === 1 ? (subs[0].groups ?? []) : []
+      const text = await promptDialog({
+        title: append ? t('x.groups.add') : t('x.groups.edit').replace('…', ''),
+        message: t('x.groups.promptDesc'),
+        confirmLabel: t('x.groups.save'),
+        input: { defaultValue: append ? '' : common.join(', '), placeholder: t('x.groups.placeholder'), suggestions: allGroups }
+      })
+      if (text === null) return
+      const names = [...new Set(text.split(',').map((g) => g.trim()).filter(Boolean))]
+      prefs(subs, (s) => {
+        const next = append ? [...new Set([...(s.groups ?? []), ...names])] : names
+        return { groups: next.length ? next : undefined }
+      })
+    },
+    [allGroups, prefs, t]
+  )
+
+  const toggleMute = useCallback(
+    (subs: Subscription[]) => {
+      const mute = subs.some((s) => !s.muted)
+      prefs(subs, () => ({ muted: mute || undefined }))
+      if (mute && subs.length === 1) toast(t('x.mute.toast', { name: subs[0].name }))
+    },
+    [prefs, t]
+  )
+
+  const toggleBell = useCallback(
+    (subs: Subscription[]) => {
+      const on = subs.some((s) => !s.notify)
+      prefs(subs, () => ({ notify: on || undefined }))
+    },
+    [prefs]
+  )
+
   const buildMenu = useCallback(
     (sub: Subscription): MenuItem[] => {
-      const items: MenuItem[] = [...channelMenu({ id: sub.id, name: sub.name })]
+      const items: MenuItem[] = [
+        { label: t('x.groups.edit'), icon: <Tag size={ICON} />, onClick: () => void editGroups([sub], false) },
+        { label: sub.muted ? t('x.mute.off') : t('x.mute.on'), icon: sub.muted ? <Volume2 size={ICON} /> : <VolumeX size={ICON} />, onClick: () => toggleMute([sub]) },
+        { label: sub.notify ? t('x.notify.bellOff') : t('x.notify.bellOn'), icon: sub.notify ? <BellOff size={ICON} /> : <Bell size={ICON} />, onClick: () => toggleBell([sub]) },
+        { label: '', divider: true },
+        ...channelMenu({ id: sub.id, name: sub.name })
+      ]
       if (otherProfiles.length > 0) {
         otherProfiles.forEach((p, i) => {
           items.push({
@@ -337,7 +421,7 @@ export default function SubscribedChannelsPage(): ReactNode {
       items.push({ label: t('subscriptions.channels.unsubscribe'), icon: <UserMinus size={ICON} />, danger: true, divider: true, onClick: () => void unsubscribe([sub], false) })
       return items
     },
-    [channelMenu, otherProfiles, copyTo, unsubscribe, t]
+    [channelMenu, otherProfiles, copyTo, unsubscribe, t, editGroups, toggleMute, toggleBell]
   )
 
   const exportMenu = (subs: Subscription[]): MenuItem[] =>
@@ -455,6 +539,30 @@ export default function SubscribedChannelsPage(): ReactNode {
               <Select value={profile.id} options={profileOptions} onChange={(v) => setPickedProfile(v)} ariaLabel={t('subscriptions.channels.profile')} minWidth={180} />
             )}
             <Select value={sort} options={sortOptions} onChange={setSort} ariaLabel={t('common.sortBy')} minWidth={180} />
+            {(allGroups.length > 0 || mutedCount > 0) && (
+              <div className={styles.groupChips}>
+                <button type="button" className={`${styles.groupChip} ${!groupFilter ? styles.groupChipOn : ''}`} aria-pressed={!groupFilter} onClick={() => setGroupFilter(null)}>
+                  {t('x.groups.all')}
+                </button>
+                {allGroups.map((g) => (
+                  <button key={g} type="button" className={`${styles.groupChip} ${groupFilter === g ? styles.groupChipOn : ''}`} aria-pressed={groupFilter === g} onClick={() => setGroupFilter(groupFilter === g ? null : g)}>
+                    <Tag size={12} />
+                    {g}
+                  </button>
+                ))}
+                {mutedCount > 0 && (
+                  <button
+                    type="button"
+                    className={`${styles.groupChip} ${groupFilter === MUTED_FILTER ? styles.groupChipOn : ''}`}
+                    aria-pressed={groupFilter === MUTED_FILTER}
+                    onClick={() => setGroupFilter(groupFilter === MUTED_FILTER ? null : MUTED_FILTER)}
+                  >
+                    <VolumeX size={12} />
+                    {t('x.groups.muted')} ({mutedCount})
+                  </button>
+                )}
+              </div>
+            )}
             <button type="button" className={styles.selectAll} role="checkbox" aria-checked={allVisibleSelected ? true : selectionMode ? 'mixed' : false} onClick={selectAll} disabled={list.length === 0}>
               <span className={`${styles.box} ${allVisibleSelected ? styles.boxOn : selectionMode ? styles.boxMixed : ''}`}>
                 {allVisibleSelected ? <Check size={13} strokeWidth={3} /> : selectionMode ? <span className={styles.mixedBar} /> : null}
@@ -487,7 +595,14 @@ export default function SubscribedChannelsPage(): ReactNode {
           title={t('subscriptions.channels.noResults')}
           description={t('subscriptions.channels.noResultsText', { query: query.trim() })}
           action={
-            <Button variant="secondary" icon={<X size={16} />} onClick={() => setQuery('')}>
+            <Button
+              variant="secondary"
+              icon={<X size={16} />}
+              onClick={() => {
+                setQuery('')
+                setGroupFilter(null)
+              }}
+            >
               {t('subscriptions.channels.clearSearch')}
             </Button>
           }
@@ -528,6 +643,15 @@ export default function SubscribedChannelsPage(): ReactNode {
                 </Button>
               </>
             )}
+            <Button size="sm" variant="ghost" icon={<Tag size={15} />} onClick={() => void editGroups(selectedSubs, true)}>
+              {t('x.groups.add')}
+            </Button>
+            <Button size="sm" variant="ghost" icon={<VolumeX size={15} />} onClick={() => toggleMute(selectedSubs)}>
+              {selectedSubs.every((s) => s.muted) ? t('x.mute.off') : t('x.mute.on')}
+            </Button>
+            <Button size="sm" variant="ghost" icon={<BellRing size={15} />} onClick={() => toggleBell(selectedSubs)}>
+              {selectedSubs.every((s) => s.notify) ? t('x.notify.bellOff') : t('x.notify.bellOn')}
+            </Button>
             <Button size="sm" variant="ghost" icon={<FileText size={15} />} onClick={(e) => openContextMenuAt(e.currentTarget, exportMenu(selectedSubs), 'left')}>
               {t('subscriptions.channels.exportSelected')}
             </Button>
@@ -600,6 +724,26 @@ const ChannelTile = memo(function ChannelTile({ sub, index, layout, lang, t, sel
           {since && (
             <span className={styles.tileMeta} title={sinceTitle}>
               {since}
+            </span>
+          )}
+          {(sub.muted || sub.notify || !!sub.groups?.length) && (
+            <span className={styles.tileBadges}>
+              {sub.notify && (
+                <span className={styles.tileBadge} title={t('x.notify.bellOff')}>
+                  <BellRing size={11} />
+                </span>
+              )}
+              {sub.muted && (
+                <span className={`${styles.tileBadge} ${styles.tileBadgeMuted}`}>
+                  <VolumeX size={11} />
+                  {t('x.mute.badge')}
+                </span>
+              )}
+              {sub.groups?.map((g) => (
+                <span key={g} className={styles.tileBadge}>
+                  {g}
+                </span>
+              ))}
             </span>
           )}
         </span>
