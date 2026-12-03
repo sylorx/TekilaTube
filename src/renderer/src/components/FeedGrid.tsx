@@ -135,9 +135,9 @@ export default function FeedGrid({
     return (
       <div className={className}>
         {filteredAll ? (
-          <EmptyState icon={<Filter size={28} />} title={t('states.allFiltered')} description={t('states.allFilteredHint')} />
+          <EmptyState art="search" icon={<Filter size={28} />} title={t('states.allFiltered')} description={t('states.allFilteredHint')} />
         ) : (
-          <EmptyState icon={emptyIcon ?? <Inbox size={28} />} title={emptyText ?? t('states.empty')} description={emptyDescription} action={emptyAction} />
+          <EmptyState art="search" icon={emptyIcon ?? <Inbox size={28} />} title={emptyText ?? t('states.empty')} description={emptyDescription} action={emptyAction} />
         )}
         {footer}
       </div>

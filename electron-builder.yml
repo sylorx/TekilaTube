@@ -1,6 +1,6 @@
-appId: com.tubes.app
-productName: Tubes
-copyright: Copyright © 2026 Tubes
+appId: com.tekilatube.app
+productName: TekilaTube
+copyright: Copyright © 2026 TekilaTube
 directories:
   output: release
   buildResources: resources
@@ -14,12 +14,12 @@ asarUnpack:
   - node_modules/ffmpeg-static/**
 npmRebuild: false
 protocols:
-  - name: Tubes
+  - name: TekilaTube
     schemes:
-      - tubes
+      - tekilatube
 win:
-  icon: resources/icon.png
-  executableName: Tubes
+  icon: resources/icon.ico
+  executableName: TekilaTube
   target:
     - target: nsis
       arch:
@@ -33,8 +33,8 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   createStartMenuShortcut: true
-  shortcutName: Tubes
-  uninstallDisplayName: Tubes
+  shortcutName: TekilaTube
+  uninstallDisplayName: TekilaTube
   artifactName: ${productName}-Setup-${version}.${ext}
   deleteAppDataOnUninstall: false
 portable:
@@ -52,6 +52,6 @@ linux:
   target:
     - AppImage
     - deb
-  maintainer: Tubes
+  maintainer: TekilaTube
 appImage:
   artifactName: ${productName}-${version}.${ext}

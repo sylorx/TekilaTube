@@ -130,3 +130,14 @@
 .retry:hover {
   background: var(--accent-hover);
 }
+
+.video {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 34px;
+  /* the icon fills ~70% of the clip: zoom so the dark backdrop is cropped away */
+  transform: scale(1.38);
+  clip-path: inset(15% round 22%);
+}

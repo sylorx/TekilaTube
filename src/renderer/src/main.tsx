@@ -21,7 +21,7 @@ try {
     if (settings && typeof settings === 'object') useSettingsStore.setState({ settings, loaded: true })
   })
 } catch (err) {
-  console.error('[Tubes] cannot subscribe to settings changes', err)
+  console.error('[TekilaTube] cannot subscribe to settings changes', err)
 }
 
 async function boot(): Promise<void> {
@@ -34,7 +34,7 @@ async function boot(): Promise<void> {
       </StrictMode>
     )
   } catch (err) {
-    console.error('[Tubes] boot failed', err)
+    console.error('[TekilaTube] boot failed', err)
     root.render(<Splash error={cleanIpcError(err)} onRetry={() => void boot()} />)
   }
 }

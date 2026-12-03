@@ -8,7 +8,7 @@ import type { Settings } from '@shared/settings'
 export interface Credit {
   /** product name (not translated) */
   name: string
-  /** i18n key describing what Tubes uses it for */
+  /** i18n key describing what TekilaTube uses it for */
   roleKey: string
   license: string
   url: string

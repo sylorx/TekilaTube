@@ -3,7 +3,7 @@
 const tr: Record<string, string> = {
   // ---- page ----------------------------------------------------------------
   'settings.title': 'Ayarlar',
-  'settings.subtitle': 'Tubes’u tam olarak istediğin gibi özelleştir',
+  'settings.subtitle': 'TekilaTube’u tam olarak istediğin gibi özelleştir',
   'settings.subtitleModified': '{count} ayar varsayılandan farklı',
   'settings.navLabel': 'Ayar bölümleri',
   'settings.navModified': '{count} değiştirilmiş ayar',
@@ -152,7 +152,7 @@ const tr: Record<string, string> = {
   'settings.openLinksExternally': 'Bağlantıları tarayıcıda aç',
   'settings.openLinksExternallyDesc': 'YouTube dışındaki bağlantılar varsayılan tarayıcında açılır.',
   'settings.closeToTray': 'Kapatınca sistem tepsisine küçült',
-  'settings.closeToTrayDesc': 'Pencereyi kapatmak uygulamadan çıkmaz; Tubes arka planda çalışmaya devam eder.',
+  'settings.closeToTrayDesc': 'Pencereyi kapatmak uygulamadan çıkmaz; TekilaTube arka planda çalışmaya devam eder.',
   'settings.confirmOnExit': 'Çıkarken onay iste',
   'settings.confirmOnExitDesc': 'Uygulamadan çıkmadan önce bir onay penceresi gösterir.',
 
@@ -727,8 +727,8 @@ const tr: Record<string, string> = {
   'settings.advanced.clearCacheMessage': 'Önbelleğe alınmış tüm veriler silinecek. Sayfalar bir süre daha yavaş yüklenebilir.',
   'settings.advanced.cacheCleared': 'Önbellek temizlendi',
   'settings.advanced.relaunch': 'Uygulamayı yeniden başlat',
-  'settings.advanced.relaunchDesc': 'Tubes kapatılıp yeniden açılır.',
-  'settings.advanced.relaunchTitle': 'Tubes yeniden başlatılsın mı?',
+  'settings.advanced.relaunchDesc': 'TekilaTube kapatılıp yeniden açılır.',
+  'settings.advanced.relaunchTitle': 'TekilaTube yeniden başlatılsın mı?',
   'settings.advanced.relaunchMessage': 'Oynatılan video durdurulacak ve uygulama birkaç saniye içinde yeniden açılacak.',
   'settings.checkForUpdates': 'Güncellemeleri denetle',
   'settings.checkForUpdatesDesc': 'Yeni sürüm çıktığında bildirim gösterilir.',
@@ -741,7 +741,7 @@ const tr: Record<string, string> = {
 const en: Record<string, string> = {
   // ---- page ----------------------------------------------------------------
   'settings.title': 'Settings',
-  'settings.subtitle': 'Make Tubes exactly the way you like it',
+  'settings.subtitle': 'Make TekilaTube exactly the way you like it',
   'settings.subtitleModified': '{count} settings differ from the defaults',
   'settings.navLabel': 'Settings sections',
   'settings.navModified': '{count} modified settings',
@@ -890,7 +890,7 @@ const en: Record<string, string> = {
   'settings.openLinksExternally': 'Open links in the browser',
   'settings.openLinksExternallyDesc': 'Non-YouTube links open in your default browser.',
   'settings.closeToTray': 'Minimise to tray on close',
-  'settings.closeToTrayDesc': 'Closing the window doesn’t quit; Tubes keeps running in the background.',
+  'settings.closeToTrayDesc': 'Closing the window doesn’t quit; TekilaTube keeps running in the background.',
   'settings.confirmOnExit': 'Confirm before quitting',
   'settings.confirmOnExitDesc': 'Shows a confirmation dialog before the app quits.',
 
@@ -1464,8 +1464,8 @@ const en: Record<string, string> = {
   'settings.advanced.clearCacheMessage': 'All cached data will be deleted. Pages may load more slowly for a while.',
   'settings.advanced.cacheCleared': 'Cache cleared',
   'settings.advanced.relaunch': 'Relaunch the app',
-  'settings.advanced.relaunchDesc': 'Tubes closes and opens again.',
-  'settings.advanced.relaunchTitle': 'Relaunch Tubes?',
+  'settings.advanced.relaunchDesc': 'TekilaTube closes and opens again.',
+  'settings.advanced.relaunchTitle': 'Relaunch TekilaTube?',
   'settings.advanced.relaunchMessage': 'The current video will stop and the app will reopen in a few seconds.',
   'settings.checkForUpdates': 'Check for updates',
   'settings.checkForUpdatesDesc': 'Shows a notification when a new version is available.',

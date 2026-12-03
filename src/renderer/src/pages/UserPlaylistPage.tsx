@@ -360,7 +360,7 @@ export default function UserPlaylistPage(): ReactNode {
   if (!playlist) {
     return (
       <div className={styles.page}>
-        <EmptyState
+        <EmptyState art="library"
           icon={<ListX size={28} />}
           title={t('library.notFoundTitle')}
           description={t('library.notFoundHint')}
@@ -493,7 +493,7 @@ export default function UserPlaylistPage(): ReactNode {
       </section>
 
       {count === 0 ? (
-        <EmptyState
+        <EmptyState art="library"
           icon={<Play size={28} />}
           title={t('library.emptyPlaylistTitle')}
           description={t('library.emptyPlaylistHint')}
@@ -563,7 +563,7 @@ export default function UserPlaylistPage(): ReactNode {
           )}
 
           {entries.length === 0 ? (
-            <EmptyState
+            <EmptyState art="library"
               compact
               icon={<SearchX size={28} />}
               title={t('library.noVideoMatchTitle')}

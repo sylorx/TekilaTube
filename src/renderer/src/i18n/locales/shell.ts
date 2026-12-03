@@ -72,7 +72,7 @@ export default {
     'shell.maximize': 'Ekranı kapla',
     'shell.restore': 'Önceki boyuta getir',
     'shell.close': 'Kapat',
-    'shell.appName': 'Tubes',
+    'shell.appName': 'TekilaTube',
 
     // ---- splash / boot
     'shell.loading': 'Yükleniyor…',
@@ -164,11 +164,11 @@ export default {
     'shell.maximize': 'Maximize',
     'shell.restore': 'Restore',
     'shell.close': 'Close',
-    'shell.appName': 'Tubes',
+    'shell.appName': 'TekilaTube',
 
     'shell.loading': 'Loading…',
     'shell.tagline': 'Privacy-first YouTube',
-    'shell.bootError': 'Tubes failed to start',
+    'shell.bootError': 'TekilaTube failed to start',
     'shell.retry': 'Try again',
     'shell.reload': 'Reload app',
 

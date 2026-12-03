@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — network layer (main process).
+// TekilaTube — network layer (main process).
 // installNetworkHooks(ses) is the ONLY place registering ses.webRequest.*
 // listeners for a session (Electron allows a single listener per event).
 // It composes: tracking-param stripping, uBO-list ad blocking, Origin/Referer

@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — downloads (video / audio / thumbnail / subtitle).
+// TekilaTube — downloads (video / audio / thumbnail / subtitle).
 // * Queue with max 2 concurrent jobs, 'downloads:update' events.
 // * Media is fetched with net.fetch in ~10 MB Range chunks (googlevideo
 //   throttles large single requests), with per-chunk retry/resume.
@@ -119,7 +119,7 @@ export function initDownloads(): void {
 // ---------------------------------------------------------------------------
 
 function defaultFolder(): string {
-  return join(app.getPath('downloads'), 'Tubes')
+  return join(app.getPath('downloads'), 'TekilaTube')
 }
 
 export async function getFolder(): Promise<string> {

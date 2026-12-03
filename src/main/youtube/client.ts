@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — Innertube (youtubei.js) client singleton for the main process.
+// TekilaTube — Innertube (youtubei.js) client singleton for the main process.
 //
 // - Lazy + promise cached; recreated when region / content language / proxy
 //   settings change, or when resetInnertube() is called.

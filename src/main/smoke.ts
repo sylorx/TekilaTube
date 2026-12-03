@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — smoke test mode.
+// TekilaTube — smoke test mode.
 // TUBES_SMOKE_DIR=<dir>  enables it. After the main window loads, waits 4s, then
 // for each route of TUBES_SMOKE_ROUTES (comma separated) sets location.hash,
 // waits TUBES_SMOKE_WAIT ms (default 6000) and saves a PNG screenshot. Renderer
@@ -38,7 +38,7 @@ export function initSmoke(): void {
   const dir = smokeDir()
   mkdirSync(dir, { recursive: true })
   logFile = join(dir, 'console.log')
-  writeFileSync(logFile, `Tubes smoke run ${new Date().toISOString()}\n`)
+  writeFileSync(logFile, `TekilaTube smoke run ${new Date().toISOString()}\n`)
   process.on('uncaughtException', (err) => smokeLog(`[main:uncaughtException] ${err?.stack || err}`))
   process.on('unhandledRejection', (reason) =>
     smokeLog(`[main:unhandledRejection] ${reason instanceof Error ? reason.stack : String(reason)}`)

@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — settings schema + defaults. Persisted by main as settings.json.
+// TekilaTube — settings schema + defaults. Persisted by main as settings.json.
 // Renderer reads via useSettings() (src/renderer/src/store/settings.ts).
 // Adding a key: add it to the interface AND to DEFAULT_SETTINGS.
 // ============================================================================

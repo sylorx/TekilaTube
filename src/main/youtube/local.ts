@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — local YouTube backend (youtubei.js / Innertube). Default backend.
+// TekilaTube — local YouTube backend (youtubei.js / Innertube). Default backend.
 //
 // Continuations: server-side continuation endpoints are kept in an in-memory
 // LRU map keyed by a random token ("lt:<uuid>") which is what the renderer

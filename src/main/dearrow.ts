@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — DeArrow (crowd-sourced titles & thumbnails, https://dearrow.ajay.app).
+// TekilaTube — DeArrow (crowd-sourced titles & thumbnails, https://dearrow.ajay.app).
 // Uses the hash-prefix branding endpoint when privacy hashing is enabled.
 // Never throws to the UI: returns null when nothing usable is available.
 // ============================================================================

@@ -3,6 +3,7 @@ import { RefreshCw, TriangleAlert, WifiOff } from 'lucide-react'
 import { useT } from '../../i18n'
 import Button from '../ui/Button'
 import styles from './States.module.css'
+import Illustration from './Illustration'
 
 export interface ErrorStateProps {
   message?: string
@@ -34,9 +35,7 @@ export function ErrorState({ message, onRetry, title, compact, className }: Erro
   }
   return (
     <div className={`${styles.state} ${className ?? ''}`} role="alert">
-      <div className={`${styles.stateIcon} ${styles.stateIconError}`}>
-        <Icon size={28} />
-      </div>
+      <Illustration name="error" />
       <h3 className={styles.stateTitle}>{title ?? (network ? t('states.networkTitle') : t('states.errorTitle'))}</h3>
       <p className={styles.stateText}>{network ? t('states.networkHint') : t('states.errorHint')}</p>
       {message && (

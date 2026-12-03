@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — window management: app windows (remembered bounds, custom title bar,
+// TekilaTube — window management: app windows (remembered bounds, custom title bar,
 // shortcuts, context menus, link handling) and the in-app browser window
 // (persist:browser partition with full uBO-style filtering).
 // ============================================================================
@@ -49,9 +49,9 @@ const STRINGS = {
     reload: 'Yenile',
     openInBrowser: 'Varsayılan tarayıcıda aç',
     inspect: 'Öğeyi incele',
-    show: 'Tubes’u göster',
+    show: 'TekilaTube’u göster',
     quit: 'Çıkış',
-    exitTitle: 'Tubes’tan çıkılsın mı?',
+    exitTitle: 'TekilaTube’tan çıkılsın mı?',
     exitMessage: 'Uygulamayı kapatmak istediğinize emin misiniz?',
     exitConfirm: 'Çık',
     cancel: 'İptal',
@@ -76,9 +76,9 @@ const STRINGS = {
     reload: 'Reload',
     openInBrowser: 'Open in default browser',
     inspect: 'Inspect element',
-    show: 'Show Tubes',
+    show: 'Show TekilaTube',
     quit: 'Quit',
-    exitTitle: 'Quit Tubes?',
+    exitTitle: 'Quit TekilaTube?',
     exitMessage: 'Are you sure you want to close the app?',
     exitConfirm: 'Quit',
     cancel: 'Cancel',
@@ -512,7 +512,7 @@ export function createAppWindow(opts: AppWindowOptions = {}): BrowserWindow {
     minWidth: MIN_W,
     minHeight: MIN_H,
     show: false,
-    title: 'Tubes',
+    title: 'TekilaTube',
     backgroundColor: themeBackground(settings),
     frame: !custom,
     icon: appIcon(),
@@ -605,7 +605,7 @@ function browserSession(): Electron.Session {
     })
     ses.setPermissionCheckHandler((_wc, permission) => permission === 'fullscreen' || permission === 'clipboard-sanitized-write')
     // strip Electron/app tokens from the UA
-    ses.setUserAgent(ses.getUserAgent().replace(/\s(Electron|tubes|Tubes)\/\S+/g, ''))
+    ses.setUserAgent(ses.getUserAgent().replace(/\s(Electron|tubes|TekilaTube)\/\S+/g, ''))
   }
   return ses
 }
@@ -658,7 +658,7 @@ export function createBrowserWindow(url: string, parent?: BrowserWindow): Browse
       }
     }
   })
-  contents.on('page-title-updated', (_e, title) => win.setTitle(title ? `${title} — Tubes` : 'Tubes'))
+  contents.on('page-title-updated', (_e, title) => win.setTitle(title ? `${title} — TekilaTube` : 'TekilaTube'))
   attachShortcuts(win, { browser: true })
   attachContextMenu(contents, { browser: true })
   void contents.loadURL(target).catch((err) => console.error('[browser] load failed:', err))

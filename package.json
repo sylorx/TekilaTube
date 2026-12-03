@@ -1,10 +1,10 @@
 {
-  "name": "tubes",
-  "productName": "Tubes",
+  "name": "tekilatube",
+  "productName": "TekilaTube",
   "version": "1.0.0",
   "description": "Gizlilik odakli, reklamsiz, ozellestirilebilir masaustu YouTube istemcisi",
   "main": "./out/main/index.js",
-  "author": "Tubes",
+  "author": "TekilaTube",
   "license": "MIT",
   "private": true,
   "scripts": {

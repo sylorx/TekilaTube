@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — converters from youtubei.js parser nodes to the plain DTOs of
+// TekilaTube — converters from youtubei.js parser nodes to the plain DTOs of
 // src/shared/types.ts. YouTube mixes legacy renderers (Video, CompactVideo,
 // GridVideo, PlaylistVideo, Shelf, RichShelf, ...) with the newer view models
 // (LockupView, ShortsLockupView, GridShelfView, ...) — both are handled here.

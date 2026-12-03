@@ -137,7 +137,7 @@ export default function UserPlaylistsPage(): ReactNode {
       {!loaded ? (
         <GridSkeleton count={8} variant="playlist" />
       ) : visible.length === 0 ? (
-        <EmptyState
+        <EmptyState art="library"
           icon={<SearchX size={28} />}
           title={t('library.noMatchTitle')}
           description={t('library.noMatchHint', { query: query.trim() })}

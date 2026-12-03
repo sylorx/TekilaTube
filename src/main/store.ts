@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — persistent storage (main process).
+// TekilaTube — persistent storage (main process).
 //   settings.json  — user settings (merged over DEFAULT_SETTINGS)
 //   library.json   — local library (subscriptions, history, playlists...)
 //   cache.json     — small generic key/value cache ({ value, savedAt } entries)

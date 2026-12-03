@@ -466,7 +466,7 @@ export default function SubscribedChannelsPage(): ReactNode {
       </PageHeader>
 
       {profile.subscriptions.length === 0 ? (
-        <EmptyState
+        <EmptyState art="subscriptions"
           icon={<Users size={30} />}
           title={t('subscriptions.channels.emptyTitle')}
           description={t('subscriptions.channels.emptyText', { profile: profile.name })}
@@ -482,7 +482,7 @@ export default function SubscribedChannelsPage(): ReactNode {
           }
         />
       ) : list.length === 0 ? (
-        <EmptyState
+        <EmptyState art="subscriptions"
           icon={<SearchX size={28} />}
           title={t('subscriptions.channels.noResults')}
           description={t('subscriptions.channels.noResultsText', { query: query.trim() })}

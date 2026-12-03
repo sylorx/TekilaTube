@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — tubes-stream:// protocol.
+// TekilaTube — tubes-stream:// protocol.
 //
 // URL form: tubes-stream://proxy/?u=<encodeURIComponent(upstream url)>
 // Main fetches the upstream through the Chromium network stack (api session:

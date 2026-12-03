@@ -244,7 +244,7 @@ export interface ParsedPlaylist {
   title: string
   description?: string
   videos: PlaylistVideo[]
-  /** set when the file describes FreeTube's / Tubes' built-in favorites or watch-later list */
+  /** set when the file describes FreeTube's / TekilaTube' built-in favorites or watch-later list */
   builtin?: typeof FAVORITES_ID | typeof WATCH_LATER_ID
 }
 
@@ -326,7 +326,7 @@ function parseVideo(raw: unknown, fallbackTime: number): PlaylistVideo | null {
 }
 
 function parsePlaylistObject(o: Json, now: number): ParsedPlaylist | null {
-  // Tubes wrapper
+  // TekilaTube wrapper
   if (o.format === PLAYLIST_FORMAT && isObj(o.playlist)) return parsePlaylistObject(o.playlist, now)
   const rawVideos = Array.isArray(o.videos) ? o.videos : Array.isArray(o.items) ? o.items : null
   if (!rawVideos) return null
@@ -361,13 +361,13 @@ function collect(value: unknown, now: number, out: ParsedPlaylist[]): void {
     out.push(single)
     return
   }
-  // full Tubes backups / library dumps: { playlists: [...] } or { library: { playlists } }
+  // full TekilaTube backups / library dumps: { playlists: [...] } or { library: { playlists } }
   if (Array.isArray(value.playlists)) collect(value.playlists, now, out)
   else if (isObj(value.library)) collect(value.library, now, out)
 }
 
 /**
- * Parses playlist files: Tubes playlist JSON, Tubes backups, plain UserPlaylist
+ * Parses playlist files: TekilaTube playlist JSON, TekilaTube backups, plain UserPlaylist
  * objects / arrays and FreeTube playlist exports (JSON or newline-delimited .db).
  * Throws when nothing usable is found.
  */

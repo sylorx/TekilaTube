@@ -16,13 +16,13 @@ import { toast } from '../store/ui'
 // Supported formats
 //   subscriptions in : FreeTube (.db profiles NDJSON, legacy .db, JSON),
 //                      NewPipe (.json), YouTube / Google Takeout (.csv, old
-//                      .json), OPML (.opml / .xml), Tubes backup (.json)
+//                      .json), OPML (.opml / .xml), TekilaTube backup (.json)
 //   subscriptions out: FreeTube .db, NewPipe .json, OPML, CSV (Takeout)
 //   history in       : FreeTube history .db, Takeout watch-history.json,
-//                      Tubes history .json, Tubes backup
-//   history out      : FreeTube .db, Tubes .json
-//   playlists in     : FreeTube playlists .db (+ JSON), Tubes playlists .json
-//   playlists out    : FreeTube .db, Tubes .json
+//                      TekilaTube history .json, TekilaTube backup
+//   history out      : FreeTube .db, TekilaTube .json
+//   playlists in     : FreeTube playlists .db (+ JSON), TekilaTube playlists .json
+//   playlists out    : FreeTube .db, TekilaTube .json
 //   full backup      : settings + library JSON
 // ============================================================================
 
@@ -318,7 +318,7 @@ export interface SubscriptionImport {
   format: SubscriptionFormat
   /** union of every subscription found (deduplicated) */
   subscriptions: ImportedSubscription[]
-  /** named profiles (FreeTube profiles / Tubes backup), excluding FreeTube's "All Channels" */
+  /** named profiles (FreeTube profiles / TekilaTube backup), excluding FreeTube's "All Channels" */
   profiles: ImportedProfile[]
   /** channel URLs without a UC id (custom /c/ or @handle urls) — resolve before importing */
   unresolved: Array<{ url: string; name: string }>
@@ -484,7 +484,7 @@ export function parseSubscriptions(content: string, fileName = ''): Subscription
   if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
     const { doc, rows, bad } = parseJsonOrNdjson(trimmed)
 
-    // Tubes full backup
+    // TekilaTube full backup
     if (isObj(doc) && doc.format === 'tubes-backup' && isObj(doc.library)) {
       const lib = normalizeLibrary(doc.library)
       const profiles = lib.profiles.map((p) => ({ name: p.name, color: p.color, subscriptions: p.subscriptions.map(({ id, name, avatar }) => ({ id, name, avatar })) }))
@@ -492,7 +492,7 @@ export function parseSubscriptions(content: string, fileName = ''): Subscription
       if (all.length === 0) throw new ImportError('noEntries')
       return { format: 'tubes', subscriptions: all, profiles: profiles.length > 1 ? profiles : [], unresolved: [], skipped: 0 }
     }
-    // Tubes subscription export {format:'tubes-subscriptions', profiles:[...]}
+    // TekilaTube subscription export {format:'tubes-subscriptions', profiles:[...]}
     if (isObj(doc) && doc.format === 'tubes-subscriptions' && Array.isArray(doc.profiles)) {
       const profiles: ImportedProfile[] = []
       for (const p of doc.profiles) {
@@ -785,7 +785,7 @@ export function parseHistory(content: string, fileName = ''): HistoryImport {
   const takeout = rows.some((r) => 'titleUrl' in r || ('header' in r && 'time' in r))
   const freetube = rows.some((r) => 'videoId' in r && ('timeWatched' in r || 'watchProgress' in r || 'lengthSeconds' in r))
   if (!takeout && !freetube) {
-    // maybe a plain array of Tubes history entries
+    // maybe a plain array of TekilaTube history entries
     const entries = rows.map(sanitizeHistoryEntry).filter((e): e is HistoryEntry => !!e)
     if (entries.length > 0) return { format: 'tubes', entries, skipped: rows.length - entries.length + bad }
     throw new ImportError(rows.length === 0 ? 'noEntries' : 'unrecognized')
@@ -903,7 +903,7 @@ export function parsePlaylists(content: string): PlaylistImport {
   const text = precheck(content)
   const { doc, rows, bad } = parseJsonOrNdjson(text.trim())
 
-  // Tubes export / backup
+  // TekilaTube export / backup
   if (isObj(doc) && (doc.format === 'tubes-playlists' || doc.format === 'tubes-backup')) {
     const list = doc.format === 'tubes-backup' && isObj(doc.library) ? doc.library.playlists : doc.playlists
     if (!Array.isArray(list)) throw new ImportError('noEntries')
@@ -1110,9 +1110,9 @@ export function parseBackup(content: string): { settings: Settings; library: Lib
 export const SUBSCRIPTION_FILE_FILTERS = [
   { name: 'FreeTube / NewPipe / YouTube / OPML', extensions: ['db', 'json', 'csv', 'opml', 'xml', 'txt'] }
 ]
-export const HISTORY_FILE_FILTERS = [{ name: 'FreeTube / YouTube Takeout / Tubes', extensions: ['db', 'json'] }]
-export const PLAYLIST_FILE_FILTERS = [{ name: 'FreeTube / Tubes', extensions: ['db', 'json'] }]
-export const BACKUP_FILE_FILTERS = [{ name: 'Tubes', extensions: ['json'] }]
+export const HISTORY_FILE_FILTERS = [{ name: 'FreeTube / YouTube Takeout / TekilaTube', extensions: ['db', 'json'] }]
+export const PLAYLIST_FILE_FILTERS = [{ name: 'FreeTube / TekilaTube', extensions: ['db', 'json'] }]
+export const BACKUP_FILE_FILTERS = [{ name: 'TekilaTube', extensions: ['json'] }]
 
 /** Translated, user friendly message for any import failure. */
 export function importErrorMessage(err: unknown, t: TFunction): string {
@@ -1171,7 +1171,7 @@ export interface SubscriptionImportOutcome {
 }
 
 /**
- * Applies a parsed subscription import. With `asProfiles`, FreeTube / Tubes
+ * Applies a parsed subscription import. With `asProfiles`, FreeTube / TekilaTube
  * profiles are recreated (merged into existing profiles with the same name);
  * otherwise everything goes into `profileId` (default: active profile).
  */

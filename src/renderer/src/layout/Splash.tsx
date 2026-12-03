@@ -1,6 +1,8 @@
 import { RefreshCw } from 'lucide-react'
 import { useT } from '../i18n'
 import Logo from './Logo'
+import splashVideo from '../assets/splash.mp4'
+import logoUrl from '../assets/logo.png'
 import styles from './Splash.module.css'
 
 interface SplashProps {
@@ -17,7 +19,20 @@ export default function Splash({ error, onRetry }: SplashProps) {
       <div className={styles.inner}>
         <div className={styles.logoWrap}>
           <span className={styles.glow} aria-hidden />
-          <Logo size={72} />
+          {error || document.body.classList.contains('no-animations') ? (
+            <Logo size={96} />
+          ) : (
+            <video
+              className={styles.video}
+              src={splashVideo}
+              poster={logoUrl}
+              autoPlay
+              muted
+              loop
+              playsInline
+              aria-hidden
+            />
+          )}
         </div>
         <div className={styles.name}>{t('shell.appName')}</div>
         {error ? (

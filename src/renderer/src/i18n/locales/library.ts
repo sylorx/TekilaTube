@@ -326,7 +326,7 @@ export default {
     'library.about.feature.themes.title': 'Derin özelleştirme',
     'library.about.feature.themes.desc': 'Temalar, vurgu renkleri, yazı tipleri, yoğunluk, köşe yuvarlaklığı ve özel CSS.',
     'library.about.privacyTitle': 'Gizlilik bildirimi',
-    'library.about.privacy1': 'Tubes hiçbir hesap istemez ve hiçbir kişisel veriyi toplamaz. İzleme geçmişiniz, abonelikleriniz, listeleriniz ve ayarlarınız yalnızca bu bilgisayardaki uygulama veri klasöründe saklanır.',
+    'library.about.privacy1': 'TekilaTube hiçbir hesap istemez ve hiçbir kişisel veriyi toplamaz. İzleme geçmişiniz, abonelikleriniz, listeleriniz ve ayarlarınız yalnızca bu bilgisayardaki uygulama veri klasöründe saklanır.',
     'library.about.privacy2': 'İçerik doğrudan YouTube’dan ya da seçtiğiniz Invidious sunucusundan oturum açmadan alınır. SponsorBlock, DeArrow ve Return YouTube Dislike yalnızca etkinse ve yalnızca video kimliğiyle sorgulanır (SponsorBlock için kimliğin karması kullanılabilir).',
     'library.about.privacy3': 'Proxy veya Tor kullanarak IP adresinizi de gizleyebilirsiniz.',
     'library.about.privacySettings': 'Gizlilik ayarları',
@@ -374,7 +374,7 @@ export default {
     'library.about.shortcut.goForward': 'İleri git',
     'library.about.shortcut.openSettings': 'Ayarları aç',
     'library.about.creditsTitle': 'Teşekkürler ve lisanslar',
-    'library.about.creditsIntro': 'Tubes, açık kaynak toplulukların emeği üzerine kuruludur. Ayrıntılar için bir projeye tıklayın.',
+    'library.about.creditsIntro': 'TekilaTube, açık kaynak toplulukların emeği üzerine kuruludur. Ayrıntılar için bir projeye tıklayın.',
     'library.about.credit.youtubei': 'YouTube’un iç API’sine erişim',
     'library.about.credit.shaka': 'DASH / HLS video oynatma',
     'library.about.credit.ghostery': 'Filtre listesi motoru (reklam engelleme)',
@@ -391,7 +391,7 @@ export default {
     'library.about.credit.zustand': 'Durum yönetimi',
     'library.about.credit.lucide': 'Simgeler',
     'library.about.credit.freetube': 'İlham kaynağı',
-    'library.about.disclaimer': 'Tubes, YouTube veya Google ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. YouTube, Google LLC’nin ticari markasıdır.'
+    'library.about.disclaimer': 'TekilaTube, YouTube veya Google ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. YouTube, Google LLC’nin ticari markasıdır.'
   },
   en: {
     // ---- shared ---------------------------------------------------------------
@@ -718,7 +718,7 @@ export default {
     'library.about.feature.themes.title': 'Deep customization',
     'library.about.feature.themes.desc': 'Themes, accent colors, fonts, density, corner radius and custom CSS.',
     'library.about.privacyTitle': 'Privacy statement',
-    'library.about.privacy1': 'Tubes requires no account and collects no personal data. Your watch history, subscriptions, playlists and settings are stored only in the app data folder on this computer.',
+    'library.about.privacy1': 'TekilaTube requires no account and collects no personal data. Your watch history, subscriptions, playlists and settings are stored only in the app data folder on this computer.',
     'library.about.privacy2': 'Content is fetched directly from YouTube, or from the Invidious instance you choose, without signing in. SponsorBlock, DeArrow and Return YouTube Dislike are only queried when enabled, and only with the video ID (SponsorBlock can use a hash of it).',
     'library.about.privacy3': 'You can also hide your IP address by using a proxy or Tor.',
     'library.about.privacySettings': 'Privacy settings',
@@ -766,7 +766,7 @@ export default {
     'library.about.shortcut.goForward': 'Go forward',
     'library.about.shortcut.openSettings': 'Open settings',
     'library.about.creditsTitle': 'Credits and licenses',
-    'library.about.creditsIntro': 'Tubes is built on the work of open-source communities. Click a project for details.',
+    'library.about.creditsIntro': 'TekilaTube is built on the work of open-source communities. Click a project for details.',
     'library.about.credit.youtubei': 'Access to YouTube’s internal API',
     'library.about.credit.shaka': 'DASH / HLS video playback',
     'library.about.credit.ghostery': 'Filter list engine (ad blocking)',
@@ -783,6 +783,6 @@ export default {
     'library.about.credit.zustand': 'State management',
     'library.about.credit.lucide': 'Icons',
     'library.about.credit.freetube': 'Inspiration',
-    'library.about.disclaimer': 'Tubes is not affiliated with or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.'
+    'library.about.disclaimer': 'TekilaTube is not affiliated with or endorsed by YouTube or Google. YouTube is a trademark of Google LLC.'
   }
 }

@@ -194,7 +194,7 @@ export default function HistoryPage(): ReactNode {
       )}
 
       {history.length === 0 ? (
-        <EmptyState
+        <EmptyState art="history"
           icon={<HistoryIcon size={28} />}
           title={t('library.history.emptyTitle')}
           description={saveHistory ? t('library.history.emptyHint') : t('library.history.emptyPausedHint')}
@@ -249,7 +249,7 @@ export default function HistoryPage(): ReactNode {
           </div>
 
           {filtered.length === 0 ? (
-            <EmptyState
+            <EmptyState art="history"
               compact
               icon={<SearchX size={28} />}
               title={t('library.history.noMatchTitle')}

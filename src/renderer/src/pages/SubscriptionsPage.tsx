@@ -474,7 +474,7 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
     return (
       <div className={styles.page}>
         <PageHeader title={t('subscriptions.feed.title')} icon={<Rss />} />
-        <EmptyState
+        <EmptyState art="subscriptions"
           icon={<Users size={30} />}
           title={t('subscriptions.feed.emptyTitle')}
           description={t('subscriptions.feed.emptyText')}
@@ -534,7 +534,7 @@ function SubscriptionsFeed({ profileId }: { profileId: string }): ReactNode {
     body = <ErrorState title={t('subscriptions.feed.allFailedTitle')} message={errorList[0]?.message} onRetry={() => void refresh()} />
   } else if (items.length === 0) {
     body = (
-      <EmptyState
+      <EmptyState art="subscriptions"
         icon={tabIcon[tab]}
         title={t(`subscriptions.feed.empty.${tab}`)}
         description={merged.length > 0 && tab === 'videos' ? t('subscriptions.feed.emptyFilteredHint') : t('subscriptions.feed.emptyTabHint')}

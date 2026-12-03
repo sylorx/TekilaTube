@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — Return YouTube Dislike (https://returnyoutubedislike.com).
+// TekilaTube — Return YouTube Dislike (https://returnyoutubedislike.com).
 // Never throws to the UI: returns null on failure.
 // ============================================================================
 

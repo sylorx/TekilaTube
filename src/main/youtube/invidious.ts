@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — Invidious backend.
+// TekilaTube — Invidious backend.
 // Implements YoutubeBackend over the Invidious REST API
 // (https://docs.invidious.io/api/). Used either as the primary backend
 // (settings.backend === 'invidious') or as a fallback for the local

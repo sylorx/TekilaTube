@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — uBlock Origin filter lists via the Ghostery adblocker engine.
+// TekilaTube — uBlock Origin filter lists via the Ghostery adblocker engine.
 //
 // * Raw list texts are cached per list in userData/adblock-lists/<id>.txt so
 //   toggling lists / editing custom filters rebuilds without re-downloading.

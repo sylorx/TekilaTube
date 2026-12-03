@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — system tray (used when settings.closeToTray is on).
+// TekilaTube — system tray (used when settings.closeToTray is on).
 // ============================================================================
 
 import { Menu, nativeImage, Tray, type BrowserWindow } from 'electron'
@@ -35,7 +35,7 @@ export function createTray(getWindow: () => BrowserWindow | null, quit: () => vo
     return
   }
   tray = new Tray(trayImage())
-  tray.setToolTip('Tubes')
+  tray.setToolTip('TekilaTube')
   tray.on('click', () => {
     const win = getWindow()
     if (win && win.isVisible() && win.isFocused()) win.hide()

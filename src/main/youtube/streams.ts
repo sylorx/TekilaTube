@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — stream (format / DASH / HLS) generation for the local backend.
+// TekilaTube — stream (format / DASH / HLS) generation for the local backend.
 //
 // Client rotation by attempt number (the renderer retries with attempt+1 on a
 // playback error):

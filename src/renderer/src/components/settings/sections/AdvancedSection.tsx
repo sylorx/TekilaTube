@@ -271,7 +271,7 @@ function AppInfoTable(): ReactNode {
   const copyAll = (): void => {
     if (!d) return
     const text = rows.map(([k, v]) => `${k}: ${v ?? ''}`).join('\n')
-    void copyText(`Tubes\n${text}`).then(() => toast(t('common.copied'), { type: 'success', duration: 1500 }))
+    void copyText(`TekilaTube\n${text}`).then(() => toast(t('common.copied'), { type: 'success', duration: 1500 }))
   }
   return (
     <div className={styles.infoWrap}>

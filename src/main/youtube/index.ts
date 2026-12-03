@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — YouTube backend router + IPC registration.
+// TekilaTube — YouTube backend router + IPC registration.
 //
 // getBackend() returns a router that sends every call to the backend selected
 // in settings ('local' = youtubei.js, 'invidious') and, when

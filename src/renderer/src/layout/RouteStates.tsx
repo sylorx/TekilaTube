@@ -115,7 +115,7 @@ export class RouteErrorBoundary extends Component<{ children: ReactNode }, Bound
   }
 
   componentDidCatch(error: unknown, info: ErrorInfo): void {
-    console.error('[Tubes] page crashed', error, info.componentStack)
+    console.error('[TekilaTube] page crashed', error, info.componentStack)
   }
 
   render(): ReactNode {

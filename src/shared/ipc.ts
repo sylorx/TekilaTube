@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — IPC contract.
+// TekilaTube — IPC contract.
 //
 // Every method of TubesAPI (except `on`) maps 1:1 to an ipcMain.handle channel
 // named "<namespace>:<method>" (e.g. "yt:search"). The preload builds the

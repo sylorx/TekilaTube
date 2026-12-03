@@ -1,6 +1,6 @@
 // ============================================================================
-// Tubes — main process entry.
-// App lifecycle, single-instance lock + deep links (tubes://, YouTube URLs),
+// TekilaTube — main process entry.
+// App lifecycle, single-instance lock + deep links (tekilatube://, YouTube URLs),
 // privileged stream scheme, network hooks, proxy, windows, tray and every
 // non-yt IPC handler (yt:* are registered by ./youtube).
 // ============================================================================
@@ -50,9 +50,9 @@ protocol.registerSchemesAsPrivileged([STREAM_SCHEME_PRIVILEGE])
 
 if (process.platform === 'win32') app.setAppUserModelId('com.tubes.app')
 // privacy: don't advertise Electron / app tokens in the user agent
-app.userAgentFallback = app.userAgentFallback.replace(/\s(Electron|tubes|Tubes)\/\S+/g, '')
+app.userAgentFallback = app.userAgentFallback.replace(/\s(Electron|tubes|TekilaTube)\/\S+/g, '')
 
-const DEEP_LINK_SCHEME = 'tubes'
+const DEEP_LINK_SCHEME = 'tekilatube'
 const smoke = isSmoke()
 
 let mainWindow: BrowserWindow | null = null
@@ -167,7 +167,7 @@ const APP_ROUTES = [
   'about'
 ]
 
-/** tubes://watch?v=ID, tubes://watch/ID, tubes://channel/ID, tubes://playlist?list=ID, tubes://search?q=, tubes://open?url=… */
+/** tekilatube://watch?v=ID, tekilatube://watch/ID, tekilatube://channel/ID, tekilatube://playlist?list=ID, tekilatube://search?q=, tekilatube://open?url=… */
 function routeFromTubesUrl(raw: string): { route: string | null; youtubeUrl?: string } {
   let u: URL
   try {
@@ -205,7 +205,7 @@ function routeFromTubesUrl(raw: string): { route: string | null; youtubeUrl?: st
       if (APP_ROUTES.includes(host)) {
         return { route: `/${host}${parts.length ? '/' + parts.map(encodeURIComponent).join('/') : ''}${u.search}` }
       }
-      // tubes://youtube.com/watch?v=... style
+      // tekilatube://youtube.com/watch?v=... style
       if (YT_HOST_RE.test(host)) {
         const yt = `https://${host}${u.pathname}${u.search}`
         return { route: routeFromYoutubeUrl(yt), youtubeUrl: yt }
@@ -530,7 +530,7 @@ if (!smoke && !app.requestSingleInstanceLock()) {
 
   boot().catch((err) => {
     console.error('[main] startup failed:', err)
-    dialog.showErrorBox('Tubes', `Startup failed:\n${err instanceof Error ? err.stack || err.message : String(err)}`)
+    dialog.showErrorBox('TekilaTube', `Startup failed:\n${err instanceof Error ? err.stack || err.message : String(err)}`)
     app.exit(1)
   })
 }

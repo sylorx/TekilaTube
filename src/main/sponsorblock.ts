@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — SponsorBlock client (https://sponsor.ajay.app, API docs:
+// TekilaTube — SponsorBlock client (https://sponsor.ajay.app, API docs:
 // https://wiki.sponsor.ajay.app/w/API_Docs). Privacy mode uses the sha256
 // hash-prefix endpoint so the server never learns the exact video id.
 // ============================================================================

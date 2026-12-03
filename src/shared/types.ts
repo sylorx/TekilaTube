@@ -1,5 +1,5 @@
 // ============================================================================
-// Tubes — shared data contracts (main <-> preload <-> renderer)
+// TekilaTube — shared data contracts (main <-> preload <-> renderer)
 // Every object crossing IPC must be plain JSON (no class instances, no Dates).
 // Timestamps are epoch milliseconds (number). Durations are seconds (number).
 // ============================================================================

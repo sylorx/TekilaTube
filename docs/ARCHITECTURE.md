@@ -1,6 +1,6 @@
-# Tubes — Architecture & Contracts
+# TekilaTube — Architecture & Contracts
 
-Tubes is a privacy-first desktop YouTube client (FreeTube-like) built with
+TekilaTube is a privacy-first desktop YouTube client (FreeTube-like) built with
 **Electron 41 + electron-vite 6 + Vite 8 + React 19 + TypeScript 5.9 + zustand 5**.
 UI language default is **Turkish** (English also supported through i18n).
 
@@ -196,7 +196,7 @@ seekTo(seconds: number): void   // seek the active player (used by chapters/time
   next (queue/related when autoplayNext).
 
 ### Pages — owners per file (see routes.tsx). Each page: default export, own CSS module, own i18n file.
-- subscriptions agent: `SubscriptionsPage`, `SubscribedChannelsPage`, `lib/importExport.ts`, `components/settings/DataSection.tsx` (import/export subs/history/playlists: FreeTube `.db`, NewPipe json/zip-less json, YouTube Takeout csv, OPML; full Tubes backup json).
+- subscriptions agent: `SubscriptionsPage`, `SubscribedChannelsPage`, `lib/importExport.ts`, `components/settings/DataSection.tsx` (import/export subs/history/playlists: FreeTube `.db`, NewPipe json/zip-less json, YouTube Takeout csv, OPML; full TekilaTube backup json).
 - discovery agent: `SearchPage` (filters panel), `TrendingPage`, `PopularPage`, `HashtagPage`.
 - watch agent: `WatchPage` (+ `components/watch/*`).
 - channel agent: `ChannelPage`, `PlaylistPage` (+ `components/channel/*`).

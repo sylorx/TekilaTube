@@ -31,7 +31,7 @@ export function useMediaSession(
     ms.metadata = new MediaMetadata({
       title: details.title,
       artist: details.channelName,
-      album: 'Tubes',
+      album: 'TekilaTube',
       artwork: sorted.map((t) => ({
         src: t.url,
         sizes: t.width && t.height ? `${t.width}x${t.height}` : undefined,

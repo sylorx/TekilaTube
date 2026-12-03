@@ -329,7 +329,7 @@ export default function DownloadsPage(): ReactNode {
       ) : load.status === 'error' ? (
         <ErrorState message={load.message} onRetry={() => setNonce((n) => n + 1)} />
       ) : all.length === 0 ? (
-        <EmptyState
+        <EmptyState art="library"
           icon={<Download size={28} />}
           title={t('library.downloads.emptyTitle')}
           description={t('library.downloads.emptyHint')}
@@ -369,7 +369,7 @@ export default function DownloadsPage(): ReactNode {
           </div>
 
           {visible.length === 0 ? (
-            <EmptyState
+            <EmptyState art="library"
               compact
               icon={<SearchX size={28} />}
               title={query.trim() ? t('library.downloads.noMatchTitle') : t(`library.downloads.filterEmpty.${filter}`)}

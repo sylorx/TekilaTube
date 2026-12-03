@@ -27,6 +27,8 @@ import { useAsync } from '../lib/useAsync'
 import { copyText } from '../lib/clipboard'
 import { openExternal } from '../lib/links'
 import Logo from '../layout/Logo'
+import heroVideo from '../assets/art/hero.mp4'
+import heroPoster from '../assets/art/hero.webp'
 import { ErrorState } from '../components/states/ErrorState'
 import Button from '../components/ui/Button'
 import { CREDITS, comboKeys, groupShortcuts } from '../components/library/aboutData'
@@ -42,7 +44,7 @@ interface Feature {
 
 function diagnostics(info: AppInfo): string {
   return [
-    `Tubes ${info.version}`,
+    `TekilaTube ${info.version}`,
     `Electron ${info.electron}`,
     `Chromium ${info.chrome}`,
     `Node.js ${info.node}`,
@@ -97,10 +99,20 @@ export default function AboutPage(): ReactNode {
     <div className={styles.page}>
       {/* ---------- hero ---------- */}
       <section className={styles.hero}>
-        <div className={styles.heroGlow} aria-hidden="true" />
-        <Logo size={96} className={styles.logo} title="Tubes" />
+        <video
+          className={styles.heroVideo}
+          src={heroVideo}
+          poster={heroPoster}
+          autoPlay={!document.body.classList.contains('no-animations')}
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+        />
+        <div className={styles.heroShade} aria-hidden="true" />
+        <Logo size={96} className={styles.logo} title="TekilaTube" />
         <div className={styles.heroText}>
-          <h1 className={styles.appName}>Tubes</h1>
+          <h1 className={styles.appName}>TekilaTube</h1>
           <p className={styles.tagline}>{t('library.about.tagline')}</p>
           <div className={styles.heroChips}>
             {info.loading ? (

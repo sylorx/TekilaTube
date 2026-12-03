@@ -275,7 +275,7 @@ export default function PlaylistPage(): ReactNode {
       />
 
       {isEmpty ? (
-        <EmptyState icon={<ListVideo size={28} />} title={t('channel.pl.empty')} description={t('channel.pl.emptyHint')} />
+        <EmptyState art="library" icon={<ListVideo size={28} />} title={t('channel.pl.empty')} description={t('channel.pl.emptyHint')} />
       ) : (
         <>
           <div className={styles.toolbar}>
@@ -318,7 +318,7 @@ export default function PlaylistPage(): ReactNode {
           )}
 
           {filtering && shown.length === 0 ? (
-            <EmptyState
+            <EmptyState art="library"
               icon={<SearchX size={28} />}
               title={t('channel.pl.noMatch')}
               description={t('channel.pl.noMatchHint', { query: filter.trim() })}
