@@ -40,6 +40,7 @@ import { attachSmoke, initSmoke, isSmoke } from './smoke'
 import { registerUpdater } from './updater'
 import { registerTorIpc } from './tor'
 import { registerBackupIpc, startAutoBackup } from './backup'
+import { registerLiveChatIpc } from './youtube/livechat'
 import { OFFLINE_SCHEME_PRIVILEGE, registerOfflineProtocol } from './offline'
 
 // ---------------------------------------------------------------------------
@@ -464,6 +465,7 @@ function registerAllIpc(): void {
   registerUpdater()
   registerTorIpc()
   registerBackupIpc()
+  registerLiveChatIpc()
   ipcMain.handle('app:setZoomFactor', (e, f: number) => {
     const v = Number(f)
     if (Number.isFinite(v)) e.sender.setZoomFactor(Math.min(2, Math.max(0.5, v)))

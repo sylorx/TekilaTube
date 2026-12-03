@@ -1,0 +1,139 @@
+.body {
+  position: relative;
+  border-top: 1px solid var(--border);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.msg {
+  display: flex;
+  gap: 8px;
+  padding: 3px 4px;
+  border-radius: 6px;
+}
+.msg:hover {
+  background: var(--surface-hover);
+}
+.avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex: none;
+  margin-top: 1px;
+}
+.text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+.name {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-right: 4px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.owner {
+  background: #ffd600;
+  color: #111;
+  padding: 0 5px;
+  border-radius: 4px;
+}
+.mod {
+  color: #5e84f1;
+}
+.member {
+  color: #2ba640;
+}
+.badge {
+  width: 14px;
+  height: 14px;
+}
+.emoji {
+  width: 20px;
+  height: 20px;
+  vertical-align: -5px;
+  margin: 0 1px;
+}
+.system {
+  padding: 6px 8px;
+  color: var(--text-faint);
+  font-size: 12px;
+}
+.card {
+  margin: 4px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--accent);
+  color: #fff;
+}
+.memberCard {
+  background: #0f9d58;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.12);
+}
+.cardHead .name {
+  color: rgba(255, 255, 255, 0.85);
+}
+.amount {
+  margin-left: auto;
+  font-size: 13px;
+}
+.cardBody {
+  padding: 6px 10px 8px;
+  overflow-wrap: anywhere;
+}
+.sticker {
+  width: 72px;
+  height: 72px;
+}
+.empty {
+  position: absolute;
+  inset: 0 0 28px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  margin: 0;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+.jump {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-contrast, #fff);
+  font-size: 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.footer {
+  margin: 0;
+  padding: 6px 12px 8px;
+  font-size: 11px;
+  color: var(--text-faint);
+  border-top: 1px solid var(--border);
+}

@@ -44,6 +44,8 @@ import type {
   PlayerCommand,
   TorStatus,
   BackupInfo,
+  LiveChatMessage,
+  LiveChatStatus,
   UrlResolution
 } from './types'
 import type { Settings } from './settings'
@@ -154,6 +156,11 @@ export interface TubesAPI {
     /** browser zoom of the calling window (TV mode) */
     setZoomFactor(factor: number): Promise<void>
   }
+  chat: {
+    /** starts a live chat / chat replay session for a video; messages arrive via 'chat:messages' */
+    start(videoId: string): Promise<string>
+    stop(session: string): Promise<void>
+  }
   /** subscribe to a main->renderer event; returns unsubscribe fn */
   on<E extends keyof TubesEvents>(event: E, cb: (payload: TubesEvents[E]) => void): () => void
 }
@@ -168,6 +175,8 @@ export interface TubesEvents {
   'settings:changed': Settings
   /** another window saved the library */
   'library:changed': LibraryData
+  'chat:messages': { session: string; items: LiveChatMessage[]; deleted: string[] }
+  'chat:status': LiveChatStatus
   'app:updateAvailable': UpdateInfo
   /** tray / global control of the player */
   'player:command': PlayerCommand
@@ -245,7 +254,9 @@ export const API_CHANNELS = [
   'app:backupNow',
   'app:restoreBackup',
   'app:openBackups',
-  'app:setZoomFactor'
+  'app:setZoomFactor',
+  'chat:start',
+  'chat:stop'
 ] as const
 
 export type ApiChannel = (typeof API_CHANNELS)[number]
@@ -259,7 +270,9 @@ export const EVENT_CHANNELS: Array<keyof TubesEvents> = [
   'settings:changed',
   'library:changed',
   'app:updateAvailable',
-  'player:command'
+  'player:command',
+  'chat:messages',
+  'chat:status'
 ]
 
 export function cleanIpcError(err: unknown): string {

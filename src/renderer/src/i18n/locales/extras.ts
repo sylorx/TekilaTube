@@ -259,7 +259,16 @@ const tr: Record<string, string> = {
   'x.theme.namePlaceholder': 'Tema adı',
   'x.theme.exported': 'Tema kaydedildi',
   'x.theme.imported': '“{name}” teması uygulandı',
-  'x.theme.invalid': 'Bu dosya geçerli bir TekilaTube teması değil'
+  'x.theme.invalid': 'Bu dosya geçerli bir TekilaTube teması değil',
+  'x.chat.title': 'Canlı sohbet',
+  'x.chat.live': 'Canlı',
+  'x.chat.replay': 'Sohbet tekrarı',
+  'x.chat.ended': 'Yayın sona erdi',
+  'x.chat.connecting': 'Sohbete bağlanılıyor…',
+  'x.chat.waiting': 'Mesaj bekleniyor…',
+  'x.chat.unavailable': 'Bu video için sohbet yok',
+  'x.chat.jump': 'Yeni mesajlar',
+  'x.chat.readOnly': 'Salt okunur · mesaj gönderme desteklenmez'
 }
 
 const en: Record<string, string> = {
@@ -519,7 +528,16 @@ const en: Record<string, string> = {
   'x.theme.namePlaceholder': 'Theme name',
   'x.theme.exported': 'Theme saved',
   'x.theme.imported': 'Applied theme “{name}”',
-  'x.theme.invalid': 'This file is not a valid TekilaTube theme'
+  'x.theme.invalid': 'This file is not a valid TekilaTube theme',
+  'x.chat.title': 'Live chat',
+  'x.chat.live': 'Live',
+  'x.chat.replay': 'Chat replay',
+  'x.chat.ended': 'Stream ended',
+  'x.chat.connecting': 'Connecting to chat…',
+  'x.chat.waiting': 'Waiting for messages…',
+  'x.chat.unavailable': 'No chat for this video',
+  'x.chat.jump': 'New messages',
+  'x.chat.readOnly': 'Read-only · sending messages is not supported'
 }
 
 export default { tr, en }

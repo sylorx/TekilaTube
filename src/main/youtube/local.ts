@@ -624,6 +624,7 @@ async function video(id: string): Promise<VideoDetails> {
     isLive: !!b.is_live,
     isUpcoming: !!b.is_upcoming,
     isPostLiveDvr: b.is_post_live_dvr || undefined,
+    isLiveContent: b.is_live_content || undefined,
     premiereTimestamp: b.is_upcoming ? start : undefined,
     isFamilySafe: b.is_family_safe,
     isUnlisted: b.is_unlisted,

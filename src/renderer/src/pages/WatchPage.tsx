@@ -11,6 +11,7 @@ import VideoInfo from '../components/watch/VideoInfo'
 import DescriptionCard from '../components/watch/DescriptionCard'
 import ChaptersPanel from '../components/watch/ChaptersPanel'
 import TranscriptPanel from '../components/watch/TranscriptPanel'
+import LiveChatPanel from '../components/watch/LiveChatPanel'
 import CommentsSection from '../components/watch/CommentsSection'
 import PlaylistPanel from '../components/watch/PlaylistPanel'
 import RelatedList from '../components/watch/RelatedList'
@@ -136,7 +137,8 @@ function WatchView({ id }: { id: string }): ReactNode {
   const details = state.details
   const showSlot = !!details || playerHasThis
   const hasChapters = !!details && !settings.hideChapters && details.chapters.length > 0
-  const hasSide = !!listId || hasChapters || !settings.hideRecommended || (!!details && details.captions.length > 0)
+  const hasChat = !!details && !settings.hideLiveChat && (details.isLive || !!details.isPostLiveDvr || !!details.isLiveContent)
+  const hasSide = !!listId || hasChapters || hasChat || !settings.hideRecommended || (!!details && details.captions.length > 0)
 
   return (
     <div className={styles.page}>
@@ -155,6 +157,7 @@ function WatchView({ id }: { id: string }): ReactNode {
 
         {hasSide && (
           <aside className={styles.side} aria-label={t('watch.side.label')}>
+            {details && hasChat && <LiveChatPanel videoId={details.id} live={details.isLive} />}
             {listId && <PlaylistPanel listId={listId} local={local} videoId={id} indexParam={indexParam} />}
             {details && hasChapters && <ChaptersPanel videoId={details.id} chapters={details.chapters} duration={details.duration} />}
             {details && details.captions.length > 0 && <TranscriptPanel videoId={details.id} tracks={details.captions} />}

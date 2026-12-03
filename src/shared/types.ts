@@ -216,6 +216,8 @@ export interface VideoDetails {
   isLive: boolean
   isUpcoming: boolean
   isPostLiveDvr?: boolean
+  /** was (or is) a live stream: chat replay may exist */
+  isLiveContent?: boolean
   premiereTimestamp?: number
   isFamilySafe?: boolean
   isUnlisted?: boolean
@@ -538,6 +540,39 @@ export interface NowPlaying {
 }
 
 export type PlayerCommand = 'toggle' | 'next' | 'prev'
+
+export type LiveChatPart = { text: string } | { emoji: string; alt: string }
+
+export interface LiveChatAuthor {
+  id: string
+  name: string
+  avatar?: string
+  moderator: boolean
+  owner: boolean
+  verified: boolean
+  memberBadge?: string
+}
+
+export interface LiveChatMessage {
+  id: string
+  kind: 'text' | 'paid' | 'sticker' | 'member' | 'system'
+  author: LiveChatAuthor
+  parts: LiveChatPart[]
+  ts: number
+  /** chat replay: position in the video (ms) */
+  offsetMs?: number
+  amount?: string
+  color?: string
+  headerColor?: string
+  sticker?: string
+}
+
+export interface LiveChatStatus {
+  session: string
+  state: 'live' | 'replay' | 'ended' | 'error'
+  error?: string
+  viewers?: string
+}
 
 export interface BackupInfo {
   name: string
