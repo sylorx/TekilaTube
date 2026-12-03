@@ -464,6 +464,10 @@ function registerAllIpc(): void {
   registerUpdater()
   registerTorIpc()
   registerBackupIpc()
+  ipcMain.handle('app:setZoomFactor', (e, f: number) => {
+    const v = Number(f)
+    if (Number.isFinite(v)) e.sender.setZoomFactor(Math.min(2, Math.max(0.5, v)))
+  })
   registerAppIpc()
   registerAdblockIpc()
   registerSponsorBlockIpc()

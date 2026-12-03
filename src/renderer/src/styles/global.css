@@ -494,3 +494,20 @@ body.no-animations *::after {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---------- TV mode ------------------------------------------------------ */
+
+body.tv-mode :focus-visible,
+body.tv-mode a:focus,
+body.tv-mode button:focus,
+body.tv-mode [role='tab']:focus {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--accent-soft);
+  border-radius: var(--radius-sm);
+}
+
+body.tv-mode article[data-video-id]:focus-within {
+  transform: scale(1.03);
+  transition: transform 0.15s ease-out;
+}

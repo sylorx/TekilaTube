@@ -13,6 +13,7 @@ import { formatCount } from '../../lib/format'
 import { watchRoute } from '../../lib/links'
 import { api } from '../../lib/api'
 import IconButton from '../ui/IconButton'
+import { openElsewhere } from '../../store/tabs'
 import styles from './ShortsGrid.module.css'
 
 /** Vertical 9:16 card for Shorts. Pillarboxed thumbnails are centre-cropped. */
@@ -45,7 +46,7 @@ const ShortCard = memo(function ShortCard({ video }: { video: VideoSummary }): R
   const onAux = (e: MouseEvent): void => {
     if (e.button === 1) {
       e.preventDefault()
-      void api.app.newWindow(route)
+      openElsewhere(route)
     }
   }
 

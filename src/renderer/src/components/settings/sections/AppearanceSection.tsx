@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import {
+  FileDown,
+  FileUp,
   AppWindow,
   Brush,
   Check,
@@ -46,6 +48,7 @@ import { ColorSetting, Segmented, SegmentedSetting, SliderSetting, ToggleSetting
 import { setLive, setSetting } from '../live'
 import { sectionKeys } from '../registry'
 import { LAUNCH_TITLEBAR } from './options'
+import { exportThemeFile, importThemeFile } from '../../../lib/themeFile'
 import styles from './sections.module.css'
 
 // ---------------------------------------------------------------------------
@@ -350,6 +353,40 @@ function CustomCssEditor(): ReactNode {
 const FONT_ORDER: FontFamily[] = ['inter', 'system', 'roboto', 'nunito', 'serif', 'mono']
 const CARD_STYLES: CardStyle[] = ['flat', 'elevated', 'outlined', 'glass']
 
+function ThemeFileRow(): ReactNode {
+  const t = useT()
+  const doExport = async (): Promise<void> => {
+    const { promptDialog } = await import('../../../store/ui')
+    const name = await promptDialog({ title: t('x.theme.exportTitle'), confirmLabel: t('x.theme.export'), input: { placeholder: t('x.theme.namePlaceholder'), defaultValue: '' } })
+    if (name === null) return
+    try {
+      if (await exportThemeFile(name.trim())) toast(t('x.theme.exported'), { type: 'success' })
+    } catch (err) {
+      toast(cleanIpcError(err), { type: 'error' })
+    }
+  }
+  const doImport = async (): Promise<void> => {
+    try {
+      const name = await importThemeFile()
+      if (name) toast(t('x.theme.imported', { name }), { type: 'success' })
+    } catch {
+      toast(t('x.theme.invalid'), { type: 'error' })
+    }
+  }
+  return (
+    <SettingRow label={t('x.theme.file')} description={t('x.theme.fileDesc')} keywords="tema dosyası theme file paylaş share içe aktar import dışa aktar export json">
+      <div className={styles.backupBar}>
+        <Button size="sm" variant="soft" icon={<FileDown size={14} />} onClick={() => void doExport()}>
+          {t('x.theme.export')}
+        </Button>
+        <Button size="sm" variant="ghost" icon={<FileUp size={14} />} onClick={() => void doImport()}>
+          {t('x.theme.import')}
+        </Button>
+      </div>
+    </SettingRow>
+  )
+}
+
 export default function AppearanceSection(): ReactNode {
   const t = useT()
   const s = useSettings()
@@ -423,6 +460,13 @@ export default function AppearanceSection(): ReactNode {
           presets={ACCENT_PRESETS}
           resetValue={DEFAULT_SETTINGS.secondaryColor}
         />
+        <ToggleSetting
+          k="accentFromVideo"
+          label={t('x.theme.fromVideo')}
+          description={t('x.theme.fromVideoDesc')}
+          keywords="kapak cover video renk color dinamik dynamic vurgu accent"
+        />
+        <ThemeFileRow />
       </SettingSection>
 
       <SettingSection title={t('settings.group.typography')} icon={<Type size={16} />}>
@@ -589,6 +633,24 @@ export default function AppearanceSection(): ReactNode {
           label={t('settings.thumbnailHoverPreview')}
           description={t('settings.thumbnailHoverPreviewDesc')}
           keywords="hover önizleme preview fare üzerine"
+        />
+        <ToggleSetting
+          k="longPressPreview"
+          label={t('x.lp.setting')}
+          description={t('x.lp.settingDesc')}
+          keywords="basılı tut long press önizleme preview peek"
+        />
+        <ToggleSetting
+          k="tvMode"
+          label={t('x.tv.setting')}
+          description={t('x.tv.settingDesc')}
+          keywords="tv televizyon büyük ekran kumanda uzaktan remote 10-foot"
+        />
+        <ToggleSetting
+          k="gamepadEnabled"
+          label={t('x.tv.gamepad')}
+          description={t('x.tv.gamepadDesc')}
+          keywords="gamepad oyun kolu kumanda controller xbox playstation joystick"
         />
       </SettingSection>
 

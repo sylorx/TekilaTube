@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AppWindow, Ban, Clock, Copy, Download, ExternalLink, Eye, EyeOff, Headphones, Heart, HeartOff, Link as LinkIcon, ListOrdered, ListPlus, ListStart, Play, Save, Trash, CircleUserRound, ShieldCheck, ShieldOff, DownloadCloud } from 'lucide-react'
+import { AppWindow, Ban, Clock, Copy, Download, ExternalLink, Eye, EyeOff, Headphones, Heart, HeartOff, Link as LinkIcon, ListOrdered, ListPlus, ListStart, Play, Save, Trash, CircleUserRound, ShieldCheck, ShieldOff, DownloadCloud, SquarePlus } from 'lucide-react'
 import type { ChannelSummary, PlaylistSummary, VideoSummary } from '@shared/types'
 import { api, cleanIpcError } from './api'
 import { copyText } from './clipboard'
@@ -17,6 +17,7 @@ import {
 import { useT, type TFunction } from '../i18n'
 import { getSettings, updateSettings } from '../store/settings'
 import { FAVORITES_ID, WATCH_LATER_ID, toPlaylistVideo, useLibrary } from '../store/library'
+import { useTabs } from '../store/tabs'
 import { confirmDialog, openAddToPlaylist, toast, type MenuItem } from '../store/ui'
 
 // ============================================================================
@@ -133,9 +134,14 @@ export function useVideoMenu(): (video: VideoSummary, opts?: VideoMenuOptions) =
           onClick: () => enqueueVideo(video, true)
         },
         {
+          label: t('x.tabs.openInTab'),
+          icon: <SquarePlus size={ICON} />,
+          divider: true,
+          onClick: () => useTabs.getState().open(watchRoute(video.id), true)
+        },
+        {
           label: t('menu.openInNewWindow'),
           icon: <AppWindow size={ICON} />,
-          divider: true,
           onClick: () => void api.app.newWindow(watchRoute(video.id))
         }
       ]
@@ -246,6 +252,7 @@ export function useChannelMenu(): (channel: Pick<ChannelSummary, 'id' | 'name'>)
       const route = `/channel/${encodeURIComponent(channel.id)}`
       return [
         { label: t('menu.openChannel'), icon: <CircleUserRound size={ICON} />, onClick: () => navigate(route) },
+        { label: t('x.tabs.openInTab'), icon: <SquarePlus size={ICON} />, onClick: () => useTabs.getState().open(route, true) },
         { label: t('menu.openInNewWindow'), icon: <AppWindow size={ICON} />, onClick: () => void api.app.newWindow(route) },
         { label: t('menu.openOnYoutube'), icon: <ExternalLink size={ICON} />, onClick: () => void api.app.openExternal(youtubeChannelUrl(channel.id)) },
         { label: t('menu.copyLink'), icon: <LinkIcon size={ICON} />, divider: true, onClick: () => void copyWithToast(youtubeChannelUrl(channel.id), t) },
@@ -361,6 +368,7 @@ export function usePlaylistMenu(): (playlist: PlaylistSummary) => MenuItem[] {
         items.push({ label: t('menu.playAll'), icon: <Play size={ICON} />, onClick: () => navigate(watchRoute(first, { list: p.id, index: 0 })) })
       }
       items.push(
+        { label: t('x.tabs.openInTab'), icon: <SquarePlus size={ICON} />, onClick: () => useTabs.getState().open(route, true) },
         { label: t('menu.openInNewWindow'), icon: <AppWindow size={ICON} />, onClick: () => void api.app.newWindow(route) },
         { label: t('menu.openOnYoutube'), icon: <ExternalLink size={ICON} />, onClick: () => void api.app.openExternal(youtubePlaylistUrl(p.id)) },
         { label: t('menu.copyLink'), icon: <LinkIcon size={ICON} />, divider: true, onClick: () => void copyWithToast(youtubePlaylistUrl(p.id), t) },

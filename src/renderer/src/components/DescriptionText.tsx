@@ -8,6 +8,7 @@ import { SEEK_EVENT } from '../lib/menus'
 import { api } from '../lib/api'
 import { copyText } from '../lib/clipboard'
 import { openContextMenu, toast } from '../store/ui'
+import { openElsewhere } from '../store/tabs'
 import styles from './DescriptionText.module.css'
 
 export interface DescriptionTextProps {
@@ -78,7 +79,7 @@ export default function DescriptionText({ text, onTimestamp, videoId, collapsedL
         seek(parsed.time ?? 0)
         return
       }
-      if (newWindow) void api.app.newWindow(parsed.route)
+      if (newWindow) openElsewhere(parsed.route)
       else navigate(parsed.route)
       return
     }
@@ -86,7 +87,7 @@ export default function DescriptionText({ text, onTimestamp, videoId, collapsedL
       // handles (/@name), /c/name, /user/name… need a lookup
       void resolveYoutubeRoute(url).then((route) => {
         if (!route) void api.app.openExternal(url)
-        else if (newWindow) void api.app.newWindow(route)
+        else if (newWindow) openElsewhere(route)
         else navigate(route)
       })
       return

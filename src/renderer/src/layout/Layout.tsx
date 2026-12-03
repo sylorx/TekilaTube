@@ -15,6 +15,11 @@ import NewVideoNotifier from './NewVideoNotifier'
 import AutoDownloader from './AutoDownloader'
 import StatsTracker from './StatsTracker'
 import ParentalGuard from '../components/parental/ParentalGuard'
+import CommandPalette from '../components/palette/CommandPalette'
+import LongPressPreview from './LongPressPreview'
+import TabBar from './TabBar'
+import TvNavigation from './TvNavigation'
+import CoverAccent from './CoverAccent'
 import Sidebar from './Sidebar'
 import TopBar from './TopBar'
 import { useFullscreen, useNarrowViewport } from './hooks'
@@ -184,6 +189,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             showLogo
             scrolled={scrolled}
           />
+          <TabBar />
           <main id={MAIN_SCROLL_ID} ref={scrollRef} className={styles.scroll} tabIndex={-1}>
             <div className={styles.content}>{children}</div>
           </main>
@@ -208,6 +214,10 @@ export default function Layout({ children }: { children: ReactNode }) {
       <NewVideoNotifier />
       <AutoDownloader />
       <StatsTracker />
+      <CommandPalette />
+      <LongPressPreview />
+      <TvNavigation />
+      <CoverAccent />
       <ParentalGuard />
 
       {dragging && (

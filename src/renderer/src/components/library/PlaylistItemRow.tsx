@@ -13,6 +13,7 @@ import { useVideoMenu } from '../../lib/menus'
 import { api } from '../../lib/api'
 import IconButton from '../ui/IconButton'
 import { playlistVideoToSummary, type PlaylistVideo } from './libraryOps'
+import { openElsewhere } from '../../store/tabs'
 import styles from './PlaylistItemRow.module.css'
 
 export type DropSide = 'before' | 'after'
@@ -104,7 +105,7 @@ function PlaylistItemRow({
   const onAux = (e: MouseEvent): void => {
     if (e.button === 1) {
       e.preventDefault()
-      void api.app.newWindow(route)
+      openElsewhere(route)
     }
   }
 

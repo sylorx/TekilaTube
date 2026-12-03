@@ -132,6 +132,22 @@ export default function GeneralSection(): ReactNode {
           description={t('x.tray.controlsDesc')}
           keywords="tray tepsi media medya kontrol control now playing oynatılan"
         />
+        <SelectSetting
+          k="middleClickAction"
+          label={t('x.tabs.middleClick')}
+          description={t('x.tabs.middleClickDesc')}
+          keywords="sekme tab orta tık middle click pencere window"
+          options={[
+            { value: 'tab', label: t('x.tabs.optTab') },
+            { value: 'window', label: t('x.tabs.optWindow') }
+          ]}
+        />
+        <ToggleSetting
+          k="alwaysShowTabs"
+          label={t('x.tabs.always')}
+          description={t('x.tabs.alwaysDesc')}
+          keywords="sekme tab çubuk bar"
+        />
         <ToggleSetting
           k="confirmOnExit"
           label={t('settings.confirmOnExit')}

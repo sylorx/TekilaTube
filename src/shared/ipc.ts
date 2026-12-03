@@ -151,6 +151,8 @@ export interface TubesAPI {
     backupNow(): Promise<BackupInfo>
     restoreBackup(name: string): Promise<void>
     openBackups(): Promise<void>
+    /** browser zoom of the calling window (TV mode) */
+    setZoomFactor(factor: number): Promise<void>
   }
   /** subscribe to a main->renderer event; returns unsubscribe fn */
   on<E extends keyof TubesEvents>(event: E, cb: (payload: TubesEvents[E]) => void): () => void
@@ -242,7 +244,8 @@ export const API_CHANNELS = [
   'app:listBackups',
   'app:backupNow',
   'app:restoreBackup',
-  'app:openBackups'
+  'app:openBackups',
+  'app:setZoomFactor'
 ] as const
 
 export type ApiChannel = (typeof API_CHANNELS)[number]

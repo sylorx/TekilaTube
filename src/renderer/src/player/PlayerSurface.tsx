@@ -984,7 +984,7 @@ export default function PlayerSurface() {
   const seekLabel = seekFx ? `${seekFx.side === 'left' ? '−' : '+'}${t('player.seconds', { n: Math.round(seekFx.amount) })}` : ''
 
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-player-root>
       <AmbientGlow video={video} active={ambientActive} />
       <div
         ref={surfaceRef}

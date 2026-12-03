@@ -13,6 +13,7 @@ import { useVideoMenu } from '../../lib/menus'
 import { api } from '../../lib/api'
 import IconButton from '../ui/IconButton'
 import { formatClock, historyToSummary } from './libraryOps'
+import { openElsewhere } from '../../store/tabs'
 import styles from './HistoryItem.module.css'
 
 export interface HistoryItemProps {
@@ -60,7 +61,7 @@ function HistoryItem({ entry, layout, onRemove }: HistoryItemProps): ReactNode {
   const onAux = (e: MouseEvent, to: string): void => {
     if (e.button === 1) {
       e.preventDefault()
-      void api.app.newWindow(to)
+      openElsewhere(to)
     }
   }
 

@@ -64,6 +64,12 @@ export interface Settings {
   animations: boolean
   blurEffects: boolean
   thumbnailHoverPreview: boolean
+  longPressPreview: boolean
+  middleClickAction: 'tab' | 'window'
+  alwaysShowTabs: boolean
+  tvMode: boolean
+  gamepadEnabled: boolean
+  accentFromVideo: boolean
   showChannelAvatarsInCards: boolean
   roundedThumbnails: boolean
   customCss: string
@@ -306,6 +312,12 @@ export const DEFAULT_SETTINGS: Settings = {
   animations: true,
   blurEffects: true,
   thumbnailHoverPreview: true,
+  longPressPreview: true,
+  middleClickAction: 'tab',
+  alwaysShowTabs: false,
+  tvMode: false,
+  gamepadEnabled: true,
+  accentFromVideo: false,
   showChannelAvatarsInCards: true,
   roundedThumbnails: true,
   customCss: '',

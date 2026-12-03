@@ -2,6 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useSettings } from '../store/settings'
 import { computeTheme, saveThemeCache } from '../styles/themes'
 import { useFullscreen, useSystemDark } from './hooks'
+import { useDynamicAccent } from '../store/dynamicAccent'
 
 const CUSTOM_CSS_ID = 'tubes-custom-css'
 
@@ -26,7 +27,8 @@ export default function ThemeEngine(): null {
   const appliedVars = useRef<Set<string>>(new Set())
   const appliedClasses = useRef<string[]>([])
 
-  const theme = useMemo(() => computeTheme(settings, { systemDark, fullscreen }), [settings, systemDark, fullscreen])
+  const accentOverride = useDynamicAccent((d) => d.color)
+  const theme = useMemo(() => computeTheme(settings, { systemDark, fullscreen, accentOverride }), [settings, systemDark, fullscreen, accentOverride])
 
   // ---- CSS variables + color scheme (uiScale is folded into the size tokens)
   useLayoutEffect(() => {
@@ -43,7 +45,8 @@ export default function ThemeEngine(): null {
     ensureMeta('color-scheme').content = scheme
     ensureMeta('theme-color').content = theme.vars['--bg']
 
-    saveThemeCache({ vars: theme.vars, dark: theme.dark })
+    if (!accentOverride) saveThemeCache({ vars: theme.vars, dark: theme.dark })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme])
 
   // ---- body classes

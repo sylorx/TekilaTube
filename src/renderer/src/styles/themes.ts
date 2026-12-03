@@ -281,12 +281,14 @@ const half = (n: number): number => Math.round(n * 2) / 2
 export interface ThemeEnvironment {
   systemDark: boolean
   fullscreen: boolean
+  /** runtime accent (video-sampled), wins over the setting */
+  accentOverride?: string | null
 }
 
 export function computeTheme(s: Settings, env: ThemeEnvironment): ThemeComputation {
   const p = resolvePalette(s.theme, s.customTheme, env.systemDark)
   const dark = p.dark
-  const accent = isValidColor(s.accentColor) ? toHex(parseColor(s.accentColor)) : '#ff4e45'
+  const accent = env.accentOverride && isValidColor(env.accentOverride) ? toHex(parseColor(env.accentOverride)) : isValidColor(s.accentColor) ? toHex(parseColor(s.accentColor)) : '#ff4e45'
   const secondary = isValidColor(s.secondaryColor) ? toHex(parseColor(s.secondaryColor)) : '#6366f1'
   const playerAccent = s.playerAccentColor && isValidColor(s.playerAccentColor) ? toHex(parseColor(s.playerAccentColor)) : accent
 

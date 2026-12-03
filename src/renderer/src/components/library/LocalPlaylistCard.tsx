@@ -11,6 +11,7 @@ import IconButton from '../ui/IconButton'
 import PlaylistCover from './PlaylistCover'
 import { playlistName, totalDuration } from './libraryOps'
 import { deletePlaylistWithConfirm, duplicatePlaylistWithToast, exportPlaylist, libraryRoute, playPlaylist } from './actions'
+import { openElsewhere } from '../../store/tabs'
 import styles from './LocalPlaylistCard.module.css'
 
 export interface LocalPlaylistCardProps {
@@ -64,7 +65,7 @@ function LocalPlaylistCard({ playlist, onEdit }: LocalPlaylistCardProps): ReactN
         onAuxClick={(e) => {
           if (e.button === 1) {
             e.preventDefault()
-            void api.app.newWindow(route)
+            openElsewhere(route)
           }
         }}
       >

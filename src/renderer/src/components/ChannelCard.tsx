@@ -10,6 +10,7 @@ import { api } from '../lib/api'
 import Avatar from './Avatar'
 import SubscribeButton from './SubscribeButton'
 import IconButton from './ui/IconButton'
+import { openElsewhere } from '../store/tabs'
 import styles from './ChannelCard.module.css'
 
 export interface ChannelCardProps {
@@ -28,7 +29,7 @@ function ChannelCard({ channel, layout = 'grid', className }: ChannelCardProps):
   const onAux = (e: MouseEvent): void => {
     if (e.button === 1) {
       e.preventDefault()
-      void api.app.newWindow(route)
+      openElsewhere(route)
     }
   }
 

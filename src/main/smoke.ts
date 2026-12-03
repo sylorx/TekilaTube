@@ -100,6 +100,13 @@ async function run(win: BrowserWindow): Promise<void> {
     .map((r) => r.trim())
     .filter(Boolean)
   const wait = Math.max(500, Number(process.env.TUBES_SMOKE_WAIT) || 6000)
+  // optional: TUBES_SMOKE_EVAL='{"<route>": "<js run after navigating>"}'
+  let evals: Record<string, string> = {}
+  try {
+    evals = JSON.parse(process.env.TUBES_SMOKE_EVAL || '{}') as Record<string, string>
+  } catch {
+    smokeLog('[smoke] TUBES_SMOKE_EVAL is not valid JSON')
+  }
   smokeLog(`[smoke] routes=${routes.join(' | ')} wait=${wait}ms`)
   if (!win.isVisible()) win.show()
   await sleep(4000)
@@ -112,6 +119,11 @@ async function run(win: BrowserWindow): Promise<void> {
       await win.webContents.executeJavaScript(`location.hash = ${JSON.stringify('#' + route)}; void 0`, true)
     } catch (err) {
       smokeLog(`[smoke] navigate failed: ${err instanceof Error ? err.message : String(err)}`)
+    }
+    const code = evals[routes[i]] ?? evals[route]
+    if (code) {
+      await sleep(Math.min(wait, 3000))
+      await win.webContents.executeJavaScript(`(async () => { ${code} })(); void 0`, true).catch((err: unknown) => smokeLog(`[smoke] eval failed: ${String(err)}`))
     }
     await sleep(wait)
     if (win.isDestroyed()) break

@@ -26,6 +26,7 @@ import Chip from '../ui/Chip'
 import IconButton from '../ui/IconButton'
 import { countLabel } from './ChannelHeader'
 import { copyWithToast, hostOf, prettyUrl, unwrapRedirect } from './channelUtils'
+import { openElsewhere } from '../../store/tabs'
 import styles from './ChannelAbout.module.css'
 
 interface Row {
@@ -47,7 +48,7 @@ export default function ChannelAbout({ details }: { details: ChannelDetails }): 
     if (isYoutubeUrl(url)) {
       const route = await resolveYoutubeRoute(url)
       if (route) {
-        if (newWindow) void api.app.newWindow(route)
+        if (newWindow) openElsewhere(route)
         else navigate(route)
         return
       }

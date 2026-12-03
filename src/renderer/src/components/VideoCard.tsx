@@ -15,6 +15,7 @@ import { enqueueVideo, useVideoMenu } from '../lib/menus'
 import { api } from '../lib/api'
 import Avatar from './Avatar'
 import IconButton from './ui/IconButton'
+import { openElsewhere } from '../store/tabs'
 import styles from './VideoCard.module.css'
 
 export interface VideoCardProps {
@@ -122,7 +123,7 @@ function VideoCard({
   const onMiddleClick = (e: MouseEvent): void => {
     if (e.button === 1) {
       e.preventDefault()
-      void api.app.newWindow(route)
+      openElsewhere(route)
     }
   }
   const toggleWatchLater = (e: MouseEvent): void => {

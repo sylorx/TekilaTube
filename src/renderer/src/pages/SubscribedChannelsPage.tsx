@@ -47,6 +47,7 @@ import Button from '../components/ui/Button'
 import IconButton from '../components/ui/IconButton'
 import TextInput from '../components/ui/TextInput'
 import Select from '../components/ui/Select'
+import { openElsewhere } from '../store/tabs'
 import styles from './SubscribedChannelsPage.module.css'
 
 // ============================================================================
@@ -691,7 +692,7 @@ const ChannelTile = memo(function ChannelTile({ sub, index, layout, lang, t, sel
   const onAux = (e: MouseEvent): void => {
     if (e.button === 1) {
       e.preventDefault()
-      void api.app.newWindow(route).catch((err: unknown) => toast(cleanIpcError(err), { type: 'error' }))
+      openElsewhere(route)
     }
   }
   const since = sub.subscribedAt ? t('subscriptions.channels.since', { time: timeAgo(sub.subscribedAt, lang) }) : ''
