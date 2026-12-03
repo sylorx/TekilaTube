@@ -11,7 +11,7 @@
 
 import { app, session } from 'electron'
 import { join } from 'path'
-import { Innertube, UniversalCache, Platform, Log } from 'youtubei.js'
+import { Innertube, UniversalCache, Platform, Log, Parser } from 'youtubei.js'
 import { getSettings, onSettingsChanged } from '../store'
 import type { Settings } from '../../shared/settings'
 
@@ -20,6 +20,10 @@ export const API_PARTITION = 'persist:yt-api'
 // youtubei.js needs a JS evaluator to run the player's decipher scripts.
 Platform.shim.eval = (data) => new Function(data.output)()
 Log.setLevel(Log.Level.NONE)
+// electron-builder strips the "bugs" field from dependency package.json files, which makes
+// youtubei.js's default parser error handler crash (packageInfo.bugs.url). Parse problems on
+// individual nodes are non-fatal, so swallow them.
+Parser.setParserErrorHandler(() => {})
 
 let apiSession: Electron.Session | null = null
 
