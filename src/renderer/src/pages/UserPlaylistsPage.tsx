@@ -17,6 +17,7 @@ import Select from '../components/ui/Select'
 import TextInput from '../components/ui/TextInput'
 import LocalPlaylistCard from '../components/library/LocalPlaylistCard'
 import PlaylistFormModal from '../components/library/PlaylistFormModal'
+import FollowedPlaylists from '../components/library/FollowedPlaylists'
 import { compareText, formatLongDuration, playlistName, readPref, totalDuration, writePref } from '../components/library/libraryOps'
 import { importPlaylistsFromFile, libraryRoute } from '../components/library/actions'
 import styles from './UserPlaylistsPage.module.css'
@@ -133,6 +134,8 @@ export default function UserPlaylistsPage(): ReactNode {
           />
         </div>
       </div>
+
+      {loaded && !query.trim() && <FollowedPlaylists />}
 
       {!loaded ? (
         <GridSkeleton count={8} variant="playlist" />

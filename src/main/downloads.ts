@@ -17,6 +17,7 @@ import ffmpegStatic from 'ffmpeg-static'
 import type { CaptionTrack, DownloadItem, DownloadRequest, StreamData, StreamFormat, VideoDetails } from '../shared/types'
 import { atomicWrite, atomicWriteSync, broadcast, getSettings, readJsonSync, userDataPath } from './store'
 import { getBackend } from './youtube'
+import { forgetOfflineDetails, rememberOfflineDetails, setOfflineItemsProvider } from './offline'
 
 const MAX_CONCURRENT = 2
 const CHUNK_SIZE = 10 * 1024 * 1024
@@ -114,6 +115,7 @@ export function initDownloads(): void {
     }
   }
   if (changed) saveSoon()
+  setOfflineItemsProvider(() => data.items)
   // clean temp leftovers from a crash
   void fsp.rm(join(app.getPath('temp'), 'tubes-downloads'), { recursive: true, force: true }).catch(() => undefined)
 }
@@ -780,6 +782,12 @@ async function runJob(job: Job): Promise<void> {
     if (!final) throw new Error(txt('noFormats'))
     item.filePath = final
     item.status = 'done'
+    if (req.kind === 'video' || req.kind === 'audio') {
+      void getBackend()
+        .video(req.videoId)
+        .then((d) => rememberOfflineDetails(d))
+        .catch(() => undefined)
+    }
     item.progress = 1
     item.speed = undefined
     try {
@@ -881,8 +889,10 @@ export function cancelDownload(id: string): void {
 
 export function removeDownload(id: string): void {
   cancelDownload(id)
+  const videoId = data.items.find((i) => i.id === id)?.videoId
   data.items = data.items.filter((i) => i.id !== id)
   saveSoon()
+  if (videoId) forgetOfflineDetails(videoId)
 }
 
 function findItem(id: string): DownloadItem {

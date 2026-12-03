@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { Filter, ListVideo, SearchX } from 'lucide-react'
+import { BellPlus, BellRing, Filter, ListVideo, SearchX } from 'lucide-react'
 import type { PlaylistDetails, VideoSummary } from '@shared/types'
 import { useT } from '../i18n'
 import { useLibrary, toPlaylistVideo } from '../store/library'
@@ -131,6 +131,33 @@ export default function PlaylistPage(): ReactNode {
 
   const { data: details, error, loading, reload } = useAsync(() => api.yt.playlist(id), [id])
   const { videos, hasMore, loadingMore, error: moreError, loadMore, loadAll } = usePlaylistVideos(details)
+
+  // ---- follow ----------------------------------------------------------------------
+  const followed = useLibrary((s) => (s.data.followedPlaylists ?? []).find((p) => p.id === id))
+  const firstIds = useMemo(() => (details?.videos ?? []).map((v) => v.id), [details])
+  useEffect(() => {
+    // visiting a followed playlist marks its current videos as seen
+    if (followed && firstIds.length > 0 && (followed.newCount || followed.seenIds.join() !== firstIds.join()))
+      useLibrary.getState().updateFollowedPlaylist(id, { seenIds: firstIds, newCount: 0, videoCount: details?.videoCount, checkedAt: Date.now() })
+  }, [followed, firstIds, id, details])
+  const toggleFollow = (): void => {
+    if (!details) return
+    const lib = useLibrary.getState()
+    if (followed) {
+      lib.unfollowPlaylist(id)
+      return
+    }
+    lib.followPlaylist({
+      id,
+      title: details.title,
+      channelName: details.channelName,
+      thumbnail: details.thumbnails?.[details.thumbnails.length - 1]?.url ?? details.videos[0]?.thumbnails?.[0]?.url,
+      videoCount: details.videoCount,
+      seenIds: firstIds,
+      checkedAt: Date.now()
+    })
+    toast(t('x.follow.added'), { type: 'success' })
+  }
 
   // ---- "save to library" ---------------------------------------------------------
   const [bulk, setBulk] = useState<Bulk>(null)
@@ -283,6 +310,9 @@ export default function PlaylistPage(): ReactNode {
               <ListVideo size={16} aria-hidden="true" />
               <span className="tabular-nums truncate">{countText}</span>
             </div>
+            <Button size="sm" variant={followed ? 'soft' : 'secondary'} icon={followed ? <BellRing size={14} /> : <BellPlus size={14} />} onClick={toggleFollow}>
+              {followed ? t('x.follow.following') : t('x.follow.follow')}
+            </Button>
             <TextInput
               ref={filterRef}
               size="sm"

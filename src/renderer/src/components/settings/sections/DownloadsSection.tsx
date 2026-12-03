@@ -1,6 +1,9 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Copy, Download, FolderOpen, HardDrive } from 'lucide-react'
+import { ArrowRight, Copy, Download, DownloadCloud, FolderOpen, HardDrive, X } from 'lucide-react'
+import { updateSettings, useSettings } from '../../../store/settings'
+import Select from '../../ui/Select'
+import { ToggleSetting } from '../controls'
 import { useT } from '../../../i18n'
 import { api, cleanIpcError } from '../../../lib/api'
 import { copyText } from '../../../lib/clipboard'
@@ -15,6 +18,7 @@ import styles from './sections.module.css'
 
 export default function DownloadsSection(): ReactNode {
   const t = useT()
+  const s = useSettings()
   const folder = useAsync(() => api.downloads.getFolder(), [])
   const [override, setOverride] = useState<string | null>(null)
   const [choosing, setChoosing] = useState(false)
@@ -83,6 +87,55 @@ export default function DownloadsSection(): ReactNode {
         </SettingRow>
         <SettingRow label={t('settings.downloads.howTitle')} keywords="ffmpeg mp3 m4a kalite quality" layout="bare">
           <p className={styles.note}>{t('settings.downloads.how')}</p>
+        </SettingRow>
+      </SettingSection>
+
+      <SettingSection title={t('x.autodl.group')} icon={<DownloadCloud size={16} />} description={t('x.autodl.groupDesc')}>
+        <ToggleSetting
+          k="preferOfflineCopies"
+          label={t('x.offline.prefer')}
+          description={t('x.offline.preferDesc')}
+          keywords="offline çevrimdışı yerel local kopya copy"
+        />
+        <ToggleSetting
+          k="autoDownloadWatchLater"
+          label={t('x.autodl.watchLater')}
+          description={t('x.autodl.watchLaterDesc')}
+          keywords="auto otomatik indir download daha sonra izle watch later"
+        />
+        <SettingRow label={t('x.autodl.maxHeight')} description={t('x.autodl.maxHeightDesc')} keys={['autoDownloadMaxHeight']} keywords="kalite quality çözünürlük resolution 720 1080">
+          <Select<string>
+            value={String(s.autoDownloadMaxHeight)}
+            size="sm"
+            minWidth={140}
+            ariaLabel={t('x.autodl.maxHeight')}
+            options={[360, 480, 720, 1080, 1440, 2160].map((h) => ({ value: String(h), label: `${h}p` }))}
+            onChange={(v) => void updateSettings({ autoDownloadMaxHeight: Number(v) })}
+          />
+        </SettingRow>
+        <SettingRow label={t('x.autodl.channels')} keywords="auto otomatik kanal channel indir download" layout="bare">
+          {Object.keys(s.autoDownloadChannels ?? {}).length === 0 ? (
+            <p className={styles.sbxEmpty}>{t('x.autodl.channelsEmpty')}</p>
+          ) : (
+            <div className={styles.sbxList}>
+              {Object.entries(s.autoDownloadChannels).map(([id, name]) => (
+                <span key={id} className={styles.sbxChip}>
+                  {name || id}
+                  <button
+                    type="button"
+                    aria-label={t('x.autodl.channelOff')}
+                    onClick={() => {
+                      const next = { ...s.autoDownloadChannels }
+                      delete next[id]
+                      void updateSettings({ autoDownloadChannels: next })
+                    }}
+                  >
+                    <X size={13} />
+                  </button>
+                </span>
+              ))}
+            </div>
+          )}
         </SettingRow>
       </SettingSection>
     </SectionShell>

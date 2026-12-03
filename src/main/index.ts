@@ -39,6 +39,8 @@ import { createTray, destroyTray, hasTray, refreshTrayMenu, setNowPlaying, showW
 import { attachSmoke, initSmoke, isSmoke } from './smoke'
 import { registerUpdater } from './updater'
 import { registerTorIpc } from './tor'
+import { registerBackupIpc, startAutoBackup } from './backup'
+import { OFFLINE_SCHEME_PRIVILEGE, registerOfflineProtocol } from './offline'
 
 // ---------------------------------------------------------------------------
 // Pre-ready setup
@@ -48,7 +50,7 @@ if (process.env.TUBES_USER_DATA) app.setPath('userData', process.env.TUBES_USER_
 initSmoke()
 
 // must run before the app is ready
-protocol.registerSchemesAsPrivileged([STREAM_SCHEME_PRIVILEGE])
+protocol.registerSchemesAsPrivileged([STREAM_SCHEME_PRIVILEGE, OFFLINE_SCHEME_PRIVILEGE])
 
 if (process.platform === 'win32') app.setAppUserModelId('com.tekilatube.app')
 // privacy: don't advertise Electron / app tokens in the user agent
@@ -461,6 +463,7 @@ function registerAllIpc(): void {
   registerStoreIpc()
   registerUpdater()
   registerTorIpc()
+  registerBackupIpc()
   registerAppIpc()
   registerAdblockIpc()
   registerSponsorBlockIpc()
@@ -475,6 +478,7 @@ async function boot(): Promise<void> {
   await app.whenReady()
 
   registerStreamProtocol()
+  registerOfflineProtocol()
   installNetworkHooks(session.defaultSession)
   setupPermissions()
 
@@ -485,6 +489,7 @@ async function boot(): Promise<void> {
   initDownloads()
   registerAllIpc()
   watchSettings()
+  if (!smoke) startAutoBackup()
 
   if (!smoke && app.isPackaged) {
     try {

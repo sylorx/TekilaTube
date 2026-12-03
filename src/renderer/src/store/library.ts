@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import type {
+  FollowedPlaylist,
   LibraryData,
   Profile,
   Subscription,
@@ -97,6 +98,11 @@ interface LibraryState {
   blockChannel(id: string, name: string): void
   unblockChannel(id: string): void
   isBlocked(id?: string): boolean
+
+  // followed YouTube playlists
+  followPlaylist(pl: Omit<FollowedPlaylist, 'followedAt'>): void
+  unfollowPlaylist(id: string): void
+  updateFollowedPlaylist(id: string, patch: Partial<FollowedPlaylist>): void
 }
 
 let saveTimer: ReturnType<typeof setTimeout> | undefined
@@ -295,6 +301,24 @@ export const useLibrary = create<LibraryState>((set, get) => {
     },
     isBlocked(id) {
       return !!id && get().data.blockedChannels.some((b) => b.id === id)
+    },
+
+    followPlaylist(pl) {
+      mutate((d) => {
+        const list = d.followedPlaylists ?? []
+        if (list.some((p) => p.id === pl.id)) return d
+        return { ...d, followedPlaylists: [{ ...pl, followedAt: Date.now() }, ...list] }
+      })
+    },
+    unfollowPlaylist(id) {
+      mutate((d) => ({ ...d, followedPlaylists: (d.followedPlaylists ?? []).filter((p) => p.id !== id) }))
+    },
+    updateFollowedPlaylist(id, patch) {
+      mutate((d) => {
+        const list = d.followedPlaylists ?? []
+        if (!list.some((p) => p.id === id)) return d
+        return { ...d, followedPlaylists: list.map((p) => (p.id === id ? { ...p, ...patch } : p)) }
+      })
     }
   }
 })

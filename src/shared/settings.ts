@@ -169,6 +169,17 @@ export interface Settings {
   parentalDailyMinutes: number
   /** require the PIN to open the settings */
   parentalLockSettings: boolean
+  /** play finished downloads from disk instead of streaming */
+  preferOfflineCopies: boolean
+  /** channels whose new uploads are downloaded automatically (id → name) */
+  autoDownloadChannels: Record<string, string>
+  /** download everything added to Watch Later */
+  autoDownloadWatchLater: boolean
+  /** max height for automatic downloads */
+  autoDownloadMaxHeight: number
+  /** automatic backups of library + settings */
+  autoBackup: boolean
+  autoBackupKeep: number
   proxyEnabled: boolean
   proxyUrl: string // e.g. socks5://127.0.0.1:9050
   streamHostFallback: boolean // auto-switch googlevideo host when unreachable
@@ -406,6 +417,12 @@ export const DEFAULT_SETTINGS: Settings = {
   parentalPinHash: '',
   parentalDailyMinutes: 0,
   parentalLockSettings: true,
+  preferOfflineCopies: true,
+  autoDownloadChannels: {},
+  autoDownloadWatchLater: false,
+  autoDownloadMaxHeight: 720,
+  autoBackup: true,
+  autoBackupKeep: 10,
   proxyEnabled: false,
   proxyUrl: 'socks5://127.0.0.1:9050',
   streamHostFallback: true,

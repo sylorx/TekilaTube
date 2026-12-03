@@ -1525,3 +1525,36 @@
   background: var(--surface-hover);
   color: var(--text);
 }
+
+/* backups */
+.backupBar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.backupList {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+.backupList li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.backupWhen {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text);
+}
+.backupSize {
+  font-size: 12px;
+  color: var(--text-faint);
+}

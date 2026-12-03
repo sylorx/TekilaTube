@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Database } from 'lucide-react'
 import { useT } from '../../../i18n'
 import DataSection from '../DataSection'
+import BackupSettings from './BackupSettings'
 import SettingRow from '../SettingRow'
 import { SectionShell } from '../SettingSection'
 import styles from './sections.module.css'
@@ -19,6 +20,7 @@ export default function DataSectionShell(): ReactNode {
       >
         <DataSection />
       </SettingRow>
+      <BackupSettings />
     </SectionShell>
   )
 }

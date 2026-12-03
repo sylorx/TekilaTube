@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { AppWindow, Ban, Clock, Copy, Download, ExternalLink, Eye, EyeOff, Headphones, Heart, HeartOff, Link as LinkIcon, ListOrdered, ListPlus, ListStart, Play, Save, Trash, CircleUserRound, ShieldCheck, ShieldOff } from 'lucide-react'
+import { AppWindow, Ban, Clock, Copy, Download, ExternalLink, Eye, EyeOff, Headphones, Heart, HeartOff, Link as LinkIcon, ListOrdered, ListPlus, ListStart, Play, Save, Trash, CircleUserRound, ShieldCheck, ShieldOff, DownloadCloud } from 'lucide-react'
 import type { ChannelSummary, PlaylistSummary, VideoSummary } from '@shared/types'
 import { api, cleanIpcError } from './api'
 import { copyText } from './clipboard'
@@ -254,6 +254,26 @@ export function useChannelMenu(): (channel: Pick<ChannelSummary, 'id' | 'name'>)
           icon: <Copy size={ICON} />,
           onClick: () => void copyWithToast(invidiousChannelUrl(settings.invidiousInstance, channel.id), t)
         },
+        settings.autoDownloadChannels?.[channel.id]
+          ? {
+              label: t('x.autodl.channelOff'),
+              icon: <DownloadCloud size={ICON} />,
+              divider: true,
+              onClick: () => {
+                const next = { ...getSettings().autoDownloadChannels }
+                delete next[channel.id]
+                void updateSettings({ autoDownloadChannels: next })
+              }
+            }
+          : {
+              label: t('x.autodl.channelOn'),
+              icon: <DownloadCloud size={ICON} />,
+              divider: true,
+              onClick: () => {
+                void updateSettings({ autoDownloadChannels: { ...getSettings().autoDownloadChannels, [channel.id]: channel.name } })
+                toast(t('x.autodl.channelAdded', { name: channel.name }))
+              }
+            },
         settings.sponsorBlockExceptions?.[channel.id]
           ? {
               label: t('x.sbx.enable'),

@@ -1,6 +1,6 @@
 import { useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
-import { ChevronDown, Clock, Download, Flame, Heart, Info, Library, ListVideo, RotateCcwClock, Rss, Settings as SettingsIcon, Sparkles, Users, type LucideProps, WandSparkles } from 'lucide-react'
+import { ChevronDown, Clock, Download, Flame, Heart, Info, Library, ListVideo, RotateCcwClock, Rss, Settings as SettingsIcon, Sparkles, Users, type LucideProps, WandSparkles, ChartNoAxesColumn } from 'lucide-react'
 import { FAVORITES_ID, WATCH_LATER_ID, useLibrary, useSubscriptions } from '../store/library'
 import { useSettings } from '../store/settings'
 import { useT, type TFunction } from '../i18n'
@@ -124,6 +124,7 @@ export default function Sidebar({ mode, overlay, onNavigate }: SidebarProps) {
         <div className={styles.section}>
           {!collapsed && <SectionTitle>{t('nav.library')}</SectionTitle>}
           <NavItem to="/history" icon={RotateCcwClock} label={t('nav.history')} {...common} />
+          <NavItem to="/stats" icon={ChartNoAxesColumn} label={t('x.stats.title')} {...common} />
           <NavItem to="/library" end icon={Library} label={t('nav.playlists')} {...common} />
           {!collapsed && (
             <div className={styles.sublist}>

@@ -15,6 +15,7 @@ export const routes: RouteDef[] = [
   { path: '/channels', Component: lazy(() => import('./pages/SubscribedChannelsPage')) },
   { path: '/trending', Component: lazy(() => import('./pages/TrendingPage')) },
   { path: '/foryou', Component: lazy(() => import('./pages/ForYouPage')) },
+  { path: '/stats', Component: lazy(() => import('./pages/StatsPage')) },
   { path: '/popular', Component: lazy(() => import('./pages/PopularPage')) },
   { path: '/search', Component: lazy(() => import('./pages/SearchPage')) }, // ?q=&sort=&date=&type=&duration=&features=a,b
   { path: '/hashtag/:tag', Component: lazy(() => import('./pages/HashtagPage')) },

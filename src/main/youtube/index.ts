@@ -8,6 +8,7 @@
 // routed to the backend that issued the token.
 // ============================================================================
 
+import { offlineDetails, offlineStreams, preferOffline } from '../offline'
 import { ipcMain } from 'electron'
 import { API_CHANNELS } from '../../shared/ipc'
 import type { StreamData, VideoDetails } from '../../shared/types'
@@ -294,9 +295,27 @@ export function registerYoutubeIpc(): void {
       continue
     }
     ipcMain.handle(channel, async (_e, ...args: unknown[]) => {
+      // offline copies of downloaded videos
+      const offlineId = (method === 'video' || method === 'streams') && typeof args[0] === 'string' ? (args[0] as string) : null
+      if (offlineId && method === 'streams' && preferOffline()) {
+        const local = offlineStreams(offlineId)
+        if (local) return local
+      }
       try {
-        return await fn(...args)
+        const res = await fn(...args)
+        if (offlineId && method === 'video' && preferOffline()) {
+          const local = offlineStreams(offlineId)
+          if (local) return { ...(res as VideoDetails), streams: local, playabilityError: undefined }
+        }
+        return res
       } catch (err) {
+        if (offlineId) {
+          const local = method === 'video' ? offlineDetails(offlineId) : offlineStreams(offlineId)
+          if (local) {
+            console.warn(`[yt] ${channel} failed, using offline copy`)
+            return local
+          }
+        }
         console.error(`[yt] ${channel} failed:`, err)
         throw new Error(humanizeError(err))
       }

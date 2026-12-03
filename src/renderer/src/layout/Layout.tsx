@@ -12,6 +12,8 @@ import AddToPlaylistModal from '../components/AddToPlaylistModal'
 import TitleBar from './TitleBar'
 import UpdateNotifier from './UpdateNotifier'
 import NewVideoNotifier from './NewVideoNotifier'
+import AutoDownloader from './AutoDownloader'
+import StatsTracker from './StatsTracker'
 import ParentalGuard from '../components/parental/ParentalGuard'
 import Sidebar from './Sidebar'
 import TopBar from './TopBar'
@@ -204,6 +206,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       <Toaster />
       <UpdateNotifier />
       <NewVideoNotifier />
+      <AutoDownloader />
+      <StatsTracker />
       <ParentalGuard />
 
       {dragging && (

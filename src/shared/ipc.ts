@@ -43,6 +43,7 @@ import type {
   NowPlaying,
   PlayerCommand,
   TorStatus,
+  BackupInfo,
   UrlResolution
 } from './types'
 import type { Settings } from './settings'
@@ -146,6 +147,10 @@ export interface TubesAPI {
     torPorts(): Promise<number[]>
     /** asks check.torproject.org whether traffic exits through Tor */
     torCheck(): Promise<TorStatus>
+    listBackups(): Promise<BackupInfo[]>
+    backupNow(): Promise<BackupInfo>
+    restoreBackup(name: string): Promise<void>
+    openBackups(): Promise<void>
   }
   /** subscribe to a main->renderer event; returns unsubscribe fn */
   on<E extends keyof TubesEvents>(event: E, cb: (payload: TubesEvents[E]) => void): () => void
@@ -233,7 +238,11 @@ export const API_CHANNELS = [
   'app:setNowPlaying',
   'app:focusWindow',
   'app:torPorts',
-  'app:torCheck'
+  'app:torCheck',
+  'app:listBackups',
+  'app:backupNow',
+  'app:restoreBackup',
+  'app:openBackups'
 ] as const
 
 export type ApiChannel = (typeof API_CHANNELS)[number]

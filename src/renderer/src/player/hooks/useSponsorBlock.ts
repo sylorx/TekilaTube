@@ -5,6 +5,7 @@ import { api } from '../../lib/api'
 import { useSettings } from '../../store/settings'
 import { useT } from '../../i18n'
 import { toast } from '../notify'
+import { addSponsorSaved } from '../../lib/stats'
 import { segmentDuration } from '../utils'
 
 export interface SponsorApi {
@@ -86,7 +87,9 @@ export function useSponsorBlock(video: HTMLVideoElement | null, details: VideoDe
     (seg: SponsorSegment, auto = false): void => {
       if (!video) return
       const duration = Number.isFinite(video.duration) ? video.duration : seg.end
-      video.currentTime = Math.min(seg.end, Math.max(0, duration - 0.05))
+      const target = Math.min(seg.end, Math.max(0, duration - 0.05))
+      addSponsorSaved(target - video.currentTime)
+      video.currentTime = target
       setActiveManual(null)
       if (auto && settingsRef.current.sponsorBlockShowNotice) {
         toast(tRef.current('player.sb.skipped', { category: categoryLabel(seg.category) }), {

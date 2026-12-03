@@ -506,6 +506,22 @@ export interface LibraryData {
   searchHistory: string[]
   /** blocked channels (hidden everywhere) */
   blockedChannels: Array<{ id: string; name: string }>
+  /** YouTube playlists the user follows (checked for new videos) */
+  followedPlaylists?: FollowedPlaylist[]
+}
+
+export interface FollowedPlaylist {
+  id: string
+  title: string
+  channelName?: string
+  thumbnail?: string
+  videoCount?: number
+  followedAt: number
+  /** ids of the first page at the last visit */
+  seenIds: string[]
+  /** new videos found by the last check */
+  newCount?: number
+  checkedAt?: number
 }
 
 // ---------------------------------------------------------------------------
@@ -522,6 +538,12 @@ export interface NowPlaying {
 }
 
 export type PlayerCommand = 'toggle' | 'next' | 'prev'
+
+export interface BackupInfo {
+  name: string
+  size: number
+  createdAt: number
+}
 
 export interface TorStatus {
   isTor: boolean
