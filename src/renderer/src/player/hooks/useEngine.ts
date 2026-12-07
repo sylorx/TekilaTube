@@ -165,6 +165,11 @@ export function useEngine(
   const videoTracksRef = useRef<Map<string, ShakaVideoTrack>>(new Map())
   const audioTracksRef = useRef<Map<string, ShakaAudioTrack>>(new Map())
   const legacyItagMap = useRef<Map<string, number>>(new Map())
+  // DASH heights offered while on the muxed fallback, so picking one goes back to DASH
+  const dashHeightMap = useRef<Map<string, number>>(new Map())
+  // DASH played fine for this video: later errors are network hiccups, not a broken manifest
+  const dashOkRef = useRef(false)
+  const lastErrorAtRef = useRef(0)
 
   const detailsRef = useRef<VideoDetails | null>(null)
   detailsRef.current = current?.details ?? null
@@ -194,9 +199,20 @@ export function useEngine(
       const active = activeFormat ? makeQuality(activeFormat.height ?? 0, activeFormat.fps ?? 30, !!activeFormat.hdr) : undefined
       videoTracksRef.current = new Map()
       legacyItagMap.current = itags
+      const dashHeights = new Map<string, number>()
+      if (settingsRef.current.playerFormat !== 'legacy') {
+        for (const f of streams?.formats ?? []) {
+          if (f.type === 'muxed' || !f.height || f.type === 'audio') continue
+          const q = makeQuality(f.height, f.fps ?? 30, !!f.hdr)
+          if (byKey.has(q.key)) continue
+          byKey.set(q.key, q)
+          dashHeights.set(q.key, f.height)
+        }
+      }
+      dashHeightMap.current = dashHeights
       setState((s) => ({
         ...s,
-        qualities: [...byKey.values()],
+        qualities: [...byKey.values()].sort((a, b) => b.height - a.height || b.fps - a.fps),
         quality: legacyItagRef.current ? (active?.key ?? 'auto') : 'auto',
         activeQuality: active,
         audioTracks: []
@@ -258,7 +274,9 @@ export function useEngine(
     await attachRef.current
     if (seq !== loadSeq.current) return
     const s = settingsRef.current
-    const src = resolveSource(details, streams, s, attemptRef.current, legacyItagRef.current)
+    // Once DASH has played, never escalate to the 360p muxed fallback on retries
+    const attempt = dashOkRef.current && s.playerFormat !== 'legacy' ? Math.min(attemptRef.current, 2) : attemptRef.current
+    const src = resolveSource(details, streams, s, attempt, legacyItagRef.current)
     if (!src) {
       setState({ ...IDLE, status: 'unplayable', error: details.playabilityError || tRef.current('player.error.noStreams') })
       return
@@ -286,6 +304,7 @@ export function useEngine(
     if (src.blobUrl) URL.revokeObjectURL(src.blobUrl)
     if (seq !== loadSeq.current) return
     sourceRef.current = src
+    if (src.kind !== 'legacy') dashOkRef.current = true
     setState((st) => ({ ...st, status: 'ready', isLive: p.isLive(), source: src, audioOnly: src.audioOnly }))
     refreshTracks()
     video.playbackRate = getSessionRate(s)
@@ -310,6 +329,7 @@ export function useEngine(
     const wasPlaying = !video.paused || opts.autoplayRef.current === true
     const resumeAt = details.isLive ? null : video.currentTime > 0.5 ? video.currentTime : lastStartRef.current
     recoveringRef.current = true
+    lastErrorAtRef.current = Date.now()
     attemptRef.current += 1
     setState((st) => ({ ...st, status: 'loading', attempt: attemptRef.current }))
     toast(tRef.current('player.error.retrying', { n: attemptRef.current, max: MAX_RETRIES }), { type: 'warning', duration: 3000 })
@@ -339,10 +359,16 @@ export function useEngine(
     }
     const onTracks = (): void => refreshTracks()
     const trackEvents = ['trackschanged', 'variantchanged', 'adaptation', 'abrstatuschanged', 'audiotrackschanged']
+    // after a while of smooth playback, forget earlier failures
+    const onTime = (): void => {
+      if (attemptRef.current > 0 && !video.paused && Date.now() - lastErrorAtRef.current > 30_000) attemptRef.current = 0
+    }
+    video.addEventListener('timeupdate', onTime)
     p.addEventListener('error', onError)
     for (const ev of trackEvents) p.addEventListener(ev, onTracks)
     playerBridge.video = video
     return () => {
+      video.removeEventListener('timeupdate', onTime)
       p.removeEventListener('error', onError)
       for (const ev of trackEvents) p.removeEventListener(ev, onTracks)
       playerRef.current = null
@@ -373,6 +399,7 @@ export function useEngine(
     if (!sameVideo) {
       streamsRef.current = details.streams
       legacyItagRef.current = undefined
+      dashOkRef.current = false
     }
 
     if (!hasPlayable(streamsRef.current ?? undefined)) {
@@ -412,6 +439,16 @@ export function useEngine(
       const video = videoRef.current
       if (!p || !src || !video) return
       if (src.kind === 'legacy') {
+        const dashHeight = key === 'auto' && settingsRef.current.playerFormat !== 'legacy' ? null : dashHeightMap.current.get(key)
+        if (dashHeight !== undefined) {
+          // leave the muxed fallback and reload DASH at the chosen quality
+          sessionCap = dashHeight
+          attemptRef.current = 0
+          legacyItagRef.current = undefined
+          const seq = ++loadSeq.current
+          void loadSourceRef.current(seq, video.currentTime, !video.paused)
+          return
+        }
         const itag = key === 'auto' ? undefined : legacyItagMap.current.get(key)
         if (itag === legacyItagRef.current) return
         legacyItagRef.current = itag
