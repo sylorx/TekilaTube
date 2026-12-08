@@ -14,6 +14,7 @@ import { useMediaState } from './hooks/useMediaState'
 import { useSponsorBlock } from './hooks/useSponsorBlock'
 import { useCaptions } from './hooks/useCaptions'
 import { useWatchHistory } from './hooks/useWatchHistory'
+import { EmbedPlayer } from './components/EmbedPlayer'
 import { useSleepTimer } from './hooks/useSleepTimer'
 import { useTools } from './tools'
 import { applyAudioFx } from './audio'
@@ -526,6 +527,7 @@ export default function PlayerSurface() {
   // ------------------------------------------------------------------ external seeks (chapters, timestamps…)
   useEffect(() => {
     playerBridge.seek = (sec: number) => {
+      if (playerBridge.embedSeek) return playerBridge.embedSeek(sec)
       const v = videoRef.current
       if (!v || !S.current.details) {
         playerBridge.pendingSeek = sec
@@ -976,7 +978,8 @@ export default function PlayerSurface() {
     : null
 
   const status = engine.status
-  const blockedStatus = status === 'error' || status === 'unplayable' || status === 'upcoming'
+  const embedded = status === 'embed'
+  const blockedStatus = status === 'error' || status === 'unplayable' || status === 'upcoming' || embedded
   const showSpinner = !blockedStatus && (status === 'loading' || media.waiting || (media.seeking && !media.paused))
   const showBigPlay = mode === 'page' && status === 'ready' && media.paused && !media.started && !media.waiting && !upNext
   const ambientActive = settings.ambientMode && mode === 'page' && !fullscreen && !engine.audioOnly && !!details && media.started
@@ -1017,18 +1020,33 @@ export default function PlayerSurface() {
 
         {details && ctx && (
           <PlayerContext.Provider value={ctx}>
-            {engine.audioOnly && <AudioArtwork details={details} playing={!media.paused} />}
+            {engine.audioOnly && !embedded && <AudioArtwork details={details} playing={!media.paused} />}
+            {embedded && (
+              <EmbedPlayer
+                details={details}
+                start={engine.embedStart ?? 0}
+                autoplay={engine.embedAutoplay !== false}
+                compact={mode === 'mini'}
+                loop={loop}
+                segments={sponsor.segments}
+                onEnded={() => {
+                  if (autoplayNext && nextItem) actions.nextVideo()
+                }}
+                onExit={engine.exitEmbed}
+              />
+            )}
 
             <div
               ref={setStageEl}
               className={styles.stage}
+              style={embedded ? { display: 'none' } : undefined}
               onPointerDown={onStagePointerDown}
               onClick={onStageClick}
               onDoubleClick={onStageDoubleClick}
               aria-hidden
             />
 
-            <CaptionOverlay lifted={mode === 'page' && controlsVisible} />
+            {!embedded && <CaptionOverlay lifted={mode === 'page' && controlsVisible} />}
             <BufferSpinner show={showSpinner} />
             <CenterFeedback event={feedback} />
             <SeekRipple fx={seekFx} label={seekLabel} />
@@ -1054,7 +1072,7 @@ export default function PlayerSurface() {
                 <ControlBar />
               </div>
             )}
-            {mode === 'page' && <SettingsMenu />}
+            {mode === 'page' && !embedded && <SettingsMenu />}
             {mode === 'page' && statsOpen && <StatsOverlay />}
             {mode === 'page' && <QueuePanel />}
             {mode === 'mini' && <MiniControls />}
@@ -1072,7 +1090,7 @@ export default function PlayerSurface() {
             )}
 
             {mode === 'page' && <UpcomingOverlay />}
-            {mode === 'page' && <ErrorOverlay />}
+            {mode === 'page' && !embedded && <ErrorOverlay />}
             <NoticeStack label={t('player.notice.dismiss')} />
           </PlayerContext.Provider>
         )}

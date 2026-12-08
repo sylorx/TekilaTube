@@ -10,6 +10,7 @@ export type ThemeMode = 'dark' | 'light' | 'black' | 'system' | 'dracula' | 'nor
 export type Density = 'compact' | 'comfortable' | 'spacious'
 export type ThumbnailPreference = 'default' | 'start' | 'middle' | 'end' | 'hidden' | 'blur'
 export type PlayerFormat = 'dash' | 'legacy' | 'audio'
+export type PlayerEngine = 'native' | 'youtube'
 export type Backend = 'local' | 'invidious'
 export type StartPage = 'subscriptions' | 'foryou' | 'trending' | 'popular' | 'history' | 'playlists' | 'search'
 export type SponsorSkipMode = 'auto' | 'manual' | 'show' | 'off'
@@ -97,6 +98,8 @@ export interface Settings {
 
   // ---- Player ------------------------------------------------------------
   playerFormat: PlayerFormat
+  playerEngine: PlayerEngine // 'youtube' = YouTube's own embedded player
+  youtubeFallback: boolean // switch to the YouTube player when streams are refused (403)
   defaultQuality: 'auto' | '144' | '240' | '360' | '480' | '720' | '1080' | '1440' | '2160' | '4320'
   defaultSpeed: number
   /** remembered playback speed per channel id */
@@ -343,6 +346,8 @@ export const DEFAULT_SETTINGS: Settings = {
   blockedKeywords: [],
 
   playerFormat: 'dash',
+  playerEngine: 'native',
+  youtubeFallback: true,
   defaultQuality: '1080',
   defaultSpeed: 1,
   channelSpeeds: {},

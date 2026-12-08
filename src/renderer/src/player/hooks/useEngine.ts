@@ -25,7 +25,8 @@ import {
 
 export const MAX_RETRIES = 3
 
-export type EngineStatus = 'idle' | 'loading' | 'ready' | 'error' | 'unplayable' | 'upcoming'
+/** 'embed' = playing in YouTube's own embedded player (see EmbedPlayer) */
+export type EngineStatus = 'idle' | 'loading' | 'ready' | 'error' | 'unplayable' | 'upcoming' | 'embed'
 
 export interface QualityOption {
   key: string
@@ -58,6 +59,9 @@ export interface EngineState {
   audioTracks: AudioOption[]
   /** backend/client that produced the current streams (diagnostics) */
   backend?: string
+  /** status 'embed': where the YouTube player starts and whether it autoplays */
+  embedStart?: number
+  embedAutoplay?: boolean
 }
 
 export interface EngineApi extends EngineState {
@@ -65,6 +69,8 @@ export interface EngineApi extends EngineState {
   selectQuality(key: string): void
   selectAudio(key: string): void
   retry(): void
+  /** leave the YouTube player and go back to the built-in one at `time` */
+  exitEmbed(time: number): void
   goLive(): void
   /** live/DVR window, or [0, duration] for VOD */
   seekRange(): { start: number; end: number }
@@ -170,6 +176,10 @@ export function useEngine(
   // DASH played fine for this video: later errors are network hiccups, not a broken manifest
   const dashOkRef = useRef(false)
   const lastErrorAtRef = useRef(0)
+  // loadId for which the user chose the built-in player over the YouTube one
+  const nativeForLoadRef = useRef<number | undefined>(undefined)
+  // video that already fell back to the YouTube player: reloads go straight there
+  const embedForVideoRef = useRef<string | undefined>(undefined)
 
   const detailsRef = useRef<VideoDetails | null>(null)
   detailsRef.current = current?.details ?? null
@@ -312,9 +322,33 @@ export function useEngine(
     if (autoplay) void video.play().catch(() => undefined)
   }
 
+  const enterEmbedRef = useRef<(start: number, autoplay: boolean) => void>(() => {})
+  enterEmbedRef.current = (start, autoplay) => {
+    ++loadSeq.current
+    recoveringRef.current = false
+    const p = playerRef.current
+    videoRef.current?.pause()
+    if (p) void attachRef.current.then(() => p.unload().catch(() => undefined))
+    sourceRef.current = null
+    setState({ ...IDLE, status: 'embed', embedStart: Math.max(0, start), embedAutoplay: autoplay })
+  }
+
   handleErrorRef.current = async (err) => {
     if (isInterrupted(err)) return
     const e = err as ShakaErrorLike | undefined
+    // HTTP 403/416 from googlevideo: YouTube refuses the rest of the stream
+    // (retrying with other clients doesn't help) — hand over to YouTube's player.
+    const httpStatus = e?.code === 1001 ? Number((e.data ?? [])[1]) : 0
+    if ((httpStatus === 403 || httpStatus === 416) && settingsRef.current.youtubeFallback && !detailsRef.current?.isLive) {
+      const video = videoRef.current
+      const at = video && video.currentTime > 0.5 ? video.currentTime : (lastStartRef.current ?? 0)
+      // keep playing unless the user had paused mid-video
+      const playing = !video || !video.paused || video.currentTime < 0.5 || opts.autoplayRef.current === true
+      embedForVideoRef.current = detailsRef.current?.id
+      enterEmbedRef.current(at, playing)
+      toast(tRef.current('x.embed.switched'), { duration: 3500 })
+      return
+    }
     if (e && typeof e.severity === 'number' && e.severity !== SHAKA_SEVERITY_CRITICAL) return
     if (recoveringRef.current) return
     const details = detailsRef.current
@@ -407,6 +441,23 @@ export function useEngine(
       dashOkRef.current = false
     }
 
+    const wantEmbed = settingsRef.current.playerEngine === 'youtube' || embedForVideoRef.current === details.id
+    if (wantEmbed && !details.isUpcoming && nativeForLoadRef.current !== loadId) {
+      let at = 0
+      let auto = true
+      if (sameVideo && video) {
+        at = video.currentTime
+        auto = !video.paused
+      } else {
+        const decision = resolveStart(details, current.startTime, settingsRef.current)
+        at = decision.time ?? 0
+        auto = opts.autoplayRef.current === true || playerBridge.forceAutoplay
+        playerBridge.forceAutoplay = false
+      }
+      enterEmbedRef.current(at, auto)
+      return
+    }
+
     if (!hasPlayable(streamsRef.current ?? undefined)) {
       const p = playerRef.current
       if (p) void attachRef.current.then(() => p.unload().catch(() => undefined))
@@ -434,7 +485,7 @@ export function useEngine(
     setState({ ...IDLE, status: 'loading' })
     void loadSourceRef.current(seq, start, autoplay)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loadId, format])
+  }, [loadId, format, settings.playerEngine])
 
   // ---------------------------------------------------------------- actions
   const selectQuality = useCallback(
@@ -517,6 +568,20 @@ export function useEngine(
       })
   }, [videoRef])
 
+  const exitEmbed = useCallback(
+    (time: number): void => {
+      const details = detailsRef.current
+      if (!details) return
+      nativeForLoadRef.current = loadedIdRef.current
+      embedForVideoRef.current = undefined
+      attemptRef.current = 0
+      const seq = ++loadSeq.current
+      setState({ ...IDLE, status: 'loading' })
+      void loadSourceRef.current(seq, details.isLive ? null : time, true)
+    },
+    []
+  )
+
   const goLive = useCallback((): void => {
     const p = playerRef.current
     if (p && p.isLive()) p.goToLive()
@@ -534,7 +599,7 @@ export function useEngine(
   }, [videoRef, state.isLive])
 
   return useMemo(
-    () => ({ ...state, playerRef, selectQuality, selectAudio, retry, goLive, seekRange }),
-    [state, selectQuality, selectAudio, retry, goLive, seekRange]
+    () => ({ ...state, playerRef, selectQuality, selectAudio, retry, exitEmbed, goLive, seekRange }),
+    [state, selectQuality, selectAudio, retry, exitEmbed, goLive, seekRange]
   )
 }

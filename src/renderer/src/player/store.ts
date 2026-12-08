@@ -334,12 +334,16 @@ interface PlayerBridge {
   pendingSeek: number | null
   /** start the next loaded video even when settings.autoplay is off (next/prev/up-next) */
   forceAutoplay: boolean
+  /** set while the YouTube embedded player is active */
+  embedSeek?: ((seconds: number) => void) | null
+  embedTime?: number | null
 }
 
 export const playerBridge: PlayerBridge = { video: null, seek: null, pendingSeek: null, forceAutoplay: false }
 
 /** Current playback time in seconds (non-reactive). */
 export function getPlayerTime(): number {
+  if (playerBridge.embedTime != null) return playerBridge.embedTime
   const v = playerBridge.video
   return v && Number.isFinite(v.currentTime) ? v.currentTime : 0
 }

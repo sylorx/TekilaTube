@@ -57,6 +57,22 @@ export default function PlayerSection(): ReactNode {
       keywords="player oynatıcı"
     >
       <SettingSection title={t('settings.group.playback')} icon={<Play size={16} />}>
+        <SegmentedSetting
+          k="playerEngine"
+          label={t('x.embed.engine')}
+          description={t('x.embed.engineDesc')}
+          keywords="youtube embed gömülü oynatıcı player engine"
+          options={[
+            { value: 'native', label: 'TekilaTube' },
+            { value: 'youtube', label: t('x.embed.youtube') }
+          ]}
+        />
+        <ToggleSetting
+          k="youtubeFallback"
+          label={t('x.embed.fallback')}
+          description={t('x.embed.fallbackDesc')}
+          keywords="youtube embed fallback 403 geçiş"
+        />
         <SettingRow
           label={t('settings.playerFormat')}
           description={t('settings.playerFormatDesc')}

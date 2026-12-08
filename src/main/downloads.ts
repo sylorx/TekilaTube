@@ -261,6 +261,8 @@ interface Job {
   tempDir: string
   child?: ChildProcess
   lastEmit: number
+  /** best video height (≤ requested) any attempt offered */
+  bestHeight?: number
 }
 
 const jobs = new Map<string, Job>()
@@ -529,6 +531,9 @@ async function doVideo(job: Job, folder: string, base: string, attempt: number):
   const formats = await loadStreams(req.videoId, attempt)
   const maxH = maxHeightFor(req)
   const hasFfmpeg = !!ffmpegBinary()
+  for (const f of formats) {
+    if (f.type !== 'muxed' && f.height && f.height <= maxH) job.bestHeight = Math.max(job.bestHeight ?? 0, f.height)
+  }
 
   let video: StreamFormat | undefined
   let audio: StreamFormat | undefined
@@ -580,6 +585,11 @@ async function doVideo(job: Job, folder: string, base: string, attempt: number):
   }
 
   if (!muxed) throw new Error(txt('noFormats'))
+  // e.g. the 1440p stream was refused (HTTP 403) and only the 360p muxed file was left
+  if (hasFfmpeg && (job.bestHeight ?? 0) > (muxed.height ?? 0)) {
+    job.item.wantedHeight = job.bestHeight
+    job.item.gotHeight = muxed.height
+  }
   job.progress.reset(muxed.contentLength ?? 0)
   emitProgress(job, true)
   const ext = isMp4(muxed) ? '.mp4' : '.webm'

@@ -2,6 +2,9 @@ import { useEffect } from 'react'
 import { create } from 'zustand'
 import type { AdblockStats, DownloadItem } from '@shared/types'
 import { api } from '../lib/api'
+import { toast } from '../store/ui'
+import { translate } from '../i18n'
+import { getSettings } from '../store/settings'
 
 // ============================================================================
 // Live shell status fed by main-process events: downloads and ad-block counter.
@@ -35,6 +38,15 @@ function bindDownloads(): void {
       const items = { ...s.items, [d.id]: d }
       const wasActive = !prev || prev.status === 'queued' || prev.status === 'downloading'
       const finished = wasActive && (d.status === 'done' || d.status === 'error')
+      if (finished && d.status === 'done' && d.wantedHeight && d.gotHeight) {
+        const lang = getSettings().language
+        queueMicrotask(() =>
+          toast(translate(lang, 'x.dl.downgraded', { title: d.title, want: `${d.wantedHeight}p`, got: `${d.gotHeight}p` }), {
+            type: 'warning',
+            duration: 8000
+          })
+        )
+      }
       return {
         items,
         lastFinished: finished ? { id: d.id, status: d.status as 'done' | 'error', at: Date.now() } : s.lastFinished

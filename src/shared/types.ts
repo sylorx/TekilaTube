@@ -448,6 +448,9 @@ export interface DownloadItem {
   speed?: number // bytes/s
   error?: string
   createdAt: number
+  /** set when the requested quality was refused and a lower one was saved */
+  wantedHeight?: number
+  gotHeight?: number
 }
 
 // ---------------------------------------------------------------------------

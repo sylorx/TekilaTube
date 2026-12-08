@@ -268,7 +268,15 @@ const tr: Record<string, string> = {
   'x.chat.waiting': 'Mesaj bekleniyor…',
   'x.chat.unavailable': 'Bu video için sohbet yok',
   'x.chat.jump': 'Yeni mesajlar',
-  'x.chat.readOnly': 'Salt okunur · mesaj gönderme desteklenmez'
+  'x.chat.readOnly': 'Salt okunur · mesaj gönderme desteklenmez',
+  'x.embed.engine': 'Oynatıcı',
+  'x.embed.engineDesc': 'YouTube oynatıcısı her kalitede ve uzun videolarda sorunsuz oynar; ekolayzer, A-B tekrar, sadece ses ve klip kaydetme onda çalışmaz.',
+  'x.embed.youtube': 'YouTube oynatıcısı',
+  'x.embed.fallback': 'Gerekince YouTube oynatıcısına geç',
+  'x.embed.fallbackDesc': 'YouTube video akışını reddederse (video birden durursa) video kaldığı yerden YouTube oynatıcısında devam eder.',
+  'x.embed.switched': 'YouTube oynatıcısına geçildi',
+  'x.embed.back': 'TekilaTube oynatıcısı',
+  'x.dl.downgraded': '{title}: {want} alınamadı, {got} indirildi',
 }
 
 const en: Record<string, string> = {
@@ -537,7 +545,15 @@ const en: Record<string, string> = {
   'x.chat.waiting': 'Waiting for messages…',
   'x.chat.unavailable': 'No chat for this video',
   'x.chat.jump': 'New messages',
-  'x.chat.readOnly': 'Read-only · sending messages is not supported'
+  'x.chat.readOnly': 'Read-only · sending messages is not supported',
+  'x.embed.engine': 'Player',
+  'x.embed.engineDesc': "YouTube's player plays every quality and long videos reliably; the equalizer, A-B loop, audio-only and clip export don't work in it.",
+  'x.embed.youtube': 'YouTube player',
+  'x.embed.fallback': 'Switch to the YouTube player when needed',
+  'x.embed.fallbackDesc': 'If YouTube refuses the video stream (playback suddenly stops), the video continues in the YouTube player from the same point.',
+  'x.embed.switched': 'Switched to the YouTube player',
+  'x.embed.back': 'TekilaTube player',
+  'x.dl.downgraded': '{title}: {want} unavailable, downloaded {got}',
 }
 
 export default { tr, en }

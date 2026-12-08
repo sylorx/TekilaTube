@@ -136,6 +136,8 @@ export const SETTING_SECTION: { [K in keyof Settings]: SectionId } = {
   blockedKeywords: 'distraction',
   // player
   playerFormat: 'player',
+  playerEngine: 'player',
+  youtubeFallback: 'player',
   defaultQuality: 'player',
   defaultSpeed: 'player',
   channelSpeeds: 'player',

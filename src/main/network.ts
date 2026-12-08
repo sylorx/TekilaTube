@@ -146,6 +146,8 @@ const ESSENTIAL_HOST_SUFFIXES = [
 const ESSENTIAL_YT_PATHS = [/^\/youtubei\//, /^\/api\/timedtext/, /^\/s\//, /^\/feeds\//, /^\/vi\//, /^\/sw\.js_data/]
 
 const MEDIA_HOST_RE = /(^|\.)(googlevideo\.com|ytimg\.com|ggpht\.com|googleusercontent\.com)$/
+const EMBED_HOST_RE = /(^|\.)(youtube-nocookie\.com|youtube\.com)$/
+export const EMBED_REFERER = 'https://www.youtube-nocookie.com/'
 const CORS_HOST_RE = /(^|\.)(googlevideo\.com|ytimg\.com|ggpht\.com|googleusercontent\.com|dearrow-thumb\.ajay\.app)$/
 
 function hostMatches(host: string, suffix: string): boolean {
@@ -273,6 +275,15 @@ export function installNetworkHooks(ses: Session): void {
   ses.webRequest.onBeforeSendHeaders((details, callback) => {
     try {
       const host = hostOf(details.url)
+      // YouTube's embedded player refuses to load without an http(s) Referer
+      // (error 153); the app page is file:// so it sends none.
+      if (host && EMBED_HOST_RE.test(host) && details.resourceType === 'subFrame') {
+        const headers = { ...details.requestHeaders }
+        if (!getHeader(headers, 'Referer')) headers['Referer'] = EMBED_REFERER
+        // plain desktop Chrome UA, so YouTube serves its desktop player UI (not the TV/tablet one)
+        headers['User-Agent'] = BROWSER_UA
+        return callback({ requestHeaders: headers })
+      }
       if (!host || !MEDIA_HOST_RE.test(host)) return callback({ requestHeaders: details.requestHeaders })
       const headers = { ...details.requestHeaders }
       const origin = getHeader(headers, 'Origin')
