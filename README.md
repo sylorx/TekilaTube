@@ -89,8 +89,8 @@ TekilaTube, YouTube'u Google hesabı olmadan, reklam ve takip olmadan izlemenizi
 
 [Releases](../../releases) sayfasından indirin:
 
-- `TekilaTube-Setup-1.0.0.exe`: kurulum programı
-- `TekilaTube-1.0.0-portable.exe`: kurulum gerektirmeyen taşınabilir sürüm
+- `TekilaTube-Setup-1.0.1.exe`: kurulum programı
+- `TekilaTube-1.0.1-portable.exe`: kurulum gerektirmeyen taşınabilir sürüm
 
 > Dosyalar dijital olarak imzalı değildir; Windows SmartScreen uyarı gösterebilir. "Ek bilgi" → "Yine de çalıştır" ile açabilirsiniz.
 
