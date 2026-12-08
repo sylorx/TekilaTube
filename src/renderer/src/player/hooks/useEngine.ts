@@ -213,7 +213,8 @@ export function useEngine(
       setState((s) => ({
         ...s,
         qualities: [...byKey.values()].sort((a, b) => b.height - a.height || b.fps - a.fps),
-        quality: legacyItagRef.current ? (active?.key ?? 'auto') : 'auto',
+        // on the muxed fallback 'Auto' stays unchecked so clicking it returns to DASH
+        quality: legacyItagRef.current || settingsRef.current.playerFormat !== 'legacy' ? (active?.key ?? 'auto') : 'auto',
         activeQuality: active,
         audioTracks: []
       }))
@@ -334,9 +335,13 @@ export function useEngine(
     setState((st) => ({ ...st, status: 'loading', attempt: attemptRef.current }))
     toast(tRef.current('player.error.retrying', { n: attemptRef.current, max: MAX_RETRIES }), { type: 'warning', duration: 3000 })
     try {
-      const streams = await api.yt.streams(details.id, attemptRef.current)
+      // Rotating clients (attempt 1 = ANDROID) yields only muxed 360p; once DASH has
+      // played, just refresh the URLs from the first client instead.
+      const hasAdaptive = (d: StreamData): boolean => d.formats.some((f) => f.type === 'video' && !!f.url) || !!d.dashManifest
+      let streams = await api.yt.streams(details.id, dashOkRef.current ? 0 : attemptRef.current)
+      if (dashOkRef.current && !hasAdaptive(streams)) streams = await api.yt.streams(details.id, 2)
       if (seq !== loadSeq.current) return
-      streamsRef.current = streams
+      if (!dashOkRef.current || hasAdaptive(streams) || !streamsRef.current) streamsRef.current = streams
     } catch (fetchErr) {
       if (seq !== loadSeq.current) return
       console.warn('[player] stream refresh failed:', cleanIpcError(fetchErr))
@@ -439,14 +444,24 @@ export function useEngine(
       const video = videoRef.current
       if (!p || !src || !video) return
       if (src.kind === 'legacy') {
-        const dashHeight = key === 'auto' && settingsRef.current.playerFormat !== 'legacy' ? null : dashHeightMap.current.get(key)
+        const dashHeight = settingsRef.current.playerFormat === 'legacy' ? undefined : key === 'auto' ? null : (dashHeightMap.current.get(key) ?? (legacyItagMap.current.has(key) ? undefined : null))
         if (dashHeight !== undefined) {
           // leave the muxed fallback and reload DASH at the chosen quality
           sessionCap = dashHeight
           attemptRef.current = 0
           legacyItagRef.current = undefined
           const seq = ++loadSeq.current
-          void loadSourceRef.current(seq, video.currentTime, !video.paused)
+          const at = video.currentTime
+          const playing = !video.paused
+          const id = detailsRef.current?.id
+          setState((st) => ({ ...st, status: 'loading' }))
+          // fetch fresh streams from the first client (the one with DASH formats)
+          void (id ? api.yt.streams(id, 0) : Promise.reject(new Error('no video')))
+            .then((streams) => {
+              if (seq === loadSeq.current) streamsRef.current = streams
+            })
+            .catch(() => undefined)
+            .then(() => (seq === loadSeq.current ? loadSourceRef.current(seq, at, playing) : undefined))
           return
         }
         const itag = key === 'auto' ? undefined : legacyItagMap.current.get(key)
